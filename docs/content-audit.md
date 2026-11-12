@@ -31,31 +31,22 @@ No claims of unverified external audits (e.g. "corporate registry search" or "in
 
 ---
 
-### 01. Homepage Hero (Screen 01)
+### 01. Homepage Hero (Screen 01 — Clinia-Inspired Editorial Redesign)
 | Element | Current Copy / Asset | Provenance & Source Citation | Notes |
 | :--- | :--- | :--- | :--- |
-| **Kicker / Badge** | `NET BANGLA LIMITED · BPO & TECHNOLOGY SERVICES` | **Local Workspace Component** (`src/components/home/EnterpriseHero.tsx`). | Descriptive corporate classification. |
-| **Main Headline** | `“Empowering Businesses with Expert Outsourcing Services”` | **Source supplied in the owner’s chat verbatim.** | Authoritative original headline; verified verbatim. |
-| **Lead Paragraph** | `“Welcome to Net Bangla Ltd, where innovation meets excellence in BPO services. Transform your business operations with our comprehensive suite of services, tailored to elevate your efficiency and drive success. Discover a strategic partnership that goes beyond outsourcing – it’s about achieving unparalleled excellence together.”` | **Source supplied in the owner’s chat verbatim.** | Authoritative original narrative; verified verbatim. |
-| **Primary CTA** | `“Schedule a Meeting with Us”` | **Source supplied in the owner’s chat verbatim.** | Authoritative call to action triggering enquiry dialog. |
-| **Secondary CTA** | `“Explore our capabilities”` | **Local Workspace Navigation Link** (`/#services`). | Internal anchor link to capability portfolio. |
-| **Hero Image** | `public/assets/operations.jpg` | **Local Workspace File** (`public/assets/operations.jpg`). | Neutral alt text applied: `"Business operations and technology workspace"`. Not claimed as client-owned facility. |
-| **Hero Footer Strip** | `ENTERPRISE BPO & STRATEGIC IT OPERATIONS · DHAKA HEADQUARTERS · BANGLADESH` | **Local Workspace Component** (`src/components/home/EnterpriseHero.tsx`). | Unsupported claims ("24/7 mission-critical infrastructure") removed. |
+| **Kicker / Eyebrow** | `Net Bangla Limited · Technology & BPO Services` | **Local Workspace Component** (`src/components/home/EnterpriseHero.tsx`). | Restrained monospace enterprise identifier. |
+| **Main Headline** | `“Empowering Businesses with Expert Outsourcing Services”` | **Source supplied in the owner’s chat verbatim.** | Authoritative original headline in large editorial serif font (`Newsreader`). |
+| **Lead Paragraph** | `“Welcome to Net Bangla Ltd, where innovation meets excellence in BPO services. Transform your business operations with our comprehensive suite of services, tailored to elevate your efficiency and drive success. Discover a strategic partnership that goes beyond outsourcing – it’s about achieving unparalleled excellence together.”` | **Source supplied in the owner’s chat verbatim.** | Authoritative original narrative in clean sans-serif (`Plus Jakarta Sans`) with comfortable reading line height. |
+| **Primary CTA** | `“Schedule a Meeting with Us”` | **Source supplied in the owner’s chat verbatim.** | Authoritative call to action with separate arrow tile triggering enquiry dialog. |
+| **Secondary CTA** | `“Our Services”` | **Source supplied in the owner’s chat verbatim.** | Direct anchor navigation to `#services`. |
+| **Service-Network Visual** | Original animated SVG/HTML network illustration | **Local Workspace Component** (`src/components/home/EnterpriseHero.tsx`). | Center hub (`Net Bangla Core`) connected to 4 service groups with restrained moving signal pulses. Marked as illustrative service architecture overview; no fabricated live dashboard claims. |
 
 ---
 
-### 02. Company Introduction (Section 01)
-| Element | Current Copy / Asset | Provenance & Source Citation | Notes |
-| :--- | :--- | :--- | :--- |
-| **Section Kicker** | `01 / THE COMPANY` | **Local Workspace Component** (`src/components/home/CompanyIntroSection.tsx`). | Editorial index. |
-| **Headline** | `“Operational stability meets modern technology delivery.”` | **Local Workspace Component** (`src/components/home/CompanyIntroSection.tsx`). | Balanced editorial headline. |
-| **Core Narrative** | Dual-paragraph overview of BPO, customer operations, and engineering capabilities. | **Adapted from design-reference/index.html** and owner-supplied service scope. | Original expanded corporate narrative needed from client records. |
-| **Pillar Badges** | `Operational Integrity`, `Collaborative Delivery`, `Institutional Governance` | **Local Workspace Component** (`src/components/home/CompanyIntroSection.tsx`). | Editorial summary points replacing invented statistics. |
-| **Intro Image** | `public/assets/leadership.jpg` | **Local Workspace File** (`public/assets/leadership.jpg`). | Preserved existing workspace asset with neutral alt text. |
-
----
-
-### 03. Service Catalog & Capabilities (Section 02 & Mega Menu)
+### 02. Service Catalog & Capabilities (Section 02 — Category Tabs & Mega Menu)
+- **Services Heading**: `“Our Services”` (Authoritative)
+- **Introductory Text**: `“Your strategic partner for outsourcing and digital transformation.”` (Authoritative)
+- **Interactive Structure**: 4 accessible category tabs with `tablist`/`tab`/`tabpanel` ARIA semantics, arrow-key navigation, and individual service enquiry triggers.
 The 12 authoritative service titles are codified centrally in `src/lib/services.ts` and shared across Desktop Mega Menu, Mobile Drawer, and Capabilities Portfolio:
 | Category | Service Title | Provenance & Source Citation |
 | :--- | :--- | :--- |

@@ -2,9 +2,10 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ChevronDown, ChevronUp, ArrowUpRight } from "lucide-react";
+import { ChevronDown, ChevronUp, Phone, ArrowUpRight } from "lucide-react";
 import { useEnquiry } from "@/context/EnquiryContext";
 import { SERVICE_CATEGORIES } from "@/lib/services";
+import { Button } from "@/components/ui/Button";
 
 interface MobileNavigationProps {
   isOpen: boolean;
@@ -23,7 +24,7 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
   if (!isOpen) return null;
 
   const handleTalkClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-    openEnquiry(undefined, e.currentTarget);
+    openEnquiry("Business operations", e.currentTarget);
     onClose();
   };
 
@@ -48,33 +49,34 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
   return (
     <div
       id="mobile-navigation"
-      className="md:hidden absolute top-[76px] left-0 right-0 bg-white border-b border-[#dde5ed] shadow-[0_20px_30px_rgba(19,32,58,0.12)] p-6 z-40 max-h-[calc(100vh-76px)] overflow-y-auto animate-in fade-in duration-150"
+      className="md:hidden absolute top-[64px] left-0 right-0 bg-[#faf9f5] border-b border-[#e8e7e1] shadow-[0_20px_35px_rgba(24,24,27,0.1)] p-6 z-40 max-h-[calc(100vh-64px)] overflow-y-auto animate-in fade-in duration-150"
     >
-      <nav className="flex flex-col space-y-4 text-[15px] font-medium text-[#102b40]">
+      <nav className="flex flex-col space-y-3 font-sans text-[15px] font-medium text-[#18181b]">
         <Link
           href="/about"
           onClick={onClose}
-          className={`py-2 border-b border-slate-100 ${
-            pathname === "/about" ? "text-[#14628e] font-semibold" : "hover:text-[#14628e]"
+          className={`py-2.5 border-b border-[#e8e7e1] flex items-center justify-between ${
+            pathname === "/about" ? "text-[#5c4eb4] font-semibold" : "hover:text-[#5c4eb4]"
           }`}
         >
-          About us
+          <span>About us</span>
+          <ArrowUpRight className="w-4 h-4 text-[#8c8c93]" />
         </Link>
 
         {/* Services Dropdown in Mobile */}
-        <div className="border-b border-slate-100 pb-2">
+        <div className="border-b border-[#e8e7e1] pb-2">
           <button
             type="button"
             onClick={() => setServicesExpanded(!servicesExpanded)}
             aria-expanded={servicesExpanded}
             aria-controls="mobile-services-panel"
-            className="w-full flex items-center justify-between py-2 text-left font-medium hover:text-[#14628e] cursor-pointer"
+            className="w-full flex items-center justify-between py-2.5 text-left font-medium hover:text-[#5c4eb4] cursor-pointer"
           >
-            <span>Services</span>
+            <span>Our Services</span>
             {servicesExpanded ? (
-              <ChevronUp className="w-4 h-4 text-[#14628e]" aria-hidden="true" />
+              <ChevronUp className="w-4 h-4 text-[#5c4eb4]" aria-hidden="true" />
             ) : (
-              <ChevronDown className="w-4 h-4 text-slate-500" aria-hidden="true" />
+              <ChevronDown className="w-4 h-4 text-[#8c8c93]" aria-hidden="true" />
             )}
           </button>
 
@@ -83,26 +85,27 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
               id="mobile-services-panel"
               role="region"
               aria-label="Services capabilities and sub-services"
-              className="pl-3 pt-2 pb-1 space-y-4 bg-[#f8fafc] p-3 rounded-md mt-1 border border-slate-200"
+              className="pl-3 pt-3 pb-2 space-y-4 bg-white p-3.5 rounded-[10px] mt-2 border border-[#e8e7e1]"
             >
               {SERVICE_CATEGORIES.map((cat) => (
                 <div key={cat.id}>
                   <Link
                     href={cat.anchor}
                     onClick={() => handleAnchorClick(cat.anchor)}
-                    className="block text-[13px] font-semibold text-[#102b40] hover:text-[#14628e] transition-colors"
+                    className="flex items-center justify-between text-[13px] font-semibold text-[#18181b] hover:text-[#5c4eb4] transition-colors"
                   >
-                    {cat.number} {cat.title} ↗
+                    <span>{cat.number} {cat.title}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#8c8c93]" />
                   </Link>
-                  <div className="pl-2 mt-1.5 space-y-1.5 flex flex-col text-[11px] text-[#566776]">
+                  <div className="pl-2 mt-2 space-y-1.5 flex flex-col text-[12px] text-[#575961]">
                     {cat.services.map((svc) => (
                       <Link
                         key={svc.title}
                         href={svc.href}
                         onClick={() => handleAnchorClick(svc.href)}
-                        className="hover:text-[#14628e] hover:underline transition-colors"
+                        className="py-1 hover:text-[#18181b] transition-colors"
                       >
-                        • {svc.title}
+                        {svc.title}
                       </Link>
                     ))}
                   </div>
@@ -113,38 +116,40 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
         </div>
 
         <Link
-          href="/#automation"
-          onClick={() => handleAnchorClick("#automation")}
-          className="py-2 border-b border-slate-100 hover:text-[#14628e]"
-        >
-          AI Automation
-        </Link>
-
-        <Link
           href="/#sectors"
-          onClick={() => handleAnchorClick("#sectors")}
-          className="py-2 border-b border-slate-100 hover:text-[#14628e]"
+          onClick={() => handleAnchorClick("/#sectors")}
+          className="py-2.5 border-b border-[#e8e7e1] flex items-center justify-between hover:text-[#5c4eb4]"
         >
-          Sectors
+          <span>Sectors</span>
+          <ArrowUpRight className="w-4 h-4 text-[#8c8c93]" />
         </Link>
 
         <Link
           href="/#experience"
-          onClick={() => handleAnchorClick("#experience")}
-          className="py-2 border-b border-slate-100 hover:text-[#14628e]"
+          onClick={() => handleAnchorClick("/#experience")}
+          className="py-2.5 border-b border-[#e8e7e1] flex items-center justify-between hover:text-[#5c4eb4]"
         >
-          Our experience
+          <span>Client Experience</span>
+          <ArrowUpRight className="w-4 h-4 text-[#8c8c93]" />
         </Link>
 
-        <div className="pt-2">
-          <button
-            type="button"
-            onClick={handleTalkClick}
-            className="group w-full min-h-[46px] px-6 py-3 bg-gradient-to-b from-[#176fa3] to-[#105680] hover:from-[#1b7db7] hover:to-[#136494] text-white text-[13px] font-semibold flex items-center justify-between rounded-[11px] cursor-pointer shadow-[0_2px_8px_rgba(10,45,70,0.22)] active:scale-[0.98] transition-all"
+        <div className="pt-4 flex flex-col gap-3">
+          <a
+            href="tel:+8801970711632"
+            className="flex items-center gap-2.5 py-2 text-[13px] font-mono text-[#575961] hover:text-[#18181b]"
           >
-            <span>Let’s talk</span>
-            <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
-          </button>
+            <Phone className="w-4 h-4 text-[#5c4eb4]" />
+            <span>+880 1970 711632</span>
+          </a>
+
+          <Button
+            variant="primary"
+            size="md"
+            onClick={handleTalkClick}
+            className="w-full justify-between"
+          >
+            Let’s talk
+          </Button>
         </div>
       </nav>
     </div>
