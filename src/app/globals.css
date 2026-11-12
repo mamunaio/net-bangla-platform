@@ -18,21 +18,21 @@
 
 @layer base {
   :root {
-    --navy: #102b40;
+    --navy: #18181b;
     --navy-dark: #0b2437;
     --navy-deep: #0c293f;
-    --navy-footer: #0d293d;
-    --navy-ai: #102d41;
-    --navy-public: #12394f;
-    --blue: #14628e;
-    --blue-hover: #1784a0;
-    --blue-accent: #236e92;
+    --navy-footer: #18181b;
+    --navy-ai: #18181b;
+    --navy-public: #18181b;
+    --blue: #5c4eb4;
+    --blue-hover: #4a3ea3;
+    --blue-accent: #0ea5e9;
     --blue-light: #248baf;
     --cyan-soft: #9ed9e7;
-    --muted: #566776;
-    --muted-light: #8fa2b1;
-    --line: #d6dfe4;
-    --paper: #ffffff;
+    --muted: #575961;
+    --muted-light: #8c8c93;
+    --line: #e8e7e1;
+    --paper: #faf9f5;
     --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
   }
 

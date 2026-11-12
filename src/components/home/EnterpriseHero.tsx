@@ -12,7 +12,7 @@ export const EnterpriseHero: React.FC = () => {
   const visualRef = useRef<HTMLDivElement>(null);
   const [isIntersecting, setIsIntersecting] = useState(true);
 
-  // Pause repeating SVG animations when offscreen to conserve CPU
+  // Pause repeating SVG signal animations when offscreen to conserve CPU
   useEffect(() => {
     if (!visualRef.current || typeof IntersectionObserver === "undefined") return;
 
@@ -35,38 +35,38 @@ export const EnterpriseHero: React.FC = () => {
     <section
       ref={heroRef}
       id="home"
-      className="relative bg-[#faf9f5] text-[#18181b] border-b border-[#e8e7e1] pt-14 sm:pt-20 md:pt-24 pb-14 sm:pb-20 overflow-hidden"
+      className="relative bg-[#faf9f5] text-[#18181b] border-b border-[#e8e7e1] pt-16 sm:pt-22 md:pt-28 pb-16 sm:pb-24 overflow-hidden"
     >
-      {/* Subtle warm background grid pattern */}
+      {/* Subtle warm background ambient grid */}
       <div
         className="absolute inset-0 opacity-[0.035] pointer-events-none"
         style={{
           backgroundImage: `radial-gradient(#18181b 1px, transparent 1px)`,
-          backgroundSize: "28px 28px",
+          backgroundSize: "32px 32px",
         }}
         aria-hidden="true"
       />
 
       <div className="site-wrap relative z-10">
-        {/* Editorial Top Eyebrow */}
-        <div className="flex justify-center mb-5 sm:mb-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#e4e3dd] text-[11px] font-mono uppercase tracking-[0.14em] text-[#5c4eb4] shadow-2xs">
+        {/* Editorial Eyebrow */}
+        <div className="flex justify-center mb-6 sm:mb-8">
+          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-[#e4e3dd] text-[11px] font-mono uppercase tracking-[0.16em] text-[#5c4eb4] shadow-2xs">
             <span className="w-1.5 h-1.5 rounded-full bg-[#0ea5e9]" aria-hidden="true" />
             <span>Net Bangla Limited · Technology & BPO Services</span>
           </div>
         </div>
 
         {/* Verbatim Authoritative Client Headline in Large Editorial Serif */}
-        <h1 className="font-serif text-[38px] sm:text-[50px] md:text-[62px] lg:text-[72px] leading-[1.08] tracking-[-0.03em] font-normal text-[#18181b] text-center max-w-[980px] mx-auto mb-6 text-balance">
+        <h1 className="font-serif text-[42px] sm:text-[54px] md:text-[66px] lg:text-[76px] leading-[1.06] tracking-[-0.03em] font-normal text-[#18181b] text-center max-w-[1020px] mx-auto mb-6 sm:mb-8 text-balance">
           Empowering Businesses with{" "}
-          <span className="italic font-normal text-[#5c4eb4]">
+          <span className="font-normal text-[#18181b]">
             Expert Outsourcing
           </span>{" "}
           Services
         </h1>
 
         {/* Verbatim Authoritative Client Paragraph */}
-        <p className="font-sans text-[15px] sm:text-[17px] md:text-[18px] leading-[1.75] text-[#575961] text-center max-w-[760px] mx-auto mb-8 sm:mb-10 font-normal">
+        <p className="font-sans text-[16px] sm:text-[18px] md:text-[19px] leading-[1.78] text-[#575961] text-center max-w-[780px] mx-auto mb-10 sm:mb-12 font-normal">
           Welcome to Net Bangla Ltd, where innovation meets excellence in BPO
           services. Transform your business operations with our comprehensive suite
           of services, tailored to elevate your efficiency and drive success. Discover
@@ -75,7 +75,7 @@ export const EnterpriseHero: React.FC = () => {
         </p>
 
         {/* Coherent Balanced Action Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 mb-14 sm:mb-20">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16 sm:mb-24">
           <Button
             variant="primary"
             size="lg"
@@ -94,149 +94,138 @@ export const EnterpriseHero: React.FC = () => {
           </Button>
         </div>
 
-        {/* Original Animated Service-Network Visual */}
+        {/* Large Open Service-Network Illustration directly on the warm page canvas */}
         <div
           ref={visualRef}
-          className="relative max-w-[1040px] mx-auto bg-white/70 backdrop-blur-xs border border-[#e8e7e1] rounded-[20px] p-6 sm:p-10 shadow-[0_8px_32px_rgba(24,24,27,0.04)]"
+          className="relative max-w-[1120px] mx-auto"
         >
-          {/* Top Label */}
-          <div className="flex items-center justify-between pb-6 mb-6 border-b border-[#f0eee6] text-[11px] font-mono uppercase tracking-[0.12em] text-[#6b6d76]">
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#5c4eb4] animate-pulse" aria-hidden="true" />
-              <span>Integrated Service Architecture</span>
-            </div>
-            <span className="hidden sm:inline text-[#8c8c93]">
-              12 Capabilities · 4 Enterprise Pillars
-            </span>
-          </div>
-
-          {/* Desktop / Tablet Diagram (hidden on mobile, visible md+) */}
-          <div className="hidden md:block relative h-[420px] lg:h-[460px] w-full">
+          {/* Desktop & Tablet Open Network Illustration (hidden on mobile, visible md+) */}
+          <div className="hidden md:block relative h-[500px] lg:h-[540px] w-full">
             {/* SVG Connection Lines & Animated Signals */}
             <svg
               className="absolute inset-0 w-full h-full pointer-events-none"
-              viewBox="0 0 1000 460"
+              viewBox="0 0 1100 520"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
               aria-hidden="true"
             >
               <defs>
-                <linearGradient id="lineGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#5c4eb4" stopOpacity="0.4" />
-                  <stop offset="100%" stopColor="#0ea5e9" stopOpacity="0.2" />
+                <linearGradient id="curve1" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#5c4eb4" stopOpacity="0.45" />
+                  <stop offset="100%" stopColor="#0ea5e9" stopOpacity="0.25" />
                 </linearGradient>
-                <linearGradient id="lineGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor="#0ea5e9" stopOpacity="0.4" />
-                  <stop offset="100%" stopColor="#5c4eb4" stopOpacity="0.2" />
+                <linearGradient id="curve2" x1="100%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stopColor="#0ea5e9" stopOpacity="0.45" />
+                  <stop offset="100%" stopColor="#5c4eb4" stopOpacity="0.25" />
                 </linearGradient>
               </defs>
 
-              {/* Path 1: Center (500, 230) to Top-Left (200, 90) */}
+              {/* Path 1: Center (550, 260) to Top-Left (220, 100) */}
               <path
-                id="path-tl"
-                d="M 500 230 C 380 230, 280 140, 200 90"
-                stroke="url(#lineGrad1)"
+                id="curve-tl"
+                d="M 550 260 C 420 260, 310 160, 220 100"
+                stroke="url(#curve1)"
                 strokeWidth="1.5"
                 strokeDasharray="4 4"
               />
 
-              {/* Path 2: Center (500, 230) to Top-Right (800, 90) */}
+              {/* Path 2: Center (550, 260) to Top-Right (880, 100) */}
               <path
-                id="path-tr"
-                d="M 500 230 C 620 230, 720 140, 800 90"
-                stroke="url(#lineGrad2)"
+                id="curve-tr"
+                d="M 550 260 C 680 260, 790 160, 880 100"
+                stroke="url(#curve2)"
                 strokeWidth="1.5"
                 strokeDasharray="4 4"
               />
 
-              {/* Path 3: Center (500, 230) to Bottom-Left (200, 370) */}
+              {/* Path 3: Center (550, 260) to Bottom-Left (220, 420) */}
               <path
-                id="path-bl"
-                d="M 500 230 C 380 230, 280 320, 200 370"
-                stroke="url(#lineGrad1)"
+                id="curve-bl"
+                d="M 550 260 C 420 260, 310 360, 220 420"
+                stroke="url(#curve1)"
                 strokeWidth="1.5"
                 strokeDasharray="4 4"
               />
 
-              {/* Path 4: Center (500, 230) to Bottom-Right (800, 370) */}
+              {/* Path 4: Center (550, 260) to Bottom-Right (880, 420) */}
               <path
-                id="path-br"
-                d="M 500 230 C 620 230, 720 320, 800 370"
-                stroke="url(#lineGrad2)"
+                id="curve-br"
+                d="M 550 260 C 680 260, 790 360, 880 420"
+                stroke="url(#curve2)"
                 strokeWidth="1.5"
                 strokeDasharray="4 4"
               />
 
-              {/* Restrained animated moving signals (only if in view and motion allowed) */}
+              {/* Restrained animated moving signals */}
               {isIntersecting && (
                 <>
                   <circle r="3.5" fill="#5c4eb4" className="motion-safe:block motion-reduce:hidden">
                     <animateMotion
-                      dur="5s"
+                      dur="5.5s"
                       repeatCount="indefinite"
-                      path="M 500 230 C 380 230, 280 140, 200 90"
+                      path="M 550 260 C 420 260, 310 160, 220 100"
                     />
                   </circle>
                   <circle r="3.5" fill="#0ea5e9" className="motion-safe:block motion-reduce:hidden">
                     <animateMotion
-                      dur="5s"
-                      begin="1.2s"
+                      dur="5.5s"
+                      begin="1.4s"
                       repeatCount="indefinite"
-                      path="M 500 230 C 620 230, 720 140, 800 90"
+                      path="M 550 260 C 680 260, 790 160, 880 100"
                     />
                   </circle>
                   <circle r="3.5" fill="#0ea5e9" className="motion-safe:block motion-reduce:hidden">
                     <animateMotion
-                      dur="5s"
-                      begin="2.5s"
+                      dur="5.5s"
+                      begin="2.8s"
                       repeatCount="indefinite"
-                      path="M 500 230 C 380 230, 280 320, 200 370"
+                      path="M 550 260 C 420 260, 310 360, 220 420"
                     />
                   </circle>
                   <circle r="3.5" fill="#5c4eb4" className="motion-safe:block motion-reduce:hidden">
                     <animateMotion
-                      dur="5s"
-                      begin="3.7s"
+                      dur="5.5s"
+                      begin="4.2s"
                       repeatCount="indefinite"
-                      path="M 500 230 C 620 230, 720 320, 800 370"
+                      path="M 550 260 C 680 260, 790 360, 880 420"
                     />
                   </circle>
                 </>
               )}
             </svg>
 
-            {/* Central Node: Net Bangla Core */}
+            {/* Central Identity: Net Bangla Core */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 flex flex-col items-center">
-              <div className="relative w-20 h-20 rounded-full bg-white border-2 border-[#5c4eb4] shadow-[0_8px_24px_rgba(92,78,180,0.18)] flex items-center justify-center">
-                {/* Decorative outer pulse ring */}
+              <div className="relative w-24 h-24 rounded-full bg-white border-2 border-[#5c4eb4] shadow-[0_12px_32px_rgba(92,78,180,0.18)] flex items-center justify-center">
+                {/* Decorative subtle pulse ring */}
                 <div className="absolute inset-0 rounded-full border border-[#0ea5e9]/40 animate-ping opacity-25 pointer-events-none" />
                 <Image
                   src="/brand/net-bangla-symbol.png"
                   alt="Net Bangla Core"
-                  width={42}
-                  height={42}
+                  width={50}
+                  height={50}
                   className="object-contain"
                 />
               </div>
-              <span className="mt-2.5 font-mono text-[11px] font-semibold tracking-wider text-[#18181b] uppercase">
-                Net Bangla Core
+              <span className="mt-3 font-mono text-[12px] font-semibold tracking-wider text-[#18181b] uppercase">
+                Net Bangla
               </span>
-              <span className="font-sans text-[11px] text-[#575961]">
-                Delivery Governance
+              <span className="font-sans text-[12px] text-[#575961]">
+                Integrated Service Hub
               </span>
             </div>
 
             {/* Node 1: Top-Left (BPO & Operations) */}
-            <div className="absolute top-2 left-0 max-w-[240px] z-10 p-3.5 rounded-[12px] bg-white border border-[#e8e7e1] shadow-2xs">
-              <div className="flex items-center gap-2 mb-1.5">
-                <div className="w-6 h-6 rounded-[5px] bg-[#5c4eb4]/10 text-[#5c4eb4] flex items-center justify-center">
-                  <Headphones className="w-3.5 h-3.5" />
+            <div className="absolute top-4 left-0 max-w-[270px] z-10 p-4 sm:p-5 rounded-[14px] bg-white border border-[#e4e3dd] shadow-2xs hover:shadow-xs transition-shadow">
+              <div className="flex items-center gap-2.5 mb-2">
+                <div className="w-7 h-7 rounded-[6px] bg-[#5c4eb4]/10 text-[#5c4eb4] flex items-center justify-center">
+                  <Headphones className="w-4 h-4" />
                 </div>
                 <h2 className="font-mono text-[11px] font-semibold uppercase text-[#18181b] tracking-wider m-0">
                   01 / BPO & Operations
                 </h2>
               </div>
-              <ul className="text-[11px] leading-[1.5] text-[#575961] list-none p-0 m-0 space-y-0.5">
+              <ul className="text-[12px] leading-[1.6] text-[#575961] list-none p-0 m-0 space-y-1">
                 <li>• BPO & Contact Center with CRM/CX</li>
                 <li>• Finance & Accounting (F&A) BPO</li>
                 <li>• IT BPO</li>
@@ -244,33 +233,33 @@ export const EnterpriseHero: React.FC = () => {
             </div>
 
             {/* Node 2: Top-Right (Software & Web) */}
-            <div className="absolute top-2 right-0 max-w-[240px] z-10 p-3.5 rounded-[12px] bg-white border border-[#e8e7e1] shadow-2xs text-left">
-              <div className="flex items-center gap-2 mb-1.5">
-                <div className="w-6 h-6 rounded-[5px] bg-[#0ea5e9]/10 text-[#0ea5e9] flex items-center justify-center">
-                  <Code2 className="w-3.5 h-3.5" />
+            <div className="absolute top-4 right-0 max-w-[270px] z-10 p-4 sm:p-5 rounded-[14px] bg-white border border-[#e4e3dd] shadow-2xs hover:shadow-xs transition-shadow text-left">
+              <div className="flex items-center gap-2.5 mb-2">
+                <div className="w-7 h-7 rounded-[6px] bg-[#0ea5e9]/10 text-[#0ea5e9] flex items-center justify-center">
+                  <Code2 className="w-4 h-4" />
                 </div>
                 <h2 className="font-mono text-[11px] font-semibold uppercase text-[#18181b] tracking-wider m-0">
                   02 / Software & Web
                 </h2>
               </div>
-              <ul className="text-[11px] leading-[1.5] text-[#575961] list-none p-0 m-0 space-y-0.5">
-                <li>• Full Stack & UI/UX Design</li>
+              <ul className="text-[12px] leading-[1.6] text-[#575961] list-none p-0 m-0 space-y-1">
+                <li>• Full Stack Website & UI/UX Design</li>
                 <li>• E-commerce Solutions</li>
                 <li>• Backend & Cloud (AWS / Azure)</li>
               </ul>
             </div>
 
             {/* Node 3: Bottom-Left (AI & Analytics) */}
-            <div className="absolute bottom-2 left-0 max-w-[240px] z-10 p-3.5 rounded-[12px] bg-white border border-[#e8e7e1] shadow-2xs">
-              <div className="flex items-center gap-2 mb-1.5">
-                <div className="w-6 h-6 rounded-[5px] bg-[#0ea5e9]/10 text-[#0ea5e9] flex items-center justify-center">
-                  <Sparkles className="w-3.5 h-3.5" />
+            <div className="absolute bottom-4 left-0 max-w-[270px] z-10 p-4 sm:p-5 rounded-[14px] bg-white border border-[#e4e3dd] shadow-2xs hover:shadow-xs transition-shadow">
+              <div className="flex items-center gap-2.5 mb-2">
+                <div className="w-7 h-7 rounded-[6px] bg-[#0ea5e9]/10 text-[#0ea5e9] flex items-center justify-center">
+                  <Sparkles className="w-4 h-4" />
                 </div>
                 <h2 className="font-mono text-[11px] font-semibold uppercase text-[#18181b] tracking-wider m-0">
                   03 / AI & Analytics
                 </h2>
               </div>
-              <ul className="text-[11px] leading-[1.5] text-[#575961] list-none p-0 m-0 space-y-0.5">
+              <ul className="text-[12px] leading-[1.6] text-[#575961] list-none p-0 m-0 space-y-1">
                 <li>• AI-Powered Services</li>
                 <li>• Data Analytics & Visualization</li>
                 <li>• Analytics & BI</li>
@@ -278,16 +267,16 @@ export const EnterpriseHero: React.FC = () => {
             </div>
 
             {/* Node 4: Bottom-Right (Growth & Security) */}
-            <div className="absolute bottom-2 right-0 max-w-[240px] z-10 p-3.5 rounded-[12px] bg-white border border-[#e8e7e1] shadow-2xs">
-              <div className="flex items-center gap-2 mb-1.5">
-                <div className="w-6 h-6 rounded-[5px] bg-[#5c4eb4]/10 text-[#5c4eb4] flex items-center justify-center">
-                  <ShieldCheck className="w-3.5 h-3.5" />
+            <div className="absolute bottom-4 right-0 max-w-[270px] z-10 p-4 sm:p-5 rounded-[14px] bg-white border border-[#e4e3dd] shadow-2xs hover:shadow-xs transition-shadow">
+              <div className="flex items-center gap-2.5 mb-2">
+                <div className="w-7 h-7 rounded-[6px] bg-[#5c4eb4]/10 text-[#5c4eb4] flex items-center justify-center">
+                  <ShieldCheck className="w-4 h-4" />
                 </div>
                 <h2 className="font-mono text-[11px] font-semibold uppercase text-[#18181b] tracking-wider m-0">
                   04 / Growth & Security
                 </h2>
               </div>
-              <ul className="text-[11px] leading-[1.5] text-[#575961] list-none p-0 m-0 space-y-0.5">
+              <ul className="text-[12px] leading-[1.6] text-[#575961] list-none p-0 m-0 space-y-1">
                 <li>• B2B & B2C Lead Gen (AI based)</li>
                 <li>• Digital Marketing & Branding</li>
                 <li>• IT & Security Services</li>
@@ -295,25 +284,25 @@ export const EnterpriseHero: React.FC = () => {
             </div>
           </div>
 
-          {/* Mobile Simplified Diagram (<768px): Purpose-built clean vertical flow */}
+          {/* Mobile Open Flow (<768px): Purpose-built clean vertical diagram directly on canvas */}
           <div className="md:hidden flex flex-col items-center space-y-4">
-            {/* Center Core Hub */}
-            <div className="flex items-center gap-3 p-3 rounded-full bg-[#faf9f5] border border-[#5c4eb4]/30 shadow-2xs">
-              <div className="w-10 h-10 rounded-full bg-white border border-[#5c4eb4] flex items-center justify-center shrink-0">
+            {/* Central Identity Node */}
+            <div className="flex items-center gap-3.5 p-3.5 rounded-full bg-white border border-[#e4e3dd] shadow-2xs">
+              <div className="w-11 h-11 rounded-full bg-[#faf9f5] border border-[#5c4eb4] flex items-center justify-center shrink-0">
                 <Image
                   src="/brand/net-bangla-symbol.png"
                   alt="Net Bangla Core"
-                  width={22}
-                  height={22}
+                  width={26}
+                  height={26}
                   className="object-contain"
                 />
               </div>
-              <div className="pr-3">
+              <div className="pr-4">
                 <span className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#18181b]">
-                  Net Bangla Hub
+                  Net Bangla
                 </span>
-                <span className="block font-sans text-[10px] text-[#575961]">
-                  Delivery Governance
+                <span className="block font-sans text-[11px] text-[#575961]">
+                  Integrated Service Hub
                 </span>
               </div>
             </div>
@@ -323,9 +312,9 @@ export const EnterpriseHero: React.FC = () => {
 
             {/* 4 Connected Category Cards */}
             <div className="w-full grid grid-cols-1 gap-3">
-              <div className="p-3.5 rounded-[10px] bg-white border border-[#e8e7e1]">
-                <div className="flex items-center gap-2 mb-1">
-                  <Headphones className="w-3.5 h-3.5 text-[#5c4eb4]" />
+              <div className="p-4 rounded-[12px] bg-white border border-[#e4e3dd] shadow-2xs">
+                <div className="flex items-center gap-2 mb-1.5">
+                  <Headphones className="w-4 h-4 text-[#5c4eb4]" />
                   <h2 className="font-mono text-[11px] font-semibold uppercase text-[#18181b] m-0">
                     01 / BPO & Operations
                   </h2>
@@ -335,9 +324,9 @@ export const EnterpriseHero: React.FC = () => {
                 </p>
               </div>
 
-              <div className="p-3.5 rounded-[10px] bg-white border border-[#e8e7e1]">
-                <div className="flex items-center gap-2 mb-1">
-                  <Code2 className="w-3.5 h-3.5 text-[#0ea5e9]" />
+              <div className="p-4 rounded-[12px] bg-white border border-[#e4e3dd] shadow-2xs">
+                <div className="flex items-center gap-2 mb-1.5">
+                  <Code2 className="w-4 h-4 text-[#0ea5e9]" />
                   <h2 className="font-mono text-[11px] font-semibold uppercase text-[#18181b] m-0">
                     02 / Software & Web
                   </h2>
@@ -347,9 +336,9 @@ export const EnterpriseHero: React.FC = () => {
                 </p>
               </div>
 
-              <div className="p-3.5 rounded-[10px] bg-white border border-[#e8e7e1]">
-                <div className="flex items-center gap-2 mb-1">
-                  <Sparkles className="w-3.5 h-3.5 text-[#0ea5e9]" />
+              <div className="p-4 rounded-[12px] bg-white border border-[#e4e3dd] shadow-2xs">
+                <div className="flex items-center gap-2 mb-1.5">
+                  <Sparkles className="w-4 h-4 text-[#0ea5e9]" />
                   <h2 className="font-mono text-[11px] font-semibold uppercase text-[#18181b] m-0">
                     03 / AI & Analytics
                   </h2>
@@ -359,9 +348,9 @@ export const EnterpriseHero: React.FC = () => {
                 </p>
               </div>
 
-              <div className="p-3.5 rounded-[10px] bg-white border border-[#e8e7e1]">
-                <div className="flex items-center gap-2 mb-1">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#5c4eb4]" />
+              <div className="p-4 rounded-[12px] bg-white border border-[#e4e3dd] shadow-2xs">
+                <div className="flex items-center gap-2 mb-1.5">
+                  <ShieldCheck className="w-4 h-4 text-[#5c4eb4]" />
                   <h2 className="font-mono text-[11px] font-semibold uppercase text-[#18181b] m-0">
                     04 / Growth & Security
                   </h2>
@@ -371,13 +360,6 @@ export const EnterpriseHero: React.FC = () => {
                 </p>
               </div>
             </div>
-          </div>
-
-          {/* Bottom Caption */}
-          <div className="text-center pt-6 mt-6 border-t border-[#f0eee6]">
-            <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em] text-[#8c8c93]">
-              Illustrative Service Architecture Overview · Multi-disciplinary Enterprise Delivery
-            </span>
           </div>
         </div>
       </div>

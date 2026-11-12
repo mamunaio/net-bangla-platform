@@ -8,6 +8,7 @@ import {
   ShieldCheck,
   ArrowUpRight,
   Layers,
+  Phone,
 } from "lucide-react";
 import { useEnquiry } from "@/context/EnquiryContext";
 import { GsapReveal } from "@/components/animation/GsapReveal";
@@ -23,17 +24,18 @@ const iconMap = {
 
 export const CapabilitiesPortfolioSection: React.FC = () => {
   const { openEnquiry } = useEnquiry();
-  const [activeTab, setActiveTab] = useState("bpo");
+  // Initialize to the exact first category id ("bpo-operations")
+  const [activeTab, setActiveTab] = useState(SERVICE_CATEGORIES[0].id);
   const tabListRef = useRef<HTMLDivElement>(null);
 
   // Sync active tab with URL hash if present
   useEffect(() => {
     const handleHash = () => {
       const hash = window.location.hash.toLowerCase();
-      if (hash.includes("operations")) setActiveTab("bpo");
-      else if (hash.includes("engineering")) setActiveTab("software");
-      else if (hash.includes("ai") || hash.includes("intelligence")) setActiveTab("ai");
-      else if (hash.includes("growth") || hash.includes("security")) setActiveTab("growth");
+      if (hash.includes("operations")) setActiveTab("bpo-operations");
+      else if (hash.includes("engineering")) setActiveTab("digital-engineering");
+      else if (hash.includes("ai") || hash.includes("intelligence")) setActiveTab("ai-data-analytics");
+      else if (hash.includes("growth") || hash.includes("security")) setActiveTab("growth-marketing-security");
     };
 
     handleHash();
@@ -80,11 +82,12 @@ export const CapabilitiesPortfolioSection: React.FC = () => {
       <div id="capability-intelligence" className="scroll-mt-28" />
       <div id="capability-growth" className="scroll-mt-28" />
       <div id="capability-security" className="scroll-mt-28" />
+      <div id="automation" className="scroll-mt-28" />
 
       <div className="site-wrap">
         <GsapReveal>
           {/* Editorial Introduction */}
-          <div className="max-w-[760px] mb-12 sm:mb-16">
+          <div className="max-w-[780px] mb-10 sm:mb-14">
             <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#5c4eb4] font-medium mb-4">
               <Layers className="w-3.5 h-3.5" aria-hidden="true" />
               <span>02 / Core Capabilities</span>
@@ -104,7 +107,7 @@ export const CapabilitiesPortfolioSection: React.FC = () => {
             ref={tabListRef}
             role="tablist"
             aria-label="Service Categories"
-            className="flex flex-wrap gap-2.5 sm:gap-3 p-1.5 bg-[#f0eee6] rounded-[12px] border border-[#e4e2d8] mb-8 sm:mb-12"
+            className="flex flex-wrap gap-2 sm:gap-3 p-1.5 bg-[#f0eee6] rounded-[12px] border border-[#e4e2d8] mb-8 sm:mb-10"
           >
             {SERVICE_CATEGORIES.map((cat, index) => {
               const isSelected = activeTab === cat.id;
@@ -121,7 +124,7 @@ export const CapabilitiesPortfolioSection: React.FC = () => {
                   onKeyDown={(e) => handleKeyDown(e, index)}
                   onClick={() => setActiveTab(cat.id)}
                   type="button"
-                  className={`flex-1 min-w-[140px] sm:min-w-[180px] flex items-center justify-center gap-2.5 px-4 py-3 rounded-[9px] font-mono text-[12px] uppercase tracking-wider font-medium transition-all duration-200 cursor-pointer select-none ${
+                  className={`flex-1 min-w-[140px] sm:min-w-[170px] flex items-center justify-center gap-2.5 px-3.5 py-3 rounded-[9px] font-mono text-[12px] uppercase tracking-wider font-medium transition-all duration-200 cursor-pointer select-none ${
                     isSelected
                       ? "bg-[#18181b] text-white shadow-xs"
                       : "text-[#575961] hover:text-[#18181b] hover:bg-white/60"
@@ -136,7 +139,7 @@ export const CapabilitiesPortfolioSection: React.FC = () => {
             })}
           </div>
 
-          {/* 4 Category Panels (All 12 Original Services rendered in DOM, active tab shown) */}
+          {/* 4 Category Panels (Substantial Split Layout) */}
           {SERVICE_CATEGORIES.map((cat) => {
             const isSelected = activeTab === cat.id;
             const Icon = iconMap[cat.iconName];
@@ -147,78 +150,94 @@ export const CapabilitiesPortfolioSection: React.FC = () => {
                 role="tabpanel"
                 id={`panel-${cat.id}`}
                 aria-labelledby={`tab-${cat.id}`}
-                hidden={!isSelected}
-                className={isSelected ? "block bg-white rounded-[18px] border border-[#e8e7e1] p-6 sm:p-10 shadow-[0_4px_24px_rgba(24,24,27,0.03)]" : "hidden"}
+                className={isSelected ? "block" : "hidden"}
               >
-                {/* Panel Header */}
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 mb-8 border-b border-[#f0eee6]">
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-[10px] bg-[#faf9f5] border border-[#e8e7e1] flex items-center justify-center text-[#5c4eb4] shrink-0">
-                      <Icon className="w-6 h-6" />
-                    </div>
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+                  {/* Left Column: Substantial Pillar Overview Card (5 cols) */}
+                  <div className="lg:col-span-5 p-7 sm:p-9 rounded-[18px] bg-white border border-[#e8e7e1] shadow-2xs flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center gap-2.5 mb-1">
-                        <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#5c4eb4] font-semibold">
+                      <div className="flex items-center justify-between mb-6">
+                        <div className="w-12 h-12 rounded-[10px] bg-[#faf9f5] border border-[#e8e7e1] flex items-center justify-center text-[#5c4eb4]">
+                          <Icon className="w-6 h-6" />
+                        </div>
+                        <span className="font-mono text-[11px] font-semibold text-[#5c4eb4] uppercase tracking-widest">
                           Pillar {cat.number}
                         </span>
-                        <span className="text-[#d4d2c9]">·</span>
-                        <span className="font-mono text-[11px] uppercase tracking-wider text-[#8c8c93]">
-                          3 Original Services
-                        </span>
                       </div>
-                      <h3 className="font-serif text-[24px] sm:text-[30px] font-normal text-[#18181b] m-0">
+
+                      <h3 className="font-serif text-[28px] sm:text-[34px] font-normal leading-[1.14] tracking-[-0.02em] text-[#18181b] m-0 mb-4">
                         {cat.title}
                       </h3>
+
+                      <p className="font-sans text-[14px] sm:text-[15px] leading-[1.75] text-[#575961] m-0 mb-8">
+                        {cat.description}
+                      </p>
+                    </div>
+
+                    <div className="pt-6 border-t border-[#f0eee6] space-y-4">
+                      <Button
+                        variant="primary"
+                        size="md"
+                        className="w-full justify-between"
+                        onClick={(e) => openEnquiry(cat.services[0].title, e.currentTarget)}
+                      >
+                        Consult on {cat.title}
+                      </Button>
+
+                      <a
+                        href="tel:+8801970711632"
+                        className="flex items-center gap-2 font-mono text-[11px] text-[#575961] hover:text-[#18181b] transition-colors"
+                      >
+                        <Phone className="w-3.5 h-3.5 text-[#5c4eb4]" />
+                        <span>Advisory: +880 1970 711632</span>
+                      </a>
                     </div>
                   </div>
 
-                  <Button
-                    variant="primary"
-                    size="md"
-                    onClick={(e) => openEnquiry(cat.services[0].title, e.currentTarget)}
-                  >
-                    Discuss {cat.title}
-                  </Button>
-                </div>
+                  {/* Right Column: 3 Detailed Capability Cards (7 cols) */}
+                  <div className="lg:col-span-7 flex flex-col gap-4">
+                    {cat.services.map((svc, i) => (
+                      <article
+                        key={svc.title}
+                        className="p-6 sm:p-7 rounded-[16px] bg-white border border-[#e8e7e1] hover:border-[#18181b]/30 shadow-2xs hover:shadow-xs transition-all duration-200 flex flex-col justify-between"
+                      >
+                        <div>
+                          <div className="flex items-center justify-between mb-2">
+                            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8c8c93]">
+                              CAPABILITY 0{i + 1}
+                            </span>
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#5c4eb4]" aria-hidden="true" />
+                          </div>
 
-                {/* 3 Services Cards Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  {cat.services.map((svc) => (
-                    <article
-                      key={svc.title}
-                      className="flex flex-col justify-between p-6 rounded-[14px] bg-[#faf9f5] border border-[#e8e7e1] hover:border-[#18181b]/30 hover:bg-white hover:shadow-xs transition-all duration-200"
-                    >
-                      <div>
-                        <span className="inline-block font-mono text-[10px] uppercase tracking-[0.12em] text-[#8c8c93] mb-3">
-                          CAPABILITY
-                        </span>
-                        <h4 className="font-sans text-[16px] sm:text-[17px] font-semibold text-[#18181b] leading-snug m-0 mb-3">
-                          {svc.title}
-                        </h4>
-                        <p className="font-sans text-[13px] leading-[1.7] text-[#575961] m-0 mb-6">
-                          {svc.description}
-                        </p>
-                      </div>
+                          <h4 className="font-sans text-[17px] sm:text-[18px] font-semibold text-[#18181b] leading-snug m-0 mb-2.5">
+                            {svc.title}
+                          </h4>
 
-                      <div className="pt-4 border-t border-[#edebe4]">
-                        <button
-                          type="button"
-                          onClick={(e) => openEnquiry(svc.title, e.currentTarget)}
-                          className="group/btn inline-flex items-center gap-1.5 text-[12px] font-medium text-[#18181b] hover:text-[#5c4eb4] transition-colors cursor-pointer"
-                        >
-                          <span>Enquire about this capability</span>
-                          <ArrowUpRight className="w-3.5 h-3.5 text-[#8c8c93] group-hover/btn:text-[#5c4eb4] group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
-                        </button>
-                      </div>
-                    </article>
-                  ))}
+                          <p className="font-sans text-[13px] sm:text-[14px] leading-[1.7] text-[#575961] m-0 mb-5">
+                            {svc.description}
+                          </p>
+                        </div>
+
+                        <div className="pt-3 border-t border-[#f0eee6]">
+                          <button
+                            type="button"
+                            onClick={(e) => openEnquiry(svc.title, e.currentTarget)}
+                            className="group/btn inline-flex items-center gap-2 text-[12px] font-medium text-[#18181b] hover:text-[#5c4eb4] transition-colors cursor-pointer"
+                          >
+                            <span>Enquire about this capability</span>
+                            <ArrowUpRight className="w-3.5 h-3.5 text-[#8c8c93] group-hover/btn:text-[#5c4eb4] group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
+                          </button>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
                 </div>
               </div>
             );
           })}
 
           {/* Quick Overview Strip: Direct links to all other pillars */}
-          <div className="mt-8 pt-6 border-t border-[#e8e7e1] flex flex-wrap items-center justify-between gap-4 text-[12px] text-[#6b6d76]">
+          <div className="mt-10 pt-6 border-t border-[#e8e7e1] flex flex-wrap items-center justify-between gap-4 text-[12px] text-[#6b6d76]">
             <span className="font-mono text-[11px] uppercase tracking-wider text-[#8c8c93]">
               Switch capability focus:
             </span>

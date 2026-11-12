@@ -1,10 +1,11 @@
 "use client";
 
 import React from "react";
-import { Landmark, ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import { Landmark } from "lucide-react";
 import { useEnquiry } from "@/context/EnquiryContext";
 import { GsapReveal } from "@/components/animation/GsapReveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Button } from "@/components/ui/Button";
 
 export const SectorsSection: React.FC = () => {
   const { openEnquiry } = useEnquiry();
@@ -38,73 +39,85 @@ export const SectorsSection: React.FC = () => {
   ];
 
   return (
-    <section className="py-20 md:py-28 bg-white border-b border-[#d6dfe4]" id="sectors">
+    <section className="py-20 sm:py-28 bg-[#faf9f5] border-b border-[#e8e7e1]" id="sectors">
       <div className="site-wrap">
         <GsapReveal>
-          <SectionHeading
-            label="03 / SECTORS WE SERVE"
-            title={
-              <>
-                Diverse industries.
-                <br />
-                Proven accountability.
-              </>
-            }
-            description="We deliver multidisciplinary outsourcing, software engineering and operations across specialized operating environments."
-          />
+          {/* Section Eyebrow */}
+          <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#5c4eb4] font-medium mb-6">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#5c4eb4]" aria-hidden="true" />
+            <span>03 / Sectors We Serve</span>
+          </div>
+
+          <div className="max-w-[760px] mb-12 sm:mb-16">
+            <h2 className="font-serif text-[38px] sm:text-[48px] md:text-[54px] leading-[1.08] tracking-[-0.03em] font-normal text-[#18181b] m-0 mb-4 text-balance">
+              Diverse industries. Proven accountability.
+            </h2>
+            <p className="font-sans text-[16px] sm:text-[18px] leading-[1.65] text-[#575961] m-0">
+              We deliver multidisciplinary outsourcing, software engineering and operations across specialized operating environments.
+            </p>
+          </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1.3fr] gap-8 lg:gap-12 items-stretch">
-            {/* Featured Left Card: Government & Public Sector */}
-            <article className="bg-gradient-to-br from-[#0c2a3e] via-[#081e2e] to-[#061824] text-white p-8 sm:p-11 rounded-2xl border border-[#1b4461] shadow-[0_12px_36px_rgba(8,28,48,0.16)] flex flex-col justify-between">
-              <div>
-                <div className="w-14 h-14 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-[#72c5e5] mb-8">
-                  <Landmark className="w-7 h-7" aria-hidden="true" />
+            {/* Featured Left Card: Government & Public Sector (Image-led institutional focus) */}
+            <article className="relative overflow-hidden rounded-[20px] bg-[#18181b] text-white p-8 sm:p-10 border border-[#27272a] shadow-xs flex flex-col justify-between">
+              {/* Subtle background image crop */}
+              <div className="absolute inset-0 z-0 opacity-20 pointer-events-none">
+                <Image
+                  src="/assets/operations.jpg"
+                  alt="Government and public sector infrastructure"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 45vw"
+                  className="object-cover object-center"
+                />
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#18181b] via-[#18181b]/90 to-transparent z-0 pointer-events-none" />
+
+              <div className="relative z-10">
+                <div className="w-12 h-12 rounded-[10px] bg-white/10 border border-white/15 flex items-center justify-center text-[#0ea5e9] mb-6">
+                  <Landmark className="w-6 h-6" aria-hidden="true" />
                 </div>
 
-                <span className="text-[10px] uppercase tracking-[2px] text-[#8fc4d7] font-bold block mb-3">
+                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#0ea5e9] font-semibold block mb-2.5">
                   FEATURED INSTITUTIONAL SECTOR
                 </span>
 
-                <h3 className="text-[30px] sm:text-[36px] font-normal leading-[1.18] tracking-[-1px] text-white m-0 mb-4">
+                <h3 className="font-serif text-[28px] sm:text-[34px] font-normal leading-[1.15] text-white m-0 mb-4">
                   Government &<br />Public Sector
                 </h3>
 
-                <p className="text-[14px] leading-[1.85] text-[#b8d1df] max-w-[380px] m-0 mb-8">
+                <p className="font-sans text-[14px] sm:text-[15px] leading-[1.8] text-[#c4c4cc] max-w-[420px] m-0 mb-8">
                   Dedicated business process support, IT-enabled services and secure systems
                   integration engineered for public sector compliance, citizen services and institutional requirements.
                 </p>
               </div>
 
-              <div className="pt-6 border-t border-white/15">
-                <button
-                  type="button"
+              <div className="relative z-10 pt-6 border-t border-white/15">
+                <Button
+                  variant="secondary"
+                  size="md"
+                  className="w-full justify-between"
                   onClick={(e) => openEnquiry("Public sector solutions", e.currentTarget)}
-                  className="group w-full inline-flex items-center justify-between min-h-[48px] px-6 py-3 bg-white/10 hover:bg-white/18 text-white text-[13px] font-semibold rounded-[11px] border border-white/20 hover:border-white/35 backdrop-blur-xs transition-all cursor-pointer active:scale-[0.98]"
                 >
-                  <span>Discuss institutional requirements</span>
-                  <ArrowUpRight
-                    className="w-4 h-4 text-[#8fc4d7] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    aria-hidden="true"
-                  />
-                </button>
+                  Discuss institutional requirements
+                </Button>
               </div>
             </article>
 
-            {/* Right List of Sectors: Non-clickable items styled as informative cards, not links */}
+            {/* Right List of Sectors: Non-clickable items styled as clean informative cards */}
             <div className="grid grid-cols-1 gap-3.5">
               {sectors.map((sector) => (
                 <div
                   key={sector.num}
-                  className="p-5 rounded-xl border border-[#e5ecf0] bg-[#fafcfd] flex items-start gap-4"
+                  className="p-5 rounded-[14px] border border-[#e8e7e1] bg-white shadow-2xs flex items-start gap-4 hover:border-[#18181b]/20 transition-colors"
                 >
-                  <span className="text-[12px] font-bold text-[#14628e] bg-[#eaf3f8] w-9 h-9 rounded-lg flex items-center justify-center shrink-0">
+                  <span className="font-mono text-[11px] font-bold text-[#5c4eb4] bg-[#faf9f5] border border-[#e8e7e1] w-9 h-9 rounded-[8px] flex items-center justify-center shrink-0">
                     {sector.num}
                   </span>
                   <div>
-                    <h4 className="text-[16px] font-semibold text-[#102b40] m-0 mb-1 leading-snug">
+                    <h4 className="font-sans text-[16px] font-semibold text-[#18181b] m-0 mb-1 leading-snug">
                       {sector.title}
                     </h4>
-                    <p className="text-[12px] text-[#556977] leading-[1.65] m-0">
+                    <p className="font-sans text-[13px] text-[#575961] leading-[1.65] m-0">
                       {sector.desc}
                     </p>
                   </div>

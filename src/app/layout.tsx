@@ -75,7 +75,7 @@ export default function RootLayout({
       lang="en"
       className={`scroll-smooth ${newsreader.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen flex flex-col bg-white text-[#102b40] antialiased">
+      <body className="min-h-screen flex flex-col bg-[#faf9f5] text-[#18181b] antialiased">
         <EnquiryProvider>
           <Header />
           <div className="flex-1">{children}</div>

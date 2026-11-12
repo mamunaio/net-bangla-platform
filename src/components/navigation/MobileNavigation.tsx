@@ -55,9 +55,8 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
         <Link
           href="/about"
           onClick={onClose}
-          className={`py-2.5 border-b border-[#e8e7e1] flex items-center justify-between ${
-            pathname === "/about" ? "text-[#5c4eb4] font-semibold" : "hover:text-[#5c4eb4]"
-          }`}
+          className={`py-2.5 border-b border-[#e8e7e1] flex items-center justify-between ${pathname === "/about" ? "text-[#5c4eb4] font-semibold" : "hover:text-[#5c4eb4]"
+            }`}
         >
           <span>About us</span>
           <ArrowUpRight className="w-4 h-4 text-[#8c8c93]" />
