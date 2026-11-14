@@ -39,7 +39,7 @@ export const Button: React.FC<ButtonProps> = ({
 }) => {
   // Base button styles: min 44px touch target, fixed container, refined corner radius
   const baseStyles =
-    "group inline-flex items-center justify-between font-sans transition-all duration-200 cursor-pointer select-none text-left rounded-[8px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#18181b] focus-visible:ring-offset-2 active:scale-[0.985] disabled:opacity-50 disabled:pointer-events-none";
+    "group inline-flex items-center justify-between font-sans transition-[transform,background-color,border-color,box-shadow,color] duration-200 ease-out cursor-pointer select-none text-left rounded-[8px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#18181b] focus-visible:ring-offset-2 active:scale-[0.985] disabled:opacity-50 disabled:pointer-events-none";
 
   let sizeStyles = "min-h-[46px] px-4 sm:px-5 py-2 text-[13px] gap-3";
   let tileStyles = "w-6 h-6 sm:w-7 sm:h-7 rounded-[5px] text-[12px]";
@@ -98,7 +98,7 @@ export const Button: React.FC<ButtonProps> = ({
       <span className="leading-snug tracking-[0.01em]">{children}</span>
       {showArrow && (
         <span
-          className={`flex items-center justify-center shrink-0 transition-all duration-200 ${tileStyles} ${arrowTileColorStyles}`}
+          className={`flex items-center justify-center shrink-0 transition-[background-color,border-color,color,transform] duration-200 ${tileStyles} ${arrowTileColorStyles}`}
           aria-hidden="true"
         >
           <IconComponent className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

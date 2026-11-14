@@ -4,7 +4,7 @@ import React, { useRef, useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, X, Phone, ArrowRight } from "lucide-react";
+import { ChevronDown, Menu, X, ArrowRight, FileText } from "lucide-react";
 import { useEnquiry } from "@/context/EnquiryContext";
 
 import { ServicesMegaMenu } from "./ServicesMegaMenu";
@@ -35,10 +35,10 @@ export const Header: React.FC = () => {
     };
   }, []);
 
-  // Passive scroll listener for subtle header elevation
+  // Passive scroll listener for kinetic morphing flight deck
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 25);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -93,7 +93,7 @@ export const Header: React.FC = () => {
     if (megaTimeoutRef.current) clearTimeout(megaTimeoutRef.current);
     megaTimeoutRef.current = setTimeout(() => {
       setIsMegaOpen(false);
-    }, 180);
+    }, 200);
   };
 
   // Gliding capsule position handler (works on mouse hover and keyboard focus)
@@ -120,7 +120,7 @@ export const Header: React.FC = () => {
     if (megaTimeoutRef.current) clearTimeout(megaTimeoutRef.current);
     megaTimeoutRef.current = setTimeout(() => {
       setIsMegaOpen(false);
-    }, 180);
+    }, 200);
   };
 
   const handleMegaMenuMouseEnter = () => {
@@ -135,7 +135,7 @@ export const Header: React.FC = () => {
     if (megaTimeoutRef.current) clearTimeout(megaTimeoutRef.current);
     megaTimeoutRef.current = setTimeout(() => {
       setIsMegaOpen(false);
-    }, 180);
+    }, 200);
   };
 
   const handleOtherNavHover = (e: React.MouseEvent<HTMLElement> | React.FocusEvent<HTMLElement>) => {
@@ -148,46 +148,54 @@ export const Header: React.FC = () => {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full pt-2 sm:pt-4 px-3 sm:px-6 lg:px-8 pointer-events-none transition-[padding] duration-200 relative">
+    <header className="fixed top-0 left-0 right-0 z-50 w-full pt-2.5 sm:pt-3.5 px-3 sm:px-6 lg:px-8 pointer-events-none transition-[padding] duration-300">
+      {/* 
+        Sovereign Kinetic Flight Deck:
+        Exact navigation items from user reference image (About, Services, AI Automation, Success Story, Sales Enquiry, Technology Partners, Contact, Business Profile).
+        All items strictly single-line (whitespace-nowrap flex-shrink-0).
+      */}
       <div
         ref={headerRef}
         onMouseLeave={handleNavMouseLeave}
         onBlur={handleFocusOut}
-        className={`pointer-events-auto max-w-[1300px] mx-auto rounded-2xl sm:rounded-full bg-white/95 backdrop-blur-2xl border border-slate-200/90 transition-[box-shadow,border-color,background-color] duration-200 relative overflow-hidden px-3 sm:px-6 ${
+        className={`pointer-events-auto mx-auto rounded-full bg-[#06152b]/92 backdrop-blur-2xl border transition-[max-width,padding,background-color,border-color,box-shadow,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] relative overflow-visible ${
           isScrolled
-            ? "shadow-[0_16px_45px_rgba(0,0,0,0.12)] border-slate-300/90 bg-white"
-            : "shadow-[0_10px_35px_rgba(0,0,0,0.08)]"
+            ? "max-w-[1360px] px-4 sm:px-6 py-2 bg-[#06152b]/98 border-slate-600/90 shadow-[0_20px_50px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.22),0_0_35px_rgba(6,182,212,0.1)] scale-[0.995]"
+            : "max-w-[1420px] px-5 sm:px-8 py-2.5 sm:py-3 bg-[#06152b]/88 border-slate-700/80 shadow-[0_16px_45px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.16)] hover:border-slate-500/80 hover:shadow-[0_22px_60px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.25)]"
         }`}
       >
-        <div className="flex items-center justify-between h-[58px] sm:h-[76px]">
-          {/* Left: Brand Identity */}
+        <div className="flex items-center justify-between h-[52px] sm:h-[60px] relative z-10 gap-2 sm:gap-4 lg:gap-6">
+          
+          {/* Left: Sovereign Brand Identity */}
           <Link
             href="/"
-            className="flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 rounded-xl transition-transform duration-200 hover:scale-[1.02]"
+            className="flex-shrink-0 flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06152b] rounded-full px-1.5 py-1 transition-transform duration-200 hover:scale-[1.02]"
             aria-label="Net Bangla Limited home"
           >
-            <div className="relative w-[132px] sm:w-[164px] h-[34px] sm:h-[42px] flex items-center">
+            <div className={`relative transition-[width,height] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] flex items-center flex-shrink-0 ${
+              isScrolled ? "w-[125px] sm:w-[150px] h-[32px] sm:h-[38px]" : "w-[135px] sm:w-[165px] h-[34px] sm:h-[40px]"
+            }`}>
               <Image
-                src="/brand/net-bangla-logo.png"
+                src="/brand/net-bangla-logo-white.svg"
                 alt="Net Bangla Limited"
                 fill
                 priority
-                sizes="(max-width: 640px) 132px, 164px"
-                className="object-contain object-left"
+                sizes="(max-width: 640px) 135px, 165px"
+                className="object-contain object-left transition-opacity duration-200 group-hover:opacity-95"
               />
             </div>
           </Link>
 
-          {/* Center: Executive Navigation (Desktop) */}
+          {/* Center: Desktop Navigation Bar with exact structure from Image 2 */}
           <nav
             ref={navContainerRef}
             aria-label="Main navigation"
             onMouseLeave={() => setHoveredNav((prev) => ({ ...prev, opacity: 0 }))}
-            className="hidden md:flex items-center gap-1 p-1 rounded-full bg-slate-100/90 border border-slate-200/80 relative shadow-inner"
+            className="hidden xl:flex items-center gap-1 sm:gap-1.5 p-1 rounded-full bg-slate-950/75 backdrop-blur-xl border border-white/[0.08] relative shadow-[inset_0_1px_3px_rgba(0,0,0,0.5)] flex-shrink-0"
           >
             {/* Smooth Gliding Capsule Backdrop */}
             <div
-              className="pointer-events-none absolute h-[34px] rounded-full bg-white shadow-[0_2px_8px_rgba(0,0,0,0.08)] border border-slate-200/90 transition-all duration-200 ease-out -z-10"
+              className="pointer-events-none absolute h-[32px] sm:h-[34px] rounded-full bg-white/[0.08] border border-white/[0.12] shadow-[0_2px_10px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.12)] transition-[left,width,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] z-0"
               style={{
                 left: `${hoveredNav.left}px`,
                 width: `${hoveredNav.width}px`,
@@ -198,7 +206,21 @@ export const Header: React.FC = () => {
               aria-hidden="true"
             />
 
-            {/* Services Dropdown Trigger with Hover, Focus and Click Support */}
+            {/* 1. About */}
+            <Link
+              href="/about"
+              onMouseEnter={handleOtherNavHover}
+              onFocus={handleOtherNavHover}
+              className={`relative z-10 flex-shrink-0 px-3.5 py-1.5 rounded-full font-sans text-[13.5px] font-medium whitespace-nowrap tracking-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06152b] transition-colors duration-150 select-none ${
+                pathname === "/about"
+                  ? "text-cyan-400 font-bold drop-shadow-[0_0_8px_rgba(34,211,238,0.5)]"
+                  : "text-slate-300 hover:text-white"
+              }`}
+            >
+              <span className="whitespace-nowrap">About</span>
+            </Link>
+
+            {/* 2. Services Dropdown Trigger */}
             <button
               ref={servicesBtnRef}
               type="button"
@@ -208,87 +230,95 @@ export const Header: React.FC = () => {
               onFocus={handleServicesMouseEnter}
               aria-expanded={isMegaOpen}
               aria-controls="services-menu"
-              className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full font-sans text-[13.5px] font-medium tracking-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 transition-colors cursor-pointer select-none ${
+              className={`relative z-10 flex-shrink-0 flex items-center gap-1 px-3.5 py-1.5 rounded-full font-sans text-[13.5px] font-medium whitespace-nowrap tracking-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06152b] transition-colors duration-150 cursor-pointer select-none group ${
                 isMegaOpen
-                  ? "text-slate-950 font-semibold"
-                  : "text-slate-700 hover:text-slate-950"
+                  ? "text-cyan-400 font-bold drop-shadow-[0_0_8px_rgba(34,211,238,0.5)]"
+                  : "text-slate-300 hover:text-white"
               }`}
             >
-              <span>Services</span>
+              <span className="whitespace-nowrap">Services</span>
               <ChevronDown
-                className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                  isMegaOpen ? "rotate-180 text-cyan-600" : "text-slate-400"
+                className={`w-3.5 h-3.5 transition-transform duration-200 flex-shrink-0 ${
+                  isMegaOpen
+                    ? "rotate-180 text-cyan-400 drop-shadow-[0_0_6px_rgba(34,211,238,0.6)]"
+                    : "text-slate-400 group-hover:text-slate-200"
                 }`}
                 aria-hidden="true"
               />
             </button>
 
+            {/* 3. AI Automation (Featured Pill Highlight as in Reference Image 2) */}
             <Link
-              href="/about"
+              href="/#capability-ai"
               onMouseEnter={handleOtherNavHover}
               onFocus={handleOtherNavHover}
-              className={`px-4 py-1.5 rounded-full font-sans text-[13.5px] font-medium tracking-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 transition-colors select-none ${
-                pathname === "/about"
-                  ? "text-slate-950 font-semibold"
-                  : "text-slate-700 hover:text-slate-950"
-              }`}
+              className="relative z-10 flex-shrink-0 inline-flex items-center px-3.5 py-1 rounded-full bg-blue-600 hover:bg-blue-500 active:scale-[0.98] text-white font-sans text-[13px] font-semibold tracking-wide whitespace-nowrap shadow-[0_0_15px_rgba(37,99,235,0.45)] hover:shadow-[0_0_22px_rgba(37,99,235,0.65)] transition-[transform,box-shadow,background-color] duration-200 ease-out select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06152b]"
             >
-              About us
+              <span className="whitespace-nowrap">AI Automation</span>
             </Link>
 
+            {/* 4. Success Story */}
             <Link
               href="/#achievements"
               onMouseEnter={handleOtherNavHover}
               onFocus={handleOtherNavHover}
-              className="px-4 py-1.5 rounded-full font-sans text-[13.5px] font-medium tracking-normal text-slate-700 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 transition-colors select-none"
+              className="relative z-10 flex-shrink-0 px-3.5 py-1.5 rounded-full font-sans text-[13.5px] font-medium whitespace-nowrap tracking-normal text-slate-300 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06152b] transition-colors duration-150 select-none"
             >
-              Achievements
+              <span className="whitespace-nowrap">Success Story</span>
             </Link>
 
+            {/* 5. Sales Enquiry */}
+            <button
+              type="button"
+              onClick={(e) => openEnquiry("Sales Enquiry", e.currentTarget)}
+              onMouseEnter={handleOtherNavHover}
+              onFocus={handleOtherNavHover}
+              className="relative z-10 flex-shrink-0 px-3.5 py-1.5 rounded-full font-sans text-[13.5px] font-medium whitespace-nowrap tracking-normal text-slate-300 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06152b] transition-colors duration-150 cursor-pointer select-none"
+            >
+              <span className="whitespace-nowrap">Sales Enquiry</span>
+            </button>
+
+            {/* 6. Technology Partners */}
+            <Link
+              href="/#credentials"
+              onMouseEnter={handleOtherNavHover}
+              onFocus={handleOtherNavHover}
+              className="relative z-10 flex-shrink-0 px-3.5 py-1.5 rounded-full font-sans text-[13.5px] font-medium whitespace-nowrap tracking-normal text-slate-300 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06152b] transition-colors duration-150 select-none"
+            >
+              <span className="whitespace-nowrap">Technology Partners</span>
+            </Link>
+
+            {/* 7. Contact */}
             <Link
               href="/#experience"
               onMouseEnter={handleOtherNavHover}
               onFocus={handleOtherNavHover}
-              className="px-4 py-1.5 rounded-full font-sans text-[13.5px] font-medium tracking-normal text-slate-700 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 transition-colors select-none"
+              className="relative z-10 flex-shrink-0 px-3.5 py-1.5 rounded-full font-sans text-[13.5px] font-medium whitespace-nowrap tracking-normal text-slate-300 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06152b] transition-colors duration-150 select-none"
             >
-              Experience
+              <span className="whitespace-nowrap">Contact</span>
             </Link>
           </nav>
 
-          {/* Right: Operational Status, Direct Phone & Primary CTA */}
-          <div className="flex items-center gap-3 sm:gap-4">
-            {/* Live Operational Status Beacon */}
-            <div className="hidden xl:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100/90 border border-slate-200/90 shadow-2xs font-sans text-xs text-slate-700">
-              <span
-                className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.5)]"
+          {/* Right: Signature Business Profile CTA Button (from Image 2) */}
+          <div className="flex items-center gap-3 flex-shrink-0">
+            <button
+              type="button"
+              onClick={(e) => openEnquiry("Business Profile Request", e.currentTarget)}
+              aria-label="Request Net Bangla enterprise business profile"
+              className="hidden sm:inline-flex group relative items-center gap-2 px-5 sm:px-6 py-2 sm:py-2.5 rounded-full overflow-hidden text-white font-sans text-[13.5px] font-bold tracking-wide whitespace-nowrap bg-gradient-to-r from-blue-600 via-blue-500 to-blue-600 hover:from-blue-500 hover:to-blue-600 border border-blue-400/40 shadow-[0_4px_18px_rgba(37,99,235,0.45),inset_0_1px_1px_rgba(255,255,255,0.6)] hover:shadow-[0_6px_25px_rgba(37,99,235,0.65),inset_0_1px_2px_rgba(255,255,255,0.8)] hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06152b] transition-[transform,box-shadow,background-color] duration-200 cursor-pointer flex-shrink-0 select-none"
+            >
+              {/* Slanted Internal Crystalline Sheen Sweep */}
+              <div
+                className="absolute inset-0 -translate-x-full group-hover:translate-x-[250%] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] bg-gradient-to-r from-transparent via-white/40 to-transparent -skew-x-12 pointer-events-none"
                 aria-hidden="true"
               />
-              <span className="font-semibold text-slate-900">24/7 Operations</span>
-            </div>
-
-            <a
-              href="tel:+8801970711632"
-              className="hidden lg:flex items-center gap-2 font-sans text-[12.5px] font-medium text-slate-700 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 transition-colors px-2.5 py-1.5 rounded-lg hover:bg-slate-100"
-              aria-label="Direct telephone line: +880 1970 711632"
-            >
-              <Phone className="w-3.5 h-3.5 text-cyan-600" aria-hidden="true" />
-              <span>+880 1970 711632</span>
-            </a>
-
-            <div className="hidden sm:block">
-              <button
-                type="button"
-                onClick={(e) => openEnquiry("Business operations", e.currentTarget)}
-                aria-label="Open project enquiry dialog"
-                className="group relative inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-950 hover:bg-slate-900 active:scale-[0.98] border border-slate-800 hover:border-slate-700 text-white font-sans text-[13.5px] font-medium tracking-wide shadow-[0_4px_14px_rgba(0,0,0,0.25)] hover:shadow-[0_6px_20px_rgba(0,0,0,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 transition-[transform,box-shadow,border-color,background-color] duration-200 cursor-pointer"
-              >
-                <span className="group-hover:text-cyan-100 transition-colors">Let’s talk</span>
-                <ArrowRight
-                  className="w-3.5 h-3.5 text-slate-300 group-hover:text-cyan-300 group-hover:translate-x-0.5 transition-transform duration-200"
-                  aria-hidden="true"
-                />
-              </button>
-            </div>
+              <FileText className="w-3.5 h-3.5 text-blue-100 flex-shrink-0" />
+              <span className="relative z-10 font-bold whitespace-nowrap">Business Profile</span>
+              <ArrowRight
+                className="w-3.5 h-3.5 text-blue-100 group-hover:translate-x-1 transition-transform duration-200 relative z-10 flex-shrink-0"
+                aria-hidden="true"
+              />
+            </button>
 
             {/* Mobile Menu Toggle Button */}
             <button
@@ -296,19 +326,20 @@ export const Header: React.FC = () => {
               onClick={toggleMobile}
               aria-expanded={isMobileOpen}
               aria-label="Toggle navigation menu"
-              className="md:hidden p-2 rounded-lg text-slate-800 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 transition-colors cursor-pointer"
+              className="xl:hidden p-2 rounded-full text-slate-200 hover:text-white bg-slate-950/60 hover:bg-slate-900 border border-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06152b] transition-colors cursor-pointer flex-shrink-0"
             >
               {isMobileOpen ? (
-                <X className="w-5 h-5 text-slate-800" aria-hidden="true" />
+                <X className="w-5 h-5 text-white" aria-hidden="true" />
               ) : (
-                <Menu className="w-5 h-5 text-slate-800" aria-hidden="true" />
+                <Menu className="w-5 h-5 text-white" aria-hidden="true" />
               )}
             </button>
           </div>
+
         </div>
       </div>
 
-      {/* Services Dropdown Panel with Hover Keep-Alive */}
+      {/* Services Mega Menu HUD Panel (Exact 5 columns from Image 3) */}
       <ServicesMegaMenu
         isOpen={isMegaOpen}
         onClose={() => setIsMegaOpen(false)}

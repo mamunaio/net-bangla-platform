@@ -27,7 +27,7 @@ export const AiEditorialSection: React.FC = () => {
                 Make technology
                 <br />
                 work harder.{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#94e2f7] to-[#81aef5] font-medium">
+                <span className="text-[#94e2f7] font-medium">
                   For your business.
                 </span>
               </h2>
@@ -39,7 +39,7 @@ export const AiEditorialSection: React.FC = () => {
               <button
                 type="button"
                 onClick={(e) => openEnquiry("AI, data & intelligence", e.currentTarget)}
-                className="group inline-flex items-center gap-3 min-h-[48px] px-6 py-3 bg-gradient-to-b from-[#1875ab] to-[#115a85] hover:from-[#1b80bc] hover:to-[#136697] text-white text-[13px] font-semibold rounded-[11px] border border-[#278fcb]/60 shadow-[0_4px_16px_rgba(10,45,70,0.3)] active:scale-[0.98] transition-all cursor-pointer"
+                className="group inline-flex items-center gap-3 min-h-[48px] px-6 py-3 bg-gradient-to-b from-[#1875ab] to-[#115a85] hover:from-[#1b80bc] hover:to-[#136697] text-white text-[13px] font-semibold rounded-[11px] border border-[#278fcb]/60 shadow-[0_4px_16px_rgba(10,45,70,0.3)] hover:shadow-[0_6px_20px_rgba(10,45,70,0.45)] active:scale-[0.98] transition-[transform,background-color,border-color,box-shadow] duration-200 ease-out cursor-pointer"
               >
                 <span>Explore AI-Powered Services</span>
                 <ArrowUpRight

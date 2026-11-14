@@ -131,7 +131,7 @@ export const Footer: React.FC = () => {
                   Your Trusted Outsourcing Partner. Delivering omnichannel contact center operations, finance BPO, IT enabled services, and AI automation globally across government, telecom, banking, healthcare, and enterprise sectors.
                 </p>
 
-                {/* Social Media Row: Refined Muted Dark Tiles */}
+                {/* Social Media Row: Refined Muted Dark Tiles with Tactile Micro-Interactions */}
                 <div className="flex items-center gap-2.5 mb-10">
                   {SOCIAL_LINKS.map((item) => (
                     <a
@@ -141,7 +141,7 @@ export const Footer: React.FC = () => {
                       rel="noopener noreferrer"
                       title={`${item.name} (opens in a new tab)`}
                       aria-label={`${item.name} (opens in a new tab)`}
-                      className="group w-9 h-9 rounded-lg bg-neutral-900 border border-neutral-700/80 hover:bg-neutral-800 hover:border-cyan-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 transition-colors flex items-center justify-center cursor-pointer shadow-xs"
+                      className="group w-9 h-9 rounded-lg bg-neutral-900 border border-neutral-700/80 hover:bg-neutral-800 hover:border-cyan-400 hover:-translate-y-0.5 hover:shadow-[0_6px_20px_rgba(6,182,212,0.25)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 transition-[transform,background-color,border-color,box-shadow] duration-200 ease-out flex items-center justify-center cursor-pointer shadow-xs"
                     >
                       {item.icon}
                       <span className="sr-only">(opens in new tab)</span>
@@ -162,7 +162,7 @@ export const Footer: React.FC = () => {
                       <div
                         key={item.name}
                         title={`${item.name} - ${item.label}`}
-                        className="h-9 px-3 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center gap-2 text-neutral-200"
+                        className="h-9 px-3 rounded-lg bg-neutral-900 border border-neutral-800 hover:border-cyan-500/50 hover:bg-neutral-850 hover:-translate-y-0.5 transition-[transform,border-color,background-color] duration-200 ease-out flex items-center gap-2 text-neutral-200 cursor-default"
                       >
                         <Icon className="w-3.5 h-3.5 text-cyan-400 shrink-0" aria-hidden="true" />
                         <span className="font-mono text-xs font-bold tracking-wider text-white">
@@ -198,7 +198,7 @@ export const Footer: React.FC = () => {
                           onClick={(e) => openEnquiry(`${service} - Enquiry`, e.currentTarget)}
                           aria-haspopup="dialog"
                           aria-controls="enquiry-dialog"
-                          className="text-left text-neutral-300 hover:text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400 rounded transition-colors cursor-pointer leading-relaxed block"
+                          className="text-left text-neutral-300 hover:text-cyan-300 hover:translate-x-1 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400 rounded transition-[color,transform] duration-200 ease-out cursor-pointer leading-relaxed block"
                         >
                           {service}
                         </button>
@@ -218,7 +218,7 @@ export const Footer: React.FC = () => {
                   <li>
                     <Link
                       href="/about"
-                      className="text-neutral-300 hover:text-white transition-colors leading-relaxed block focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400 rounded"
+                      className="text-neutral-300 hover:text-cyan-300 hover:translate-x-1 transition-[color,transform] duration-200 ease-out leading-relaxed block focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400 rounded"
                     >
                       About Us
                     </Link>
@@ -229,7 +229,7 @@ export const Footer: React.FC = () => {
                       onClick={(e) => openEnquiry("Contact Advisory - Enquiry", e.currentTarget)}
                       aria-haspopup="dialog"
                       aria-controls="enquiry-dialog"
-                      className="text-left text-neutral-300 hover:text-white transition-colors leading-relaxed block cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400 rounded"
+                      className="text-left text-neutral-300 hover:text-cyan-300 hover:translate-x-1 transition-[color,transform] duration-200 ease-out leading-relaxed block cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400 rounded"
                     >
                       Contact Advisory
                     </button>
@@ -237,7 +237,7 @@ export const Footer: React.FC = () => {
                   <li>
                     <Link
                       href="/about#company"
-                      className="text-neutral-300 hover:text-white transition-colors leading-relaxed block focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400 rounded"
+                      className="text-neutral-300 hover:text-cyan-300 hover:translate-x-1 transition-[color,transform] duration-200 ease-out leading-relaxed block focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400 rounded"
                     >
                       Company Business Profile
                     </Link>
@@ -245,7 +245,7 @@ export const Footer: React.FC = () => {
                   <li>
                     <Link
                       href="/#partners"
-                      className="text-neutral-300 hover:text-white transition-colors leading-relaxed block focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400 rounded"
+                      className="text-neutral-300 hover:text-cyan-300 hover:translate-x-1 transition-[color,transform] duration-200 ease-out leading-relaxed block focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400 rounded"
                     >
                       Regulatory Accreditations
                     </Link>
@@ -256,7 +256,7 @@ export const Footer: React.FC = () => {
                       onClick={(e) => handleOpenGovernance("privacy", e)}
                       aria-haspopup="dialog"
                       aria-controls="governance-dialog"
-                      className="text-left text-neutral-300 hover:text-white transition-colors leading-relaxed block cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400 rounded"
+                      className="text-left text-neutral-300 hover:text-cyan-300 hover:translate-x-1 transition-[color,transform] duration-200 ease-out leading-relaxed block cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400 rounded"
                     >
                       Privacy Policy &amp; GDPR
                     </button>
@@ -267,7 +267,7 @@ export const Footer: React.FC = () => {
                       onClick={(e) => handleOpenGovernance("security", e)}
                       aria-haspopup="dialog"
                       aria-controls="governance-dialog"
-                      className="text-left text-neutral-300 hover:text-white transition-colors leading-relaxed block cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400 rounded"
+                      className="text-left text-neutral-300 hover:text-cyan-300 hover:translate-x-1 transition-[color,transform] duration-200 ease-out leading-relaxed block cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400 rounded"
                     >
                       Data Security &amp; ISO Controls
                     </button>
@@ -281,7 +281,7 @@ export const Footer: React.FC = () => {
                   <li>
                     <Link
                       href="/about"
-                      className="text-neutral-300 hover:text-white transition-colors block focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400 rounded"
+                      className="text-neutral-300 hover:text-cyan-300 hover:translate-x-1 transition-[color,transform] duration-200 ease-out block focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400 rounded"
                     >
                       Global Delivery SLA
                     </Link>
@@ -292,7 +292,7 @@ export const Footer: React.FC = () => {
                       onClick={(e) => handleOpenGovernance("security", e)}
                       aria-haspopup="dialog"
                       aria-controls="governance-dialog"
-                      className="text-left text-neutral-300 hover:text-white transition-colors block cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400 rounded"
+                      className="text-left text-neutral-300 hover:text-cyan-300 hover:translate-x-1 transition-[color,transform] duration-200 ease-out block cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400 rounded"
                     >
                       Zero-Trust Compliance
                     </button>
@@ -344,16 +344,16 @@ export const Footer: React.FC = () => {
                   <div className="pt-3 border-t border-neutral-800 text-xs space-y-1.5">
                     <a
                       href="tel:+8801970711632"
-                      className="flex items-center gap-2 text-neutral-200 hover:text-white font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400 rounded py-0.5"
+                      className="group flex items-center gap-2 text-neutral-200 hover:text-cyan-300 hover:translate-x-1 font-medium transition-[color,transform] duration-200 ease-out focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400 rounded py-0.5"
                     >
-                      <Phone className="w-3.5 h-3.5 text-cyan-400 shrink-0" aria-hidden="true" />
+                      <Phone className="w-3.5 h-3.5 text-cyan-400 group-hover:text-cyan-300 shrink-0 transition-colors duration-200" aria-hidden="true" />
                       <span>+88 01970 711632</span>
                     </a>
                     <a
                       href="mailto:info@netbanglaltd.com"
-                      className="flex items-center gap-2 text-neutral-300 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400 rounded py-0.5"
+                      className="group flex items-center gap-2 text-neutral-300 hover:text-cyan-300 hover:translate-x-1 transition-[color,transform] duration-200 ease-out focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400 rounded py-0.5"
                     >
-                      <Mail className="w-3.5 h-3.5 text-cyan-400 shrink-0" aria-hidden="true" />
+                      <Mail className="w-3.5 h-3.5 text-cyan-400 group-hover:text-cyan-300 shrink-0 transition-colors duration-200" aria-hidden="true" />
                       <span>info@netbanglaltd.com</span>
                     </a>
                   </div>
@@ -373,7 +373,7 @@ export const Footer: React.FC = () => {
                 onClick={(e) => handleOpenGovernance("terms", e)}
                 aria-haspopup="dialog"
                 aria-controls="governance-dialog"
-                className="hover:text-neutral-200 transition-colors cursor-pointer text-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400 rounded"
+                className="hover:text-cyan-400 transition-colors duration-150 cursor-pointer text-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400 rounded"
               >
                 Terms of Service
               </button>
@@ -382,7 +382,7 @@ export const Footer: React.FC = () => {
                 onClick={(e) => handleOpenGovernance("privacy", e)}
                 aria-haspopup="dialog"
                 aria-controls="governance-dialog"
-                className="hover:text-neutral-200 transition-colors cursor-pointer text-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400 rounded"
+                className="hover:text-cyan-400 transition-colors duration-150 cursor-pointer text-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400 rounded"
               >
                 Privacy Policy
               </button>
@@ -391,7 +391,7 @@ export const Footer: React.FC = () => {
                 onClick={(e) => handleOpenGovernance("security", e)}
                 aria-haspopup="dialog"
                 aria-controls="governance-dialog"
-                className="hover:text-neutral-200 transition-colors cursor-pointer text-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400 rounded"
+                className="hover:text-cyan-400 transition-colors duration-150 cursor-pointer text-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400 rounded"
               >
                 Data Security
               </button>

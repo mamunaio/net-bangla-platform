@@ -1,127 +1,184 @@
 "use client";
 
-import React, { memo } from "react";
+import React, { useEffect, useRef } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import {
   ArrowRight,
-  CheckCircle2,
   ShieldCheck,
-  Globe2,
-  Headphones,
+  Award,
+  CheckCircle2,
+  FileText,
 } from "lucide-react";
+import gsap from "gsap";
 import { useEnquiry } from "@/context/EnquiryContext";
 
-export const EnterpriseHero: React.FC = memo(function EnterpriseHero() {
+export const EnterpriseHero: React.FC = () => {
   const { openEnquiry } = useEnquiry();
+  const heroRef = useRef<HTMLElement>(null);
+
+  // Smooth cinematic entrance animation using GSAP
+  useEffect(() => {
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReducedMotion || !heroRef.current) return;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+      // 1. Cinematic Background Image gentle focus
+      tl.fromTo(
+        ".hero-bg-media",
+        { scale: 1.05, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 1.2, ease: "power2.out" }
+      );
+
+      // 2. Editorial Headline Reveal
+      tl.fromTo(
+        ".hero-headline",
+        { y: 32, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.9, ease: "power3.out" },
+        "-=0.7"
+      );
+
+      // 3. Subtitle Reveal
+      tl.fromTo(
+        ".hero-subtitle",
+        { y: 20, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.7 },
+        "-=0.5"
+      );
+
+      // 4. Action CTAs Reveal
+      tl.fromTo(
+        ".hero-actions",
+        { y: 16, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.6 },
+        "-=0.4"
+      );
+
+      // 5. Sovereign Proof Capsule Reveal
+      tl.fromTo(
+        ".hero-proof",
+        { y: 14, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.6 },
+        "-=0.3"
+      );
+    }, heroRef);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
     <section
       id="home"
-      className="relative w-full pt-2 sm:pt-3 lg:pt-4 px-3 sm:px-6 lg:px-8"
+      ref={heroRef}
+      className="relative w-full overflow-hidden bg-[#020b18] pt-28 sm:pt-36 lg:pt-42 pb-24 sm:pb-32 lg:pb-36 border-b border-slate-800/80"
       aria-label="Net Bangla Enterprise Hero"
     >
-      {/* Framed Executive Hero Canvas with Paint Containment for Zero-CLS & High-FPS Compositing */}
-      <div className="relative max-w-[1360px] 2xl:max-w-[1440px] mx-auto rounded-[28px] sm:rounded-[40px] lg:rounded-[48px] overflow-hidden bg-[#06152b] min-h-[560px] sm:min-h-[640px] lg:min-h-[700px] flex items-center justify-center pt-10 sm:pt-20 lg:pt-24 pb-14 sm:pb-20 lg:pb-24 px-4 sm:px-8 lg:px-12 border border-slate-700/60 shadow-[0_24px_70px_rgba(6,21,43,0.32),0_4px_16px_rgba(0,0,0,0.1)] contain-paint">
-        {/* 1. LCP-Optimized Background Image: Responsive Sizing, WebP Compression & High Fetch Priority */}
-        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+      {/* 1. Cinematic Corporate Partnership Visual (Reference Handshake Imagery) */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+        {/* Full-bleed Corporate Handshake Background Image */}
+        <div className="hero-bg-media absolute inset-0 will-change-transform">
           <Image
             src="/hero/corporate-handshake.jpg"
-            alt="Net Bangla executive leadership and enterprise strategic partnership handshake"
+            alt="Net Bangla executive strategic outsourcing partnership"
             fill
             priority
-            quality={80}
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, (max-width: 1440px) 100vw, 1440px"
-            className="object-cover object-center filter brightness-[0.75] contrast-[1.05]"
+            quality={92}
+            sizes="100vw"
+            className="object-cover object-center filter brightness-[0.44] contrast-[1.14]"
           />
         </div>
 
-        {/* 2. Focused Executive Sapphire Overlay (Restrained Contrast without Muddying) */}
-        <div
-          className="absolute inset-0 z-10 bg-gradient-to-b from-[#06152b]/90 via-[#06152b]/82 to-[#06152b]/95 pointer-events-none"
-          aria-hidden="true"
-        />
+        {/* Deep Sapphire, Cyan & Executive Dark Gradient Overlays */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#020b18] via-[#020b18]/70 to-[#020b18]/85" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_35%,rgba(6,182,212,0.18),transparent_75%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_90%,rgba(37,99,235,0.14),transparent_70%)]" />
 
-        {/* 3. Main Hero Content Composition */}
-        <div className="relative z-20 max-w-5xl mx-auto flex flex-col items-center text-center">
-          {/* Confident, Solid H1 Headline (Crisp Solid Brand Typography) */}
-          <h1 className="font-sans text-[32px] sm:text-[54px] md:text-[68px] lg:text-[76px] leading-[1.1] sm:leading-[1.08] font-bold text-white tracking-[-0.03em] max-w-4xl mx-auto mb-4 sm:mb-6 text-center text-balance drop-shadow-[0_4px_24px_rgba(0,0,0,0.6)]">
-            Empowering Enterprises with{" "}
-            <span className="text-cyan-300">Expert Outsourcing</span>{" "}
-            &amp; Technology Services
-          </h1>
+        {/* Subtle Architectural Dot Matrix Overlay */}
+        <div className="absolute inset-0 bg-[radial-gradient(#ffffff0a_1px,transparent_1px)] [background-size:32px_32px] opacity-50" />
+      </div>
 
-          {/* Clarified, Authoritative Enterprise Lead Copy */}
-          <p className="font-sans text-[15px] sm:text-[18px] md:text-[19.5px] leading-[1.6] sm:leading-[1.7] text-slate-200 max-w-3xl mx-auto mb-8 sm:mb-12 font-normal text-center text-balance">
-            Headquartered in Dhaka with 24/7/365 live operations, Net Bangla Limited delivers
-            bank-grade contact center infrastructure, IT enabled services, and enterprise process
-            outsourcing—backed by BTRC telecom licensing, BASIS governance, and guaranteed 99.8% SLAs.
-          </p>
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center">
+        
+        {/* 2. Official Monumental Headline (Directly from User Reference) */}
+        <h1 className="hero-headline animate-hero-h1 font-sans text-4xl sm:text-5xl md:text-6xl lg:text-[72px] xl:text-[80px] font-extrabold text-white tracking-[-0.03em] leading-[1.08] sm:leading-[1.04] max-w-5xl mx-auto mb-6 sm:mb-8 text-balance drop-shadow-[0_4px_30px_rgba(0,0,0,0.9)]">
+          Empowering Businesses with{" "}
+          <span className="text-cyan-400 drop-shadow-[0_0_28px_rgba(34,211,238,0.45)]">
+            Expert Outsourcing
+          </span>{" "}
+          Services
+        </h1>
 
-          {/* Primary & Secondary Conversion Actions with GPU-Accelerated Hardware Transitions */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-5 mb-8 sm:mb-14 w-full sm:w-auto">
-            <button
-              type="button"
-              onClick={(e) => openEnquiry("Business operations", e.currentTarget)}
-              aria-label="Schedule an enterprise consultation meeting with Net Bangla"
-              className="w-full sm:w-auto h-12 sm:h-14 group relative inline-flex items-center justify-center gap-2.5 px-7 sm:px-8 rounded-full bg-white hover:bg-slate-50 active:bg-slate-100 text-slate-950 font-sans text-[14.5px] sm:text-[15px] font-semibold tracking-wide border border-white/90 hover:border-white shadow-[0_4px_16px_rgba(0,0,0,0.25),0_12px_32px_rgba(0,0,0,0.35)] hover:shadow-[0_6px_22px_rgba(0,0,0,0.3),0_0_30px_rgba(34,211,238,0.4)] hover:scale-[1.02] active:scale-[0.98] transform-gpu select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06152b] transition-[transform,box-shadow,background-color,border-color] duration-200 ease-out cursor-pointer"
-            >
-              <span>Schedule a Meeting with Us</span>
-              <ArrowRight
-                className="w-4 h-4 text-cyan-700 group-hover:text-cyan-600 group-hover:translate-x-1 transition-[transform,color] duration-200 ease-out"
-                aria-hidden="true"
-              />
-            </button>
+        {/* 3. Official Editorial Subtitle (Directly from User Reference) */}
+        <p className="hero-subtitle animate-hero-lead font-sans text-base sm:text-lg lg:text-[20px] leading-[1.68] text-slate-200/95 max-w-4xl mx-auto mb-10 sm:mb-12 font-normal text-balance drop-shadow-[0_2px_14px_rgba(0,0,0,0.8)]">
+          Welcome to Net Bangla Ltd, where innovation meets excellence in BPO services. Transform your business operations with our comprehensive suite of services, tailored to elevate your efficiency and drive success. Discover a strategic partnership that goes beyond outsourcing – it’s about achieving unparalleled excellence together.
+        </p>
 
-            <Link
-              href="/#why-choose-us"
-              aria-label="Explore Net Bangla's core enterprise capabilities and bento matrix"
-              className="w-full sm:w-auto h-12 sm:h-14 group inline-flex items-center justify-center gap-2 px-6 sm:px-7 rounded-full bg-white/[0.08] hover:bg-white/[0.14] active:bg-white/[0.18] text-white font-sans text-[14.5px] sm:text-[15px] font-medium tracking-wide border border-white/20 hover:border-cyan-300/60 backdrop-blur-xl shadow-[0_4px_16px_rgba(0,0,0,0.2)] hover:shadow-[0_6px_22px_rgba(0,0,0,0.3)] hover:scale-[1.02] active:scale-[0.98] transform-gpu select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06152b] transition-[transform,box-shadow,border-color,background-color] duration-200 ease-out cursor-pointer"
-            >
-              <span className="group-hover:text-cyan-200 transition-colors duration-200">Explore Capabilities</span>
-              <ArrowRight
-                className="w-4 h-4 text-slate-300 group-hover:text-cyan-300 group-hover:translate-x-1 transition-[transform,color] duration-200 ease-out"
-                aria-hidden="true"
-              />
-            </Link>
-          </div>
+        {/* 4. Dual Conversion Actions with State-of-the-Art Button Glass Effect */}
+        <div className="hero-actions animate-hero-actions flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5 w-full sm:w-auto mb-10 sm:mb-14">
+          
+          {/* Primary CTA: Luminous Opal Glass Button with Internal Sheen Ray */}
+          <button
+            type="button"
+            onClick={(e) => openEnquiry("Business operations", e.currentTarget)}
+            aria-label="Schedule an enterprise consultation meeting with Net Bangla"
+            className="w-full sm:w-auto h-14 sm:h-15 group relative inline-flex items-center justify-center gap-3 px-8 sm:px-10 rounded-full bg-gradient-to-r from-white via-slate-100 to-white hover:from-white hover:to-slate-200 active:scale-[0.98] text-slate-950 font-sans text-[15.5px] sm:text-[16px] font-bold tracking-wide overflow-hidden border border-white/80 shadow-[0_4px_18px_rgba(0,0,0,0.35),inset_0_1px_1px_rgba(255,255,255,1),0_0_16px_rgba(6,182,212,0.25)] hover:shadow-[0_6px_25px_rgba(6,182,212,0.45),inset_0_1px_2px_rgba(255,255,255,1)] hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#020b18] transition-[transform,box-shadow,background-color] duration-300 cursor-pointer whitespace-nowrap"
+          >
+            {/* Internal Sliding Glass Sheen Ray */}
+            <div
+              className="absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-cyan-400/25 to-transparent -skew-x-12 -translate-x-full group-hover:translate-x-[250%] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] pointer-events-none"
+              aria-hidden="true"
+            />
+            <span className="relative z-10 font-bold whitespace-nowrap">Schedule a Meeting with Us</span>
+            <ArrowRight
+              className="relative z-10 w-4.5 h-4.5 text-slate-950 group-hover:translate-x-1 transition-transform duration-200 flex-shrink-0"
+              aria-hidden="true"
+            />
+          </button>
 
-          {/* 4. Verified Institutional Proof Dock (Adaptive: 2x2 Grid on Mobile, 4-Across on Tablet & Desktop) */}
-          <div className="w-full max-w-sm sm:max-w-xl md:max-w-3xl lg:max-w-none lg:w-auto mx-auto grid grid-cols-2 md:grid-cols-4 lg:flex lg:flex-row items-center justify-center gap-2 sm:gap-2.5 lg:gap-3 p-2 sm:p-2.5 rounded-2xl sm:rounded-3xl lg:rounded-full bg-slate-950/70 backdrop-blur-xl border border-white/15 shadow-[0_12px_35px_rgba(0,0,0,0.45)]">
-            <div className="flex items-center gap-2 sm:gap-2.5 px-3 py-2 sm:py-1.5 rounded-xl lg:rounded-full bg-white/[0.05] hover:bg-white/[0.09] transition-colors border border-white/[0.06] lg:border-transparent text-left">
-              <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
-              <div className="flex flex-col leading-tight min-w-0">
-                <span className="font-semibold text-white text-[11.5px] sm:text-[12.5px] lg:text-[13px] truncate">BTRC Licensed</span>
-                <span className="text-slate-300 text-[10px] sm:text-[10.5px] lg:text-[11px] truncate">Telecom &amp; BPO</span>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2 sm:gap-2.5 px-3 py-2 sm:py-1.5 rounded-xl lg:rounded-full bg-white/[0.05] hover:bg-white/[0.09] transition-colors border border-white/[0.06] lg:border-transparent text-left">
-              <CheckCircle2 className="w-4 h-4 text-cyan-300 shrink-0" aria-hidden="true" />
-              <div className="flex flex-col leading-tight min-w-0">
-                <span className="font-semibold text-white text-[11.5px] sm:text-[12.5px] lg:text-[13px] truncate">BASIS &amp; BACCO</span>
-                <span className="text-slate-300 text-[10px] sm:text-[10.5px] lg:text-[11px] truncate">Apex Member</span>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2 sm:gap-2.5 px-3 py-2 sm:py-1.5 rounded-xl lg:rounded-full bg-white/[0.05] hover:bg-white/[0.09] transition-colors border border-white/[0.06] lg:border-transparent text-left">
-              <Headphones className="w-4 h-4 text-cyan-300 shrink-0" aria-hidden="true" />
-              <div className="flex flex-col leading-tight min-w-0">
-                <span className="font-semibold text-white text-[11.5px] sm:text-[12.5px] lg:text-[13px] truncate">24/7 Operations</span>
-                <span className="text-slate-300 text-[10px] sm:text-[10.5px] lg:text-[11px] truncate">99.8% SLA Guaranteed</span>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2 sm:gap-2.5 px-3 py-2 sm:py-1.5 rounded-xl lg:rounded-full bg-white/[0.05] hover:bg-white/[0.09] transition-colors border border-white/[0.06] lg:border-transparent text-left">
-              <Globe2 className="w-4 h-4 text-violet-300 shrink-0" aria-hidden="true" />
-              <div className="flex flex-col leading-tight min-w-0">
-                <span className="font-semibold text-white text-[11.5px] sm:text-[12.5px] lg:text-[13px] truncate">15+ Years</span>
-                <span className="text-slate-300 text-[10px] sm:text-[10.5px] lg:text-[11px] truncate">352+ Projects</span>
-              </div>
-            </div>
-          </div>
+          {/* Secondary CTA: Business Profile Button with Sheen Ray */}
+          <button
+            type="button"
+            onClick={(e) => openEnquiry("Business Profile Request", e.currentTarget)}
+            aria-label="Request Net Bangla enterprise business profile"
+            className="w-full sm:w-auto h-14 sm:h-15 group relative overflow-hidden inline-flex items-center justify-center gap-2.5 px-7 sm:px-9 rounded-full bg-slate-900/80 hover:bg-slate-800/90 active:scale-[0.98] text-white font-sans text-[15px] sm:text-[15.5px] font-semibold tracking-wide border border-white/20 hover:border-cyan-400/60 backdrop-blur-xl shadow-[0_4px_16px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.12)] hover:shadow-[0_0_25px_rgba(6,182,212,0.25)] hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#020b18] transition-[transform,box-shadow,background-color,border-color] duration-300 cursor-pointer whitespace-nowrap"
+          >
+            {/* Internal Sliding Sheen Ray */}
+            <div
+              className="absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-cyan-400/15 to-transparent -skew-x-12 -translate-x-full group-hover:translate-x-[250%] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] pointer-events-none"
+              aria-hidden="true"
+            />
+            <FileText className="relative z-10 w-4 h-4 text-cyan-400 group-hover:text-cyan-300 transition-colors flex-shrink-0" aria-hidden="true" />
+            <span className="relative z-10 text-slate-200 group-hover:text-white transition-colors">Business Profile</span>
+          </button>
         </div>
+
+        {/* 5. Refined Sovereign Proof & Accreditation Ledger */}
+        <div className="hero-proof animate-hero-actions inline-flex flex-wrap items-center justify-center gap-y-2.5 gap-x-4 sm:gap-x-6 px-6 sm:px-8 py-3 sm:py-3.5 rounded-full bg-slate-950/70 hover:bg-slate-950/85 border border-white/10 hover:border-cyan-400/40 backdrop-blur-xl text-xs sm:text-[13px] text-slate-300 shadow-[0_8px_30px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.1)] hover:shadow-[0_12px_36px_rgba(6,182,212,0.15)] hover:-translate-y-0.5 transition-[transform,box-shadow,border-color,background-color] duration-300 cursor-default">
+          <span className="inline-flex items-center gap-1.5 text-slate-200 font-medium">
+            <ShieldCheck className="w-4 h-4 text-cyan-400 flex-shrink-0" aria-hidden="true" />
+            BTRC Licensed Telecom/BPO
+          </span>
+          <span className="text-slate-600 hidden sm:inline">•</span>
+          <span className="inline-flex items-center gap-1.5 text-slate-200 font-medium">
+            <Award className="w-4 h-4 text-indigo-400 flex-shrink-0" aria-hidden="true" />
+            BASIS &amp; BACCO Accredited
+          </span>
+          <span className="text-slate-600 hidden sm:inline">•</span>
+          <span className="inline-flex items-center gap-1.5 text-slate-200 font-medium">
+            <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" aria-hidden="true" />
+            15+ Years Track Record (Since 2011)
+          </span>
+          <span className="text-slate-600 hidden md:inline">•</span>
+          <span className="hidden md:inline-flex items-center gap-1.5 text-cyan-300 font-mono font-medium">
+            99.8% Contractual SLA
+          </span>
+        </div>
+
       </div>
     </section>
   );
-});
+};

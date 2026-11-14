@@ -126,7 +126,7 @@ export const ExpertiseBar: React.FC = () => {
               {clientLogos.map((logo) => (
                 <div
                   key={`logo-primary-${logo.name}`}
-                  className="group relative h-[72px] sm:h-[80px] w-[124px] sm:w-[144px] p-3 sm:p-3.5 rounded-2xl bg-[#faf9f6] hover:bg-white border border-[#e8e7e1] hover:border-slate-300 shadow-2xs hover:shadow-md transition-[background-color,border-color,box-shadow] duration-200 flex items-center justify-center flex-shrink-0 cursor-default"
+                  className="group relative h-[72px] sm:h-[80px] w-[124px] sm:w-[144px] p-3 sm:p-3.5 rounded-2xl bg-[#faf9f6] hover:bg-white border border-[#e8e7e1] hover:border-cyan-400/60 shadow-2xs hover:shadow-[0_12px_28px_rgba(8,145,178,0.12),0_2px_8px_rgba(0,0,0,0.04)] hover:-translate-y-1 transition-[transform,background-color,border-color,box-shadow] duration-250 flex items-center justify-center flex-shrink-0 cursor-default"
                   title={logo.name}
                 >
                   <div className="relative w-full h-full flex items-center justify-center">
@@ -135,7 +135,7 @@ export const ExpertiseBar: React.FC = () => {
                       alt={logo.alt}
                       fill
                       sizes="160px"
-                      className="object-contain filter grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-[filter,opacity] duration-200"
+                      className="object-contain filter grayscale contrast-[0.95] opacity-65 group-hover:grayscale-0 group-hover:contrast-100 group-hover:opacity-100 group-hover:scale-105 transition-[filter,opacity,transform] duration-300 ease-out"
                     />
                   </div>
                 </div>
@@ -148,7 +148,7 @@ export const ExpertiseBar: React.FC = () => {
                 <div
                   key={`logo-duplicate-${logo.name}-${index}`}
                   tabIndex={-1}
-                  className="group relative h-[72px] sm:h-[80px] w-[124px] sm:w-[144px] p-3 sm:p-3.5 rounded-2xl bg-[#faf9f6] hover:bg-white border border-[#e8e7e1] hover:border-slate-300 shadow-2xs hover:shadow-md transition-[background-color,border-color,box-shadow] duration-200 flex items-center justify-center flex-shrink-0 cursor-default"
+                  className="group relative h-[72px] sm:h-[80px] w-[124px] sm:w-[144px] p-3 sm:p-3.5 rounded-2xl bg-[#faf9f6] hover:bg-white border border-[#e8e7e1] hover:border-cyan-400/60 shadow-2xs hover:shadow-[0_12px_28px_rgba(8,145,178,0.12),0_2px_8px_rgba(0,0,0,0.04)] hover:-translate-y-1 transition-[transform,background-color,border-color,box-shadow] duration-250 flex items-center justify-center flex-shrink-0 cursor-default"
                 >
                   <div className="relative w-full h-full flex items-center justify-center">
                     <Image
@@ -156,7 +156,7 @@ export const ExpertiseBar: React.FC = () => {
                       alt=""
                       fill
                       sizes="160px"
-                      className="object-contain filter grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-[filter,opacity] duration-200"
+                      className="object-contain filter grayscale contrast-[0.95] opacity-65 group-hover:grayscale-0 group-hover:contrast-100 group-hover:opacity-100 group-hover:scale-105 transition-[filter,opacity,transform] duration-300 ease-out"
                     />
                   </div>
                 </div>

@@ -36,7 +36,7 @@ export const LeadershipPreviewSection: React.FC = () => {
             {/* Right Leadership Cards (7 cols) */}
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
               {/* CEO Card */}
-              <article className="p-6 sm:p-7 rounded-[18px] bg-white border border-[#e8e7e1] shadow-2xs hover:border-[#18181b]/20 transition-all flex flex-col justify-between">
+              <article className="p-6 sm:p-7 rounded-[18px] bg-white border border-[#e8e7e1] shadow-2xs hover:border-[#18181b]/20 transition-[border-color,box-shadow,transform] duration-200 flex flex-col justify-between">
                 <div>
                   <div className="relative w-full aspect-[4/5] rounded-[12px] overflow-hidden bg-[#faf9f5] mb-5 border border-[#e8e7e1]">
                     <Image
@@ -61,7 +61,7 @@ export const LeadershipPreviewSection: React.FC = () => {
               </article>
 
               {/* CTO Card */}
-              <article className="p-6 sm:p-7 rounded-[18px] bg-white border border-[#e8e7e1] shadow-2xs hover:border-[#18181b]/20 transition-all flex flex-col justify-between">
+              <article className="p-6 sm:p-7 rounded-[18px] bg-white border border-[#e8e7e1] shadow-2xs hover:border-[#18181b]/20 transition-[border-color,box-shadow,transform] duration-200 flex flex-col justify-between">
                 <div>
                   <div className="relative w-full aspect-[4/5] rounded-[12px] overflow-hidden bg-[#faf9f5] mb-5 border border-[#e8e7e1]">
                     <Image

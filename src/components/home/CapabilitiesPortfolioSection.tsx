@@ -124,7 +124,7 @@ export const CapabilitiesPortfolioSection: React.FC = () => {
                   onKeyDown={(e) => handleKeyDown(e, index)}
                   onClick={() => setActiveTab(cat.id)}
                   type="button"
-                  className={`flex-1 min-w-[140px] sm:min-w-[170px] flex items-center justify-center gap-2.5 px-3.5 py-3 rounded-[9px] font-mono text-[12px] uppercase tracking-wider font-medium transition-all duration-200 cursor-pointer select-none ${
+                  className={`flex-1 min-w-[140px] sm:min-w-[170px] flex items-center justify-center gap-2.5 px-3.5 py-3 rounded-[9px] font-mono text-[12px] uppercase tracking-wider font-medium transition-[background-color,color,box-shadow] duration-200 cursor-pointer select-none ${
                     isSelected
                       ? "bg-[#18181b] text-white shadow-xs"
                       : "text-[#575961] hover:text-[#18181b] hover:bg-white/60"
@@ -197,7 +197,7 @@ export const CapabilitiesPortfolioSection: React.FC = () => {
                     {cat.services.map((svc, i) => (
                       <article
                         key={svc.title}
-                        className="p-5 sm:px-6 sm:py-5 rounded-[16px] bg-white border border-[#e8e7e1] hover:border-[#18181b]/30 shadow-2xs hover:shadow-xs transition-all duration-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+                        className="p-5 sm:px-6 sm:py-5 rounded-[16px] bg-white border border-[#e8e7e1] hover:border-[#18181b]/30 shadow-2xs hover:shadow-xs transition-[border-color,box-shadow,transform] duration-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
                       >
                         <div>
                           <div className="flex items-center gap-2 mb-1.5">
