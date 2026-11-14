@@ -1,14 +1,14 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useRef, useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, X, Phone } from "lucide-react";
+import { ChevronDown, Menu, X, Phone, ArrowRight } from "lucide-react";
 import { useEnquiry } from "@/context/EnquiryContext";
+
 import { ServicesMegaMenu } from "./ServicesMegaMenu";
 import { MobileNavigation } from "./MobileNavigation";
-import { Button } from "@/components/ui/Button";
 
 export const Header: React.FC = () => {
   const pathname = usePathname();
@@ -18,44 +18,34 @@ export const Header: React.FC = () => {
   const [isMegaOpen, setIsMegaOpen] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
-  const headerRef = useRef<HTMLElement>(null);
+  // Gliding capsule indicator for nav links
+  const [hoveredNav, setHoveredNav] = useState({ left: 0, width: 0, opacity: 0 });
+
+  const headerRef = useRef<HTMLDivElement>(null);
   const servicesBtnRef = useRef<HTMLButtonElement>(null);
+  const navContainerRef = useRef<HTMLElement>(null);
+  const megaTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Clear timeout on unmount
+  useEffect(() => {
+    return () => {
+      if (megaTimeoutRef.current) {
+        clearTimeout(megaTimeoutRef.current);
+      }
+    };
+  }, []);
 
   // Passive scroll listener for subtle header elevation
   useEffect(() => {
-    let ticking = false;
     const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          setIsScrolled(window.scrollY > 15);
-          ticking = false;
-        });
-        ticking = true;
-      }
+      setIsScrolled(window.scrollY > 20);
     };
+
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const [prevPathname, setPrevPathname] = useState(pathname);
-  if (prevPathname !== pathname) {
-    setPrevPathname(pathname);
-    setIsMegaOpen(false);
-    setIsMobileOpen(false);
-  }
-
-  // Click outside to dismiss mega menu
-  useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
-        setIsMegaOpen(false);
-      }
-    };
-    document.addEventListener("click", handleClickOutside);
-    return () => document.removeEventListener("click", handleClickOutside);
-  }, []);
-
-  // Keyboard navigation: Escape key closes mega menu and returns focus
+  // Close menus on Esc key and restore focus if mega menu was open
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -68,77 +58,166 @@ export const Header: React.FC = () => {
         }
       }
     };
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isMegaOpen, isMobileOpen]);
 
-  // Focusout handling: if focus moves outside header, close mega menu
-  const handleFocusOut = (e: React.FocusEvent) => {
+  // Close mega menu on route change
+  const prevPathnameRef = useRef(pathname);
+  useEffect(() => {
+    if (prevPathnameRef.current !== pathname) {
+      prevPathnameRef.current = pathname;
+      setIsMegaOpen(false);
+      setIsMobileOpen(false);
+    }
+  }, [pathname]);
+
+  const toggleMega = () => {
+    setIsMegaOpen((prev) => !prev);
+  };
+
+  const toggleMobile = () => {
+    setIsMobileOpen((prev) => !prev);
+  };
+
+  // Close mega menu when focus leaves the header
+  const handleFocusOut = (e: React.FocusEvent<HTMLDivElement>) => {
     if (headerRef.current && !headerRef.current.contains(e.relatedTarget as Node)) {
       setIsMegaOpen(false);
     }
   };
 
-  const toggleMega = () => {
-    setIsMegaOpen((prev) => !prev);
-    if (isMobileOpen) setIsMobileOpen(false);
+  const handleNavMouseLeave = () => {
+    setHoveredNav((prev) => ({ ...prev, opacity: 0 }));
+    if (megaTimeoutRef.current) clearTimeout(megaTimeoutRef.current);
+    megaTimeoutRef.current = setTimeout(() => {
+      setIsMegaOpen(false);
+    }, 180);
   };
 
-  const toggleMobile = () => {
-    setIsMobileOpen((prev) => !prev);
-    if (isMegaOpen) setIsMegaOpen(false);
+  // Gliding capsule position handler (works on mouse hover and keyboard focus)
+  const handleNavHover = (e: React.MouseEvent<HTMLElement> | React.FocusEvent<HTMLElement>) => {
+    const el = e.currentTarget;
+    setHoveredNav({
+      left: el.offsetLeft,
+      width: el.offsetWidth,
+      opacity: 1,
+    });
+  };
+
+  // Services hover handlers for seamless mega menu opening
+  const handleServicesMouseEnter = (e: React.MouseEvent<HTMLElement> | React.FocusEvent<HTMLElement>) => {
+    handleNavHover(e);
+    if (megaTimeoutRef.current) {
+      clearTimeout(megaTimeoutRef.current);
+      megaTimeoutRef.current = null;
+    }
+    setIsMegaOpen(true);
+  };
+
+  const handleServicesMouseLeave = () => {
+    if (megaTimeoutRef.current) clearTimeout(megaTimeoutRef.current);
+    megaTimeoutRef.current = setTimeout(() => {
+      setIsMegaOpen(false);
+    }, 180);
+  };
+
+  const handleMegaMenuMouseEnter = () => {
+    if (megaTimeoutRef.current) {
+      clearTimeout(megaTimeoutRef.current);
+      megaTimeoutRef.current = null;
+    }
+    setIsMegaOpen(true);
+  };
+
+  const handleMegaMenuMouseLeave = () => {
+    if (megaTimeoutRef.current) clearTimeout(megaTimeoutRef.current);
+    megaTimeoutRef.current = setTimeout(() => {
+      setIsMegaOpen(false);
+    }, 180);
+  };
+
+  const handleOtherNavHover = (e: React.MouseEvent<HTMLElement> | React.FocusEvent<HTMLElement>) => {
+    handleNavHover(e);
+    if (megaTimeoutRef.current) {
+      clearTimeout(megaTimeoutRef.current);
+      megaTimeoutRef.current = null;
+    }
+    setIsMegaOpen(false);
   };
 
   return (
-    <header
-      ref={headerRef}
-      onBlur={handleFocusOut}
-      className={`sticky top-0 z-40 w-full transition-all duration-200 bg-[#faf9f5]/95 backdrop-blur-md border-b border-[#e8e7e1] ${
-        isScrolled ? "shadow-[0_4px_20px_rgba(24,24,27,0.04)]" : ""
-      }`}
-    >
-      <div className="site-wrap">
-        <div className="flex items-center justify-between h-[68px] sm:h-[76px]">
+    <header className="sticky top-0 z-40 w-full pt-2 sm:pt-4 px-3 sm:px-6 lg:px-8 pointer-events-none transition-[padding] duration-200 relative">
+      <div
+        ref={headerRef}
+        onMouseLeave={handleNavMouseLeave}
+        onBlur={handleFocusOut}
+        className={`pointer-events-auto max-w-[1300px] mx-auto rounded-2xl sm:rounded-full bg-white/95 backdrop-blur-2xl border border-slate-200/90 transition-[box-shadow,border-color,background-color] duration-200 relative overflow-hidden px-3 sm:px-6 ${
+          isScrolled
+            ? "shadow-[0_16px_45px_rgba(0,0,0,0.12)] border-slate-300/90 bg-white"
+            : "shadow-[0_10px_35px_rgba(0,0,0,0.08)]"
+        }`}
+      >
+        <div className="flex items-center justify-between h-[58px] sm:h-[76px]">
           {/* Left: Brand Identity */}
           <Link
             href="/"
-            className="flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#18181b] rounded-md py-1"
+            className="flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 rounded-xl transition-transform duration-200 hover:scale-[1.02]"
             aria-label="Net Bangla Limited home"
           >
-            <div className="relative w-[138px] sm:w-[155px] h-[34px] sm:h-[38px] flex items-center">
+            <div className="relative w-[132px] sm:w-[164px] h-[34px] sm:h-[42px] flex items-center">
               <Image
                 src="/brand/net-bangla-logo.png"
                 alt="Net Bangla Limited"
                 fill
                 priority
-                sizes="(max-width: 640px) 138px, 155px"
+                sizes="(max-width: 640px) 132px, 164px"
                 className="object-contain object-left"
               />
             </div>
           </Link>
 
-          {/* Center: Restrained Editorial Navigation (Desktop) */}
+          {/* Center: Executive Navigation (Desktop) */}
           <nav
+            ref={navContainerRef}
             aria-label="Main navigation"
-            className="hidden md:flex items-center gap-1 lg:gap-2 text-[12px] font-mono uppercase tracking-[0.08em]"
+            onMouseLeave={() => setHoveredNav((prev) => ({ ...prev, opacity: 0 }))}
+            className="hidden md:flex items-center gap-1 p-1 rounded-full bg-slate-100/90 border border-slate-200/80 relative shadow-inner"
           >
-            {/* Services Dropdown Trigger */}
+            {/* Smooth Gliding Capsule Backdrop */}
+            <div
+              className="pointer-events-none absolute h-[34px] rounded-full bg-white shadow-[0_2px_8px_rgba(0,0,0,0.08)] border border-slate-200/90 transition-all duration-200 ease-out -z-10"
+              style={{
+                left: `${hoveredNav.left}px`,
+                width: `${hoveredNav.width}px`,
+                opacity: hoveredNav.opacity,
+                top: "50%",
+                transform: "translateY(-50%)",
+              }}
+              aria-hidden="true"
+            />
+
+            {/* Services Dropdown Trigger with Hover, Focus and Click Support */}
             <button
               ref={servicesBtnRef}
               type="button"
               onClick={toggleMega}
+              onMouseEnter={handleServicesMouseEnter}
+              onMouseLeave={handleServicesMouseLeave}
+              onFocus={handleServicesMouseEnter}
               aria-expanded={isMegaOpen}
               aria-controls="services-menu"
-              className={`flex items-center gap-1.5 px-3 py-2 rounded-[6px] font-medium transition-colors cursor-pointer ${
+              className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full font-sans text-[13.5px] font-medium tracking-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 transition-colors cursor-pointer select-none ${
                 isMegaOpen
-                  ? "text-[#18181b] bg-black/[0.05]"
-                  : "text-[#575961] hover:text-[#18181b] hover:bg-black/[0.03]"
+                  ? "text-slate-950 font-semibold"
+                  : "text-slate-700 hover:text-slate-950"
               }`}
             >
               <span>Services</span>
               <ChevronDown
                 className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                  isMegaOpen ? "rotate-180 text-[#18181b]" : "text-[#8c8c93]"
+                  isMegaOpen ? "rotate-180 text-cyan-600" : "text-slate-400"
                 }`}
                 aria-hidden="true"
               />
@@ -146,49 +225,69 @@ export const Header: React.FC = () => {
 
             <Link
               href="/about"
-              className={`px-3 py-2 rounded-[6px] font-medium transition-colors ${
+              onMouseEnter={handleOtherNavHover}
+              onFocus={handleOtherNavHover}
+              className={`px-4 py-1.5 rounded-full font-sans text-[13.5px] font-medium tracking-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 transition-colors select-none ${
                 pathname === "/about"
-                  ? "text-[#18181b] bg-black/[0.05] font-semibold"
-                  : "text-[#575961] hover:text-[#18181b] hover:bg-black/[0.03]"
+                  ? "text-slate-950 font-semibold"
+                  : "text-slate-700 hover:text-slate-950"
               }`}
             >
               About us
             </Link>
 
             <Link
-              href="/#sectors"
-              className="px-3 py-2 rounded-[6px] font-medium text-[#575961] hover:text-[#18181b] hover:bg-black/[0.03] transition-colors"
+              href="/#achievements"
+              onMouseEnter={handleOtherNavHover}
+              onFocus={handleOtherNavHover}
+              className="px-4 py-1.5 rounded-full font-sans text-[13.5px] font-medium tracking-normal text-slate-700 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 transition-colors select-none"
             >
-              Sectors
+              Achievements
             </Link>
 
             <Link
               href="/#experience"
-              className="px-3 py-2 rounded-[6px] font-medium text-[#575961] hover:text-[#18181b] hover:bg-black/[0.03] transition-colors"
+              onMouseEnter={handleOtherNavHover}
+              onFocus={handleOtherNavHover}
+              className="px-4 py-1.5 rounded-full font-sans text-[13.5px] font-medium tracking-normal text-slate-700 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 transition-colors select-none"
             >
               Experience
             </Link>
           </nav>
 
-          {/* Right: Direct Telephone & Distinguished Primary CTA */}
+          {/* Right: Operational Status, Direct Phone & Primary CTA */}
           <div className="flex items-center gap-3 sm:gap-4">
+            {/* Live Operational Status Beacon */}
+            <div className="hidden xl:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100/90 border border-slate-200/90 shadow-2xs font-sans text-xs text-slate-700">
+              <span
+                className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.5)]"
+                aria-hidden="true"
+              />
+              <span className="font-semibold text-slate-900">24/7 Operations</span>
+            </div>
+
             <a
               href="tel:+8801970711632"
-              className="hidden lg:flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#6b6d76] hover:text-[#18181b] transition-colors px-2 py-1.5"
+              className="hidden lg:flex items-center gap-2 font-sans text-[12.5px] font-medium text-slate-700 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 transition-colors px-2.5 py-1.5 rounded-lg hover:bg-slate-100"
               aria-label="Direct telephone line: +880 1970 711632"
             >
-              <Phone className="w-3.5 h-3.5 text-[#5c4eb4]" />
+              <Phone className="w-3.5 h-3.5 text-cyan-600" aria-hidden="true" />
               <span>+880 1970 711632</span>
             </a>
 
             <div className="hidden sm:block">
-              <Button
-                variant="primary"
-                size="sm"
+              <button
+                type="button"
                 onClick={(e) => openEnquiry("Business operations", e.currentTarget)}
+                aria-label="Open project enquiry dialog"
+                className="group relative inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-950 hover:bg-slate-900 active:scale-[0.98] border border-slate-800 hover:border-slate-700 text-white font-sans text-[13.5px] font-medium tracking-wide shadow-[0_4px_14px_rgba(0,0,0,0.25)] hover:shadow-[0_6px_20px_rgba(0,0,0,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 transition-[transform,box-shadow,border-color,background-color] duration-200 cursor-pointer"
               >
-                Let’s talk
-              </Button>
+                <span className="group-hover:text-cyan-100 transition-colors">Let’s talk</span>
+                <ArrowRight
+                  className="w-3.5 h-3.5 text-slate-300 group-hover:text-cyan-300 group-hover:translate-x-0.5 transition-transform duration-200"
+                  aria-hidden="true"
+                />
+              </button>
             </div>
 
             {/* Mobile Menu Toggle Button */}
@@ -196,21 +295,26 @@ export const Header: React.FC = () => {
               type="button"
               onClick={toggleMobile}
               aria-expanded={isMobileOpen}
-              aria-label="Toggle navigation"
-              className="md:hidden p-2 rounded-[7px] text-[#18181b] hover:bg-black/[0.04] transition-colors cursor-pointer"
+              aria-label="Toggle navigation menu"
+              className="md:hidden p-2 rounded-lg text-slate-800 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 transition-colors cursor-pointer"
             >
               {isMobileOpen ? (
-                <X className="w-5 h-5" aria-hidden="true" />
+                <X className="w-5 h-5 text-slate-800" aria-hidden="true" />
               ) : (
-                <Menu className="w-5 h-5" aria-hidden="true" />
+                <Menu className="w-5 h-5 text-slate-800" aria-hidden="true" />
               )}
             </button>
           </div>
         </div>
       </div>
 
-      {/* Services Dropdown Panel */}
-      <ServicesMegaMenu isOpen={isMegaOpen} onClose={() => setIsMegaOpen(false)} />
+      {/* Services Dropdown Panel with Hover Keep-Alive */}
+      <ServicesMegaMenu
+        isOpen={isMegaOpen}
+        onClose={() => setIsMegaOpen(false)}
+        onMouseEnter={handleMegaMenuMouseEnter}
+        onMouseLeave={handleMegaMenuMouseLeave}
+      />
 
       {/* Mobile Navigation Drawer */}
       <MobileNavigation

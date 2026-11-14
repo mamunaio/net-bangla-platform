@@ -1,363 +1,122 @@
 "use client";
 
-import React, { useRef, useEffect, useState } from "react";
+import React, { memo } from "react";
 import Image from "next/image";
-import { Headphones, Code2, Sparkles, ShieldCheck } from "lucide-react";
+import Link from "next/link";
+import {
+  ArrowRight,
+  CheckCircle2,
+  ShieldCheck,
+  Globe2,
+  Headphones,
+} from "lucide-react";
 import { useEnquiry } from "@/context/EnquiryContext";
-import { Button } from "@/components/ui/Button";
 
-export const EnterpriseHero: React.FC = () => {
+export const EnterpriseHero: React.FC = memo(function EnterpriseHero() {
   const { openEnquiry } = useEnquiry();
-  const heroRef = useRef<HTMLElement>(null);
-  const visualRef = useRef<HTMLDivElement>(null);
-  const [isIntersecting, setIsIntersecting] = useState(true);
-
-  // Pause repeating SVG signal animations when offscreen to conserve CPU
-  useEffect(() => {
-    if (!visualRef.current || typeof IntersectionObserver === "undefined") return;
-
-    try {
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          setIsIntersecting(entry.isIntersecting);
-        },
-        { threshold: 0.05 }
-      );
-
-      observer.observe(visualRef.current);
-      return () => observer.disconnect();
-    } catch {
-      // Fallback: stay active without synchronous state update in effect body
-    }
-  }, []);
 
   return (
     <section
-      ref={heroRef}
       id="home"
-      className="relative bg-[#faf9f5] text-[#18181b] border-b border-[#e8e7e1] pt-16 sm:pt-22 md:pt-28 pb-16 sm:pb-24 overflow-hidden"
+      className="relative w-full pt-2 sm:pt-3 lg:pt-4 px-3 sm:px-6 lg:px-8"
+      aria-label="Net Bangla Enterprise Hero"
     >
-      {/* Subtle warm background ambient grid */}
-      <div
-        className="absolute inset-0 opacity-[0.035] pointer-events-none"
-        style={{
-          backgroundImage: `radial-gradient(#18181b 1px, transparent 1px)`,
-          backgroundSize: "32px 32px",
-        }}
-        aria-hidden="true"
-      />
-
-      <div className="site-wrap relative z-10">
-        {/* Editorial Eyebrow */}
-        <div className="flex justify-center mb-6 sm:mb-8">
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-[#e4e3dd] text-[11px] font-mono uppercase tracking-[0.16em] text-[#5c4eb4] shadow-2xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#0ea5e9]" aria-hidden="true" />
-            <span>Net Bangla Limited · Technology & BPO Services</span>
-          </div>
+      {/* Framed Executive Hero Canvas with Paint Containment for Zero-CLS & High-FPS Compositing */}
+      <div className="relative max-w-[1360px] 2xl:max-w-[1440px] mx-auto rounded-[28px] sm:rounded-[40px] lg:rounded-[48px] overflow-hidden bg-[#06152b] min-h-[560px] sm:min-h-[640px] lg:min-h-[700px] flex items-center justify-center pt-10 sm:pt-20 lg:pt-24 pb-14 sm:pb-20 lg:pb-24 px-4 sm:px-8 lg:px-12 border border-slate-700/60 shadow-[0_24px_70px_rgba(6,21,43,0.32),0_4px_16px_rgba(0,0,0,0.1)] contain-paint">
+        {/* 1. LCP-Optimized Background Image: Responsive Sizing, WebP Compression & High Fetch Priority */}
+        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+          <Image
+            src="/hero/corporate-handshake.jpg"
+            alt="Net Bangla executive leadership and enterprise strategic partnership handshake"
+            fill
+            priority
+            quality={80}
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, (max-width: 1440px) 100vw, 1440px"
+            className="object-cover object-center filter brightness-[0.75] contrast-[1.05]"
+          />
         </div>
 
-        {/* Verbatim Authoritative Client Headline in Large Editorial Serif */}
-        <h1 className="font-serif text-[42px] sm:text-[54px] md:text-[66px] lg:text-[76px] leading-[1.06] tracking-[-0.03em] font-normal text-[#18181b] text-center max-w-[1020px] mx-auto mb-6 sm:mb-8 text-balance">
-          Empowering Businesses with{" "}
-          <span className="font-normal text-[#18181b]">
-            Expert Outsourcing
-          </span>{" "}
-          Services
-        </h1>
-
-        {/* Verbatim Authoritative Client Paragraph */}
-        <p className="font-sans text-[16px] sm:text-[18px] md:text-[19px] leading-[1.78] text-[#575961] text-center max-w-[780px] mx-auto mb-10 sm:mb-12 font-normal">
-          Welcome to Net Bangla Ltd, where innovation meets excellence in BPO
-          services. Transform your business operations with our comprehensive suite
-          of services, tailored to elevate your efficiency and drive success. Discover
-          a strategic partnership that goes beyond outsourcing – it’s about achieving
-          unparalleled excellence together.
-        </p>
-
-        {/* Coherent Balanced Action Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16 sm:mb-24">
-          <Button
-            variant="primary"
-            size="lg"
-            onClick={(e) => openEnquiry("Business operations", e.currentTarget)}
-          >
-            Schedule a Meeting with Us
-          </Button>
-
-          <Button
-            variant="secondary"
-            size="lg"
-            href="/#services"
-            arrowType="diagonal"
-          >
-            Our Services
-          </Button>
-        </div>
-
-        {/* Large Open Service-Network Illustration directly on the warm page canvas */}
+        {/* 2. Focused Executive Sapphire Overlay (Restrained Contrast without Muddying) */}
         <div
-          ref={visualRef}
-          className="relative max-w-[1120px] mx-auto"
-        >
-          {/* Desktop & Tablet Open Network Illustration (hidden on mobile, visible md+) */}
-          <div className="hidden md:block relative h-[500px] lg:h-[540px] w-full">
-            {/* SVG Connection Lines & Animated Signals */}
-            <svg
-              className="absolute inset-0 w-full h-full pointer-events-none"
-              viewBox="0 0 1100 520"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
+          className="absolute inset-0 z-10 bg-gradient-to-b from-[#06152b]/90 via-[#06152b]/82 to-[#06152b]/95 pointer-events-none"
+          aria-hidden="true"
+        />
+
+        {/* 3. Main Hero Content Composition */}
+        <div className="relative z-20 max-w-5xl mx-auto flex flex-col items-center text-center">
+          {/* Confident, Solid H1 Headline (Crisp Solid Brand Typography) */}
+          <h1 className="font-sans text-[32px] sm:text-[54px] md:text-[68px] lg:text-[76px] leading-[1.1] sm:leading-[1.08] font-bold text-white tracking-[-0.03em] max-w-4xl mx-auto mb-4 sm:mb-6 text-center text-balance drop-shadow-[0_4px_24px_rgba(0,0,0,0.6)]">
+            Empowering Enterprises with{" "}
+            <span className="text-cyan-300">Expert Outsourcing</span>{" "}
+            &amp; Technology Services
+          </h1>
+
+          {/* Clarified, Authoritative Enterprise Lead Copy */}
+          <p className="font-sans text-[15px] sm:text-[18px] md:text-[19.5px] leading-[1.6] sm:leading-[1.7] text-slate-200 max-w-3xl mx-auto mb-8 sm:mb-12 font-normal text-center text-balance">
+            Headquartered in Dhaka with 24/7/365 live operations, Net Bangla Limited delivers
+            bank-grade contact center infrastructure, IT enabled services, and enterprise process
+            outsourcing—backed by BTRC telecom licensing, BASIS governance, and guaranteed 99.8% SLAs.
+          </p>
+
+          {/* Primary & Secondary Conversion Actions with GPU-Accelerated Hardware Transitions */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-5 mb-8 sm:mb-14 w-full sm:w-auto">
+            <button
+              type="button"
+              onClick={(e) => openEnquiry("Business operations", e.currentTarget)}
+              aria-label="Schedule an enterprise consultation meeting with Net Bangla"
+              className="w-full sm:w-auto h-12 sm:h-14 group relative inline-flex items-center justify-center gap-2.5 px-7 sm:px-8 rounded-full bg-white hover:bg-slate-50 active:bg-slate-100 text-slate-950 font-sans text-[14.5px] sm:text-[15px] font-semibold tracking-wide border border-white/90 hover:border-white shadow-[0_4px_16px_rgba(0,0,0,0.25),0_12px_32px_rgba(0,0,0,0.35)] hover:shadow-[0_6px_22px_rgba(0,0,0,0.3),0_0_30px_rgba(34,211,238,0.4)] hover:scale-[1.02] active:scale-[0.98] transform-gpu select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06152b] transition-[transform,box-shadow,background-color,border-color] duration-200 ease-out cursor-pointer"
             >
-              <defs>
-                <linearGradient id="curve1" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#5c4eb4" stopOpacity="0.45" />
-                  <stop offset="100%" stopColor="#0ea5e9" stopOpacity="0.25" />
-                </linearGradient>
-                <linearGradient id="curve2" x1="100%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor="#0ea5e9" stopOpacity="0.45" />
-                  <stop offset="100%" stopColor="#5c4eb4" stopOpacity="0.25" />
-                </linearGradient>
-              </defs>
-
-              {/* Path 1: Center (550, 260) to Top-Left (220, 100) */}
-              <path
-                id="curve-tl"
-                d="M 550 260 C 420 260, 310 160, 220 100"
-                stroke="url(#curve1)"
-                strokeWidth="1.5"
-                strokeDasharray="4 4"
+              <span>Schedule a Meeting with Us</span>
+              <ArrowRight
+                className="w-4 h-4 text-cyan-700 group-hover:text-cyan-600 group-hover:translate-x-1 transition-[transform,color] duration-200 ease-out"
+                aria-hidden="true"
               />
+            </button>
 
-              {/* Path 2: Center (550, 260) to Top-Right (880, 100) */}
-              <path
-                id="curve-tr"
-                d="M 550 260 C 680 260, 790 160, 880 100"
-                stroke="url(#curve2)"
-                strokeWidth="1.5"
-                strokeDasharray="4 4"
+            <Link
+              href="/#why-choose-us"
+              aria-label="Explore Net Bangla's core enterprise capabilities and bento matrix"
+              className="w-full sm:w-auto h-12 sm:h-14 group inline-flex items-center justify-center gap-2 px-6 sm:px-7 rounded-full bg-white/[0.08] hover:bg-white/[0.14] active:bg-white/[0.18] text-white font-sans text-[14.5px] sm:text-[15px] font-medium tracking-wide border border-white/20 hover:border-cyan-300/60 backdrop-blur-xl shadow-[0_4px_16px_rgba(0,0,0,0.2)] hover:shadow-[0_6px_22px_rgba(0,0,0,0.3)] hover:scale-[1.02] active:scale-[0.98] transform-gpu select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06152b] transition-[transform,box-shadow,border-color,background-color] duration-200 ease-out cursor-pointer"
+            >
+              <span className="group-hover:text-cyan-200 transition-colors duration-200">Explore Capabilities</span>
+              <ArrowRight
+                className="w-4 h-4 text-slate-300 group-hover:text-cyan-300 group-hover:translate-x-1 transition-[transform,color] duration-200 ease-out"
+                aria-hidden="true"
               />
-
-              {/* Path 3: Center (550, 260) to Bottom-Left (220, 420) */}
-              <path
-                id="curve-bl"
-                d="M 550 260 C 420 260, 310 360, 220 420"
-                stroke="url(#curve1)"
-                strokeWidth="1.5"
-                strokeDasharray="4 4"
-              />
-
-              {/* Path 4: Center (550, 260) to Bottom-Right (880, 420) */}
-              <path
-                id="curve-br"
-                d="M 550 260 C 680 260, 790 360, 880 420"
-                stroke="url(#curve2)"
-                strokeWidth="1.5"
-                strokeDasharray="4 4"
-              />
-
-              {/* Restrained animated moving signals */}
-              {isIntersecting && (
-                <>
-                  <circle r="3.5" fill="#5c4eb4" className="motion-safe:block motion-reduce:hidden">
-                    <animateMotion
-                      dur="5.5s"
-                      repeatCount="indefinite"
-                      path="M 550 260 C 420 260, 310 160, 220 100"
-                    />
-                  </circle>
-                  <circle r="3.5" fill="#0ea5e9" className="motion-safe:block motion-reduce:hidden">
-                    <animateMotion
-                      dur="5.5s"
-                      begin="1.4s"
-                      repeatCount="indefinite"
-                      path="M 550 260 C 680 260, 790 160, 880 100"
-                    />
-                  </circle>
-                  <circle r="3.5" fill="#0ea5e9" className="motion-safe:block motion-reduce:hidden">
-                    <animateMotion
-                      dur="5.5s"
-                      begin="2.8s"
-                      repeatCount="indefinite"
-                      path="M 550 260 C 420 260, 310 360, 220 420"
-                    />
-                  </circle>
-                  <circle r="3.5" fill="#5c4eb4" className="motion-safe:block motion-reduce:hidden">
-                    <animateMotion
-                      dur="5.5s"
-                      begin="4.2s"
-                      repeatCount="indefinite"
-                      path="M 550 260 C 680 260, 790 360, 880 420"
-                    />
-                  </circle>
-                </>
-              )}
-            </svg>
-
-            {/* Central Identity: Net Bangla Core */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 flex flex-col items-center">
-              <div className="relative w-24 h-24 rounded-full bg-white border-2 border-[#5c4eb4] shadow-[0_12px_32px_rgba(92,78,180,0.18)] flex items-center justify-center">
-                {/* Decorative subtle pulse ring */}
-                <div className="absolute inset-0 rounded-full border border-[#0ea5e9]/40 animate-ping opacity-25 pointer-events-none" />
-                <Image
-                  src="/brand/net-bangla-symbol.png"
-                  alt="Net Bangla Core"
-                  width={50}
-                  height={50}
-                  className="object-contain"
-                />
-              </div>
-              <span className="mt-3 font-mono text-[12px] font-semibold tracking-wider text-[#18181b] uppercase">
-                Net Bangla
-              </span>
-              <span className="font-sans text-[12px] text-[#575961]">
-                Integrated Service Hub
-              </span>
-            </div>
-
-            {/* Node 1: Top-Left (BPO & Operations) */}
-            <div className="absolute top-4 left-0 max-w-[270px] z-10 p-4 sm:p-5 rounded-[14px] bg-white border border-[#e4e3dd] shadow-2xs hover:shadow-xs transition-shadow">
-              <div className="flex items-center gap-2.5 mb-2">
-                <div className="w-7 h-7 rounded-[6px] bg-[#5c4eb4]/10 text-[#5c4eb4] flex items-center justify-center">
-                  <Headphones className="w-4 h-4" />
-                </div>
-                <h2 className="font-mono text-[11px] font-semibold uppercase text-[#18181b] tracking-wider m-0">
-                  01 / BPO & Operations
-                </h2>
-              </div>
-              <ul className="text-[12px] leading-[1.6] text-[#575961] list-none p-0 m-0 space-y-1">
-                <li>• BPO & Contact Center with CRM/CX</li>
-                <li>• Finance & Accounting (F&A) BPO</li>
-                <li>• IT BPO</li>
-              </ul>
-            </div>
-
-            {/* Node 2: Top-Right (Software & Web) */}
-            <div className="absolute top-4 right-0 max-w-[270px] z-10 p-4 sm:p-5 rounded-[14px] bg-white border border-[#e4e3dd] shadow-2xs hover:shadow-xs transition-shadow text-left">
-              <div className="flex items-center gap-2.5 mb-2">
-                <div className="w-7 h-7 rounded-[6px] bg-[#0ea5e9]/10 text-[#0ea5e9] flex items-center justify-center">
-                  <Code2 className="w-4 h-4" />
-                </div>
-                <h2 className="font-mono text-[11px] font-semibold uppercase text-[#18181b] tracking-wider m-0">
-                  02 / Software & Web
-                </h2>
-              </div>
-              <ul className="text-[12px] leading-[1.6] text-[#575961] list-none p-0 m-0 space-y-1">
-                <li>• Full Stack Website & UI/UX Design</li>
-                <li>• E-commerce Solutions</li>
-                <li>• Backend & Cloud (AWS / Azure)</li>
-              </ul>
-            </div>
-
-            {/* Node 3: Bottom-Left (AI & Analytics) */}
-            <div className="absolute bottom-4 left-0 max-w-[270px] z-10 p-4 sm:p-5 rounded-[14px] bg-white border border-[#e4e3dd] shadow-2xs hover:shadow-xs transition-shadow">
-              <div className="flex items-center gap-2.5 mb-2">
-                <div className="w-7 h-7 rounded-[6px] bg-[#0ea5e9]/10 text-[#0ea5e9] flex items-center justify-center">
-                  <Sparkles className="w-4 h-4" />
-                </div>
-                <h2 className="font-mono text-[11px] font-semibold uppercase text-[#18181b] tracking-wider m-0">
-                  03 / AI & Analytics
-                </h2>
-              </div>
-              <ul className="text-[12px] leading-[1.6] text-[#575961] list-none p-0 m-0 space-y-1">
-                <li>• AI-Powered Services</li>
-                <li>• Data Analytics & Visualization</li>
-                <li>• Analytics & BI</li>
-              </ul>
-            </div>
-
-            {/* Node 4: Bottom-Right (Growth & Security) */}
-            <div className="absolute bottom-4 right-0 max-w-[270px] z-10 p-4 sm:p-5 rounded-[14px] bg-white border border-[#e4e3dd] shadow-2xs hover:shadow-xs transition-shadow">
-              <div className="flex items-center gap-2.5 mb-2">
-                <div className="w-7 h-7 rounded-[6px] bg-[#5c4eb4]/10 text-[#5c4eb4] flex items-center justify-center">
-                  <ShieldCheck className="w-4 h-4" />
-                </div>
-                <h2 className="font-mono text-[11px] font-semibold uppercase text-[#18181b] tracking-wider m-0">
-                  04 / Growth & Security
-                </h2>
-              </div>
-              <ul className="text-[12px] leading-[1.6] text-[#575961] list-none p-0 m-0 space-y-1">
-                <li>• B2B & B2C Lead Gen (AI based)</li>
-                <li>• Digital Marketing & Branding</li>
-                <li>• IT & Security Services</li>
-              </ul>
-            </div>
+            </Link>
           </div>
 
-          {/* Mobile Open Flow (<768px): Purpose-built clean vertical diagram directly on canvas */}
-          <div className="md:hidden flex flex-col items-center space-y-4">
-            {/* Central Identity Node */}
-            <div className="flex items-center gap-3.5 p-3.5 rounded-full bg-white border border-[#e4e3dd] shadow-2xs">
-              <div className="w-11 h-11 rounded-full bg-[#faf9f5] border border-[#5c4eb4] flex items-center justify-center shrink-0">
-                <Image
-                  src="/brand/net-bangla-symbol.png"
-                  alt="Net Bangla Core"
-                  width={26}
-                  height={26}
-                  className="object-contain"
-                />
-              </div>
-              <div className="pr-4">
-                <span className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#18181b]">
-                  Net Bangla
-                </span>
-                <span className="block font-sans text-[11px] text-[#575961]">
-                  Integrated Service Hub
-                </span>
+          {/* 4. Verified Institutional Proof Dock (Adaptive: 2x2 Grid on Mobile, 4-Across on Tablet & Desktop) */}
+          <div className="w-full max-w-sm sm:max-w-xl md:max-w-3xl lg:max-w-none lg:w-auto mx-auto grid grid-cols-2 md:grid-cols-4 lg:flex lg:flex-row items-center justify-center gap-2 sm:gap-2.5 lg:gap-3 p-2 sm:p-2.5 rounded-2xl sm:rounded-3xl lg:rounded-full bg-slate-950/70 backdrop-blur-xl border border-white/15 shadow-[0_12px_35px_rgba(0,0,0,0.45)]">
+            <div className="flex items-center gap-2 sm:gap-2.5 px-3 py-2 sm:py-1.5 rounded-xl lg:rounded-full bg-white/[0.05] hover:bg-white/[0.09] transition-colors border border-white/[0.06] lg:border-transparent text-left">
+              <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
+              <div className="flex flex-col leading-tight min-w-0">
+                <span className="font-semibold text-white text-[11.5px] sm:text-[12.5px] lg:text-[13px] truncate">BTRC Licensed</span>
+                <span className="text-slate-300 text-[10px] sm:text-[10.5px] lg:text-[11px] truncate">Telecom &amp; BPO</span>
               </div>
             </div>
 
-            {/* Vertical Connecting Bus */}
-            <div className="w-0.5 h-6 bg-gradient-to-b from-[#5c4eb4] to-[#0ea5e9]" aria-hidden="true" />
-
-            {/* 4 Connected Category Cards */}
-            <div className="w-full grid grid-cols-1 gap-3">
-              <div className="p-4 rounded-[12px] bg-white border border-[#e4e3dd] shadow-2xs">
-                <div className="flex items-center gap-2 mb-1.5">
-                  <Headphones className="w-4 h-4 text-[#5c4eb4]" />
-                  <h2 className="font-mono text-[11px] font-semibold uppercase text-[#18181b] m-0">
-                    01 / BPO & Operations
-                  </h2>
-                </div>
-                <p className="font-sans text-[12px] text-[#575961] m-0 leading-relaxed">
-                  BPO & Contact Center with CRM/CX · Finance & Accounting (F&A) BPO · IT BPO
-                </p>
+            <div className="flex items-center gap-2 sm:gap-2.5 px-3 py-2 sm:py-1.5 rounded-xl lg:rounded-full bg-white/[0.05] hover:bg-white/[0.09] transition-colors border border-white/[0.06] lg:border-transparent text-left">
+              <CheckCircle2 className="w-4 h-4 text-cyan-300 shrink-0" aria-hidden="true" />
+              <div className="flex flex-col leading-tight min-w-0">
+                <span className="font-semibold text-white text-[11.5px] sm:text-[12.5px] lg:text-[13px] truncate">BASIS &amp; BACCO</span>
+                <span className="text-slate-300 text-[10px] sm:text-[10.5px] lg:text-[11px] truncate">Apex Member</span>
               </div>
+            </div>
 
-              <div className="p-4 rounded-[12px] bg-white border border-[#e4e3dd] shadow-2xs">
-                <div className="flex items-center gap-2 mb-1.5">
-                  <Code2 className="w-4 h-4 text-[#0ea5e9]" />
-                  <h2 className="font-mono text-[11px] font-semibold uppercase text-[#18181b] m-0">
-                    02 / Software & Web
-                  </h2>
-                </div>
-                <p className="font-sans text-[12px] text-[#575961] m-0 leading-relaxed">
-                  Full Stack Website & UI/UX · E-commerce Solutions · Cloud & Backend (AWS/Azure)
-                </p>
+            <div className="flex items-center gap-2 sm:gap-2.5 px-3 py-2 sm:py-1.5 rounded-xl lg:rounded-full bg-white/[0.05] hover:bg-white/[0.09] transition-colors border border-white/[0.06] lg:border-transparent text-left">
+              <Headphones className="w-4 h-4 text-cyan-300 shrink-0" aria-hidden="true" />
+              <div className="flex flex-col leading-tight min-w-0">
+                <span className="font-semibold text-white text-[11.5px] sm:text-[12.5px] lg:text-[13px] truncate">24/7 Operations</span>
+                <span className="text-slate-300 text-[10px] sm:text-[10.5px] lg:text-[11px] truncate">99.8% SLA Guaranteed</span>
               </div>
+            </div>
 
-              <div className="p-4 rounded-[12px] bg-white border border-[#e4e3dd] shadow-2xs">
-                <div className="flex items-center gap-2 mb-1.5">
-                  <Sparkles className="w-4 h-4 text-[#0ea5e9]" />
-                  <h2 className="font-mono text-[11px] font-semibold uppercase text-[#18181b] m-0">
-                    03 / AI & Analytics
-                  </h2>
-                </div>
-                <p className="font-sans text-[12px] text-[#575961] m-0 leading-relaxed">
-                  AI-Powered Services · Data Analytics & Visualization · Business Intelligence (BI)
-                </p>
-              </div>
-
-              <div className="p-4 rounded-[12px] bg-white border border-[#e4e3dd] shadow-2xs">
-                <div className="flex items-center gap-2 mb-1.5">
-                  <ShieldCheck className="w-4 h-4 text-[#5c4eb4]" />
-                  <h2 className="font-mono text-[11px] font-semibold uppercase text-[#18181b] m-0">
-                    04 / Growth & Security
-                  </h2>
-                </div>
-                <p className="font-sans text-[12px] text-[#575961] m-0 leading-relaxed">
-                  B2B & B2C Lead Generation (AI based) · Digital Marketing & Branding · IT & Security Services
-                </p>
+            <div className="flex items-center gap-2 sm:gap-2.5 px-3 py-2 sm:py-1.5 rounded-xl lg:rounded-full bg-white/[0.05] hover:bg-white/[0.09] transition-colors border border-white/[0.06] lg:border-transparent text-left">
+              <Globe2 className="w-4 h-4 text-violet-300 shrink-0" aria-hidden="true" />
+              <div className="flex flex-col leading-tight min-w-0">
+                <span className="font-semibold text-white text-[11.5px] sm:text-[12.5px] lg:text-[13px] truncate">15+ Years</span>
+                <span className="text-slate-300 text-[10px] sm:text-[10.5px] lg:text-[11px] truncate">352+ Projects</span>
               </div>
             </div>
           </div>
@@ -365,4 +124,4 @@ export const EnterpriseHero: React.FC = () => {
       </div>
     </section>
   );
-};
+});

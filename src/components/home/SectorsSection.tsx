@@ -61,10 +61,10 @@ export const SectorsSection: React.FC = () => {
             {/* Featured Left Card: Government & Public Sector (Image-led institutional focus) */}
             <article className="relative overflow-hidden rounded-[20px] bg-[#18181b] text-white p-8 sm:p-10 border border-[#27272a] shadow-xs flex flex-col justify-between">
               {/* Subtle background image crop */}
-              <div className="absolute inset-0 z-0 opacity-20 pointer-events-none">
+              <div className="absolute inset-0 z-0 opacity-20 pointer-events-none" aria-hidden="true">
                 <Image
                   src="/assets/operations.jpg"
-                  alt="Government and public sector infrastructure"
+                  alt=""
                   fill
                   sizes="(max-width: 1024px) 100vw, 45vw"
                   className="object-cover object-center"

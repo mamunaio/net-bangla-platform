@@ -57,6 +57,12 @@ export const GsapReveal: React.FC<GsapRevealProps> = ({
             delay: delay * 0.3,
             ease: "power2.out",
             clearProps: "all",
+            onComplete: () => {
+              if (el) {
+                el.style.opacity = "1";
+                el.style.transform = "none";
+              }
+            },
           }
         );
       } else {
@@ -73,10 +79,16 @@ export const GsapReveal: React.FC<GsapRevealProps> = ({
                     activeTween = gsap.to(el, {
                       opacity: 1,
                       y: 0,
-                      duration: 0.65,
+                      duration: 0.45,
                       delay: delay,
                       ease: "power2.out",
                       clearProps: "all",
+                      onComplete: () => {
+                        if (el) {
+                          el.style.opacity = "1";
+                          el.style.transform = "none";
+                        }
+                      },
                     });
                   } catch {
                     // Fallback if tween construction fails
@@ -101,7 +113,7 @@ export const GsapReveal: React.FC<GsapRevealProps> = ({
               }
             }
           },
-          { threshold: 0.01, rootMargin: "0px 0px 100px 0px" }
+          { threshold: 0.01, rootMargin: "0px 0px 150px 0px" }
         );
 
         observer.observe(el);

@@ -1,153 +1,123 @@
 # Net Bangla Limited — Content Audit & Source Traceability
 
 **Audit Date**: November 2026  
-**Auditor**: Antigravity Engineering  
-**Scope**: Systematic verification of website copy, data claims, and media assets across all pages and components against verified local workspace files versus materials supplied in user correspondence.
+**Scope**: Verification of website copy, labels, and media assets across `/` and `/about` against actual files in this workspace (`public/brand/`, `public/assets/`, `design-reference/index.html`, `src/`) and materials supplied in the owner's chat.
 
 ---
 
 ## 1. Traceability Standard
 
-This audit strictly distinguishes between three classes of content:
-1. **Local Workspace Files**: Assets and code physically present in `design-reference/`, `public/brand/`, `public/assets/`, and `src/`.
-2. **Owner-Supplied Materials**: Text, service listings, executive titles, and screenshots provided directly in the conversation chat. Where physical original files (such as old-site screenshots or registrar documents) are not committed to this repository, they are cited as:  
-   `"source supplied in the owner’s chat; local source file needed."`
-3. **Prototype Reference Copy**: Text originating from `design-reference/index.html`.
+Every element on the live site is classified into one of three categories:
+1. **Original Client Content (Supplied in owner's chat or local brand assets)**: Verbatim client copy, service titles, executive details, client quotes, contact details, and official brand files supplied by the client. Where screenshots or certificates were referenced in chat rather than committed to this repository, they are cited as `"source supplied in the owner’s chat; local source file needed."`
+2. **Rewritten Prototype Copy / UI Framing**: Headlines, editorial section introductions, descriptive summaries, principle cards, and structural labels adapted from `design-reference/index.html` or written as layout scaffolding during the UI redesign. **These lines are NOT original client website copy** and remain subject to client replacement.
+3. **Source Needed**: Original materials not yet committed to the repository.
 
-No claims of unverified external audits (e.g. "corporate registry search" or "independent filing verification") are made unless actual records are committed to this repository. Staging disclaimers, audit notes, and pending-confirmation badges are strictly excluded from the live website UI and documented exclusively in this file.
+Staging disclaimers, audit notes, and pending-confirmation badges are excluded from the public UI and documented exclusively in this file.
 
 ---
 
-## 2. Section-by-Section Content Provenance
+## 2. Classification Matrix: Original Client Content vs. Rewritten Prototype Copy
 
-### 00. Utility Topbar & Global Navigation
-| Element | Current Copy / Asset | Provenance & Source Citation | Notes |
+### A. Global Header, Footer & Contact Details
+| Element | Current Copy / Asset | Classification & Source Citation | Notes |
 | :--- | :--- | :--- | :--- |
-| **Legal Entity Name** | Net Bangla Limited / Net Bangla Ltd | **Source supplied in the owner’s chat; local source file needed.** Also present in `design-reference/index.html`. | Consistent across all corporate branding. |
-| **Primary Brand Logo** | `public/brand/net-bangla-logo.png` | **Local Workspace File** (`public/brand/net-bangla-logo.png`). | Authentic original brand asset. Displayed on header and in a restrained light container in the footer for optimal contrast. |
-| **Favicon Emblem** | `public/brand/net-bangla-symbol.png` | **Local Workspace File** (`public/brand/net-bangla-symbol.png`). | Dedicated original brand symbol. |
-| **Contact Phone** | `+880 1970 711632` | **Source supplied in the owner’s chat; local source file needed.** Also present in `design-reference/index.html`. | Direct `tel:` link on desktop topbar and mobile drawer. |
-| **Operating Location** | Dhaka, Bangladesh | **Source supplied in the owner’s chat; local source file needed.** | Referenced in topbar location tag. |
+| **Legal Entity Name** | `Net Bangla Limited` / `Net Bangla Ltd` | **Original Client Content** — source supplied in the owner’s chat; also present in `design-reference/index.html`. | Consistent across UI. |
+| **Primary Brand Logo** | `public/brand/net-bangla-logo.png` | **Original Client Brand Asset** — local workspace file (`public/brand/net-bangla-logo.png`). | Displayed in header and on light surface in footer. |
+| **Favicon Emblem** | `public/brand/net-bangla-symbol.png` | **Original Client Brand Asset** — local workspace file (`public/brand/net-bangla-symbol.png`). | Site icon and hero network center emblem. |
+| **Contact Phone** | `+880 1970 711632` | **Original Client Content** — source supplied in the owner’s chat; local source file needed. Also in `design-reference/index.html`. | Direct `tel:` link across header, services advisory, contact section, and footer. |
+| **Dhaka Office Address** | `Level 02 & 03, House 07, Road 11, Block L, Sector 03, Aftabnagar, Dhaka 1212, Bangladesh` | **Original Client Content** — source supplied in the owner’s chat; local source file needed. Also in `design-reference/index.html`. | Displayed in contact section and footer. |
+| **Regional Presence** | `Bangladesh (Headquarters)`, `Denmark`, `Canada` | **Original Client Content** — source supplied in the owner’s chat; local source file needed. Also in `design-reference/index.html`. | Listed in footer. |
+| **Footer Tagline & Section Headings** | `“People, technology and expertise. Working together for your business.”`, `Explore`, `Our presence`, `Start a conversation` | **Rewritten Prototype Copy** — adapted from `design-reference/index.html`. | Layout scaffolding / prototype copy. |
+| **Working Routes / Links** | `/`, `/about`, `/#services`, `/#sectors`, `/#experience`, `/#capability-*`, `tel:+8801970711632` | **Verified Local Destinations** | Zero dead links or staging disclaimers. |
 
 ---
 
-### 01. Homepage Hero (Screen 01 — Clinia-Inspired Editorial Redesign)
-| Element | Current Copy / Asset | Provenance & Source Citation | Notes |
+### B. Homepage Hero & Partner Strip (`EnterpriseHero.tsx`, `ExpertiseBar.tsx`)
+| Element | Current Copy / Asset | Classification & Source Citation | Notes |
 | :--- | :--- | :--- | :--- |
-| **Kicker / Eyebrow** | `Net Bangla Limited · Technology & BPO Services` | **Local Workspace Component** (`src/components/home/EnterpriseHero.tsx`). | Restrained monospace enterprise identifier. |
-| **Main Headline** | `“Empowering Businesses with Expert Outsourcing Services”` | **Source supplied in the owner’s chat verbatim.** | Authoritative original headline in large editorial serif font (`Newsreader`). |
-| **Lead Paragraph** | `“Welcome to Net Bangla Ltd, where innovation meets excellence in BPO services. Transform your business operations with our comprehensive suite of services, tailored to elevate your efficiency and drive success. Discover a strategic partnership that goes beyond outsourcing – it’s about achieving unparalleled excellence together.”` | **Source supplied in the owner’s chat verbatim.** | Authoritative original narrative in clean sans-serif (`Plus Jakarta Sans`) with comfortable reading line height. |
-| **Primary CTA** | `“Schedule a Meeting with Us”` | **Source supplied in the owner’s chat verbatim.** | Authoritative call to action with separate arrow tile triggering enquiry dialog. |
-| **Secondary CTA** | `“Our Services”` | **Source supplied in the owner’s chat verbatim.** | Direct anchor navigation to `#services`. |
-| **Service-Network Visual** | Original animated SVG/HTML network illustration | **Local Workspace Component** (`src/components/home/EnterpriseHero.tsx`). | Center hub (`Net Bangla Core`) connected to 4 service groups with restrained moving signal pulses. Marked as illustrative service architecture overview; no fabricated live dashboard claims. |
+| **Hero Eyebrow** | `Net Bangla Limited · Technology & BPO Services` | **Rewritten Prototype / UI Framing** — local workspace component (`src/components/home/EnterpriseHero.tsx`). | Restrained category identifier. |
+| **Main Headline (`h1`)** | `“Empowering Businesses with Expert Outsourcing Services”` | **Original Client Content** — supplied verbatim in owner’s chat (`local source file needed`). | Editorial serif display heading. |
+| **Lead Paragraph** | `“Welcome to Net Bangla Ltd, where innovation meets excellence in BPO services. Transform your business operations with our comprehensive suite of services, tailored to elevate your efficiency and drive success. Discover a strategic partnership that goes beyond outsourcing – it’s about achieving unparalleled excellence together.”` | **Original Client Content** — supplied verbatim in owner’s chat (`local source file needed`). | Preserved verbatim without edits. |
+| **Primary CTA** | `“Schedule a Meeting with Us”` | **Original Client Content** — supplied verbatim in owner’s chat (`local source file needed`). | Opens accessible `<dialog>` enquiry modal. |
+| **Secondary CTA** | `“Our Services”` | **Original Client Content** — supplied verbatim in owner’s chat (`local source file needed`). | Links to `#services`. |
+| **Hero Network Graphic** | SVG network connecting `Net Bangla` (`Integrated Service Hub`) to the 4 service categories and 12 service titles | **Local Workspace Component** (`src/components/home/EnterpriseHero.tsx`) using the 12 client service titles. | Illustrative service overview only; no fabricated KPIs. |
+| **Partner Strip Names** | `infobip`, `Serimag`, `elitbuzz`, `AllGoVision`, `Techshino` | **Client Partner Names** — sourced from `design-reference/index.html` and owner’s supplied old-site screenshots (`local source file needed`). | Typographic wordmarks; label `Collaborative Ecosystem & Technology Affiliations` is **UI Framing**. |
 
 ---
 
-### 02. Service Catalog & Capabilities (Section 02 — Category Tabs & Mega Menu)
-- **Services Heading**: `“Our Services”` (Authoritative)
-- **Introductory Text**: `“Your strategic partner for outsourcing and digital transformation.”` (Authoritative)
-- **Interactive Structure**: 4 accessible category tabs with `tablist`/`tab`/`tabpanel` ARIA semantics, arrow-key navigation, and individual service enquiry triggers.
-The 12 authoritative service titles are codified centrally in `src/lib/services.ts` and shared across Desktop Mega Menu, Mobile Drawer, and Capabilities Portfolio:
-| Category | Service Title | Provenance & Source Citation |
-| :--- | :--- | :--- |
-| **01. BPO & Operations** | `BPO & Contact Center with CRM/CX` | **Source supplied in the owner’s chat; local source file needed.** |
-| | `Finance & Accounting (F&A) BPO` | **Source supplied in the owner’s chat; local source file needed.** |
-| | `IT BPO` | **Source supplied in the owner’s chat; local source file needed.** |
-| **02. Software & Web** | `Full Stack Website Development and UI/UX Design` | **Source supplied in the owner’s chat; local source file needed.** |
-| | `E-commerce Solutions` | **Source supplied in the owner’s chat; local source file needed.** |
-| | `Backend Development & Cloud Deployment (AWS / Azure)` | **Source supplied in the owner’s chat; local source file needed.** |
-| **03. AI & Analytics** | `AI-Powered Services` | **Source supplied in the owner’s chat; local source file needed.** |
-| | `Data Analytics and Visualization` | **Source supplied in the owner’s chat; local source file needed.** |
-| | `Analytics Services & Business Intelligence (BI)` | **Source supplied in the owner’s chat; local source file needed.** |
-| **04. Growth & Security** | `B2B & B2C Lead Generation (AI based)` | **Source supplied in the owner’s chat; local source file needed.** |
-| | `Digital Marketing, Graphic & Branding` | **Source supplied in the owner’s chat; local source file needed.** |
-| | `IT & Security Services` | **Source supplied in the owner’s chat; local source file needed.** |
-
-*Note on Service Descriptions*: Brief functional descriptions in `src/lib/services.ts` summarize core capabilities without inventing speculative statistics or unverified client metrics. Full verbatim case study descriptions should be committed from client files when available.
-
----
-
-### 04. Sectors We Serve (Section 03)
-| Element | Current Copy | Provenance & Source Citation | Notes |
+### C. Company Introduction (`CompanyIntroSection.tsx`)
+| Element | Current Copy / Asset | Classification & Source Citation | Notes |
 | :--- | :--- | :--- | :--- |
-| **Section Kicker** | `02 / SECTORS WE SERVE` | **Local Workspace Component** (`src/components/home/SectorsSection.tsx`). | Editorial index. |
-| **Featured Sector** | `Government & Public Sector` | **Source supplied in the owner’s chat**; confirmed Net Bangla service focus. | Highlighted card with dedicated consultation CTA. |
-| **Industry Sectors** | Banking & Financial Services, Telecommunications & Technology, Healthcare & Pharmaceuticals, Retail & E-commerce, Energy & Utilities | **Adapted from visual reference** (`design-reference/index.html`). | Formatted as informative sector cards with descriptive text; no false link affordances or misleading arrow glyphs. |
+| **Heading, Lead, Narrative Paragraphs & 3 Principles** | `“A capable partner. A shared commitment to progress.”`, `“Bringing business, people and technology together.”`, two overview paragraphs, and 3 principle cards (`Business understanding`, `Integrated expertise`, `Long-term relationships`) | **Rewritten Prototype Copy** — adapted from `design-reference/index.html`. | **Original old-site company introduction copy still needed from client archives.** |
+| **Workspace Photo** | `public/assets/operations.jpg` (`alt="Office workspace"`) | **Local Workspace Stock/Placeholder File** (`public/assets/operations.jpg`). | Neutral alt text; unverified caption removed. Does not claim to depict a verified Net Bangla facility. |
 
 ---
 
-### 05. Approach & Operational Methodology (Section 04)
-| Element | Current Copy / Asset | Provenance & Source Citation | Notes |
+### D. Sectors We Serve (`SectorsSection.tsx`)
+| Element | Current Copy / Asset | Classification & Source Citation | Notes |
 | :--- | :--- | :--- | :--- |
-| **Section Kicker** | `03 / OUR APPROACH` | **Local Workspace Component** (`src/components/home/OperationsSection.tsx`). | Editorial index. |
-| **Headline** | `“Structured methodology. Predictable execution.”` | **Local Workspace Component** (`src/components/home/OperationsSection.tsx`). | Architectural operational headline. |
-| **3-Stage Approach** | 01. Assessment & Alignment, 02. Process Integration & Migration, 03. Governed Delivery & Continuous Improvement | **Adapted from visual reference** (`design-reference/index.html`). | Structural operational narrative; no fabricated SLAs or metric percentages. |
-| **Operations Image** | `public/assets/operations.jpg` | **Local Workspace File** (`public/assets/operations.jpg`). | Neutral alt text applied. |
+| **Featured Sector** | `Government & Public Sector` | **Original Client Focus** — confirmed in owner’s correspondence (`local source file needed`). | Featured card copy (`“Dedicated business process support...”`) and CTA framing are **Rewritten Prototype Copy** from `design-reference/index.html`. |
+| **Section Heading & 5 Sector Cards** | `“Diverse industries. Proven accountability.”`, Finance & banking, Telecommunications, Healthcare & pharmaceuticals, Education & NGOs, Commerce & industry | **Rewritten Prototype Copy** — adapted from `design-reference/index.html`. | Informative non-clickable cards. |
 
 ---
 
-### 06. AI & Data Intelligence Editorial (Section 05)
-| Element | Current Copy | Provenance & Source Citation | Notes |
+### E. Services Catalog & Split Tabs (`src/lib/services.ts`, `CapabilitiesPortfolioSection.tsx`)
+| Element | Current Copy | Classification & Source Citation | Notes |
 | :--- | :--- | :--- | :--- |
-| **Section Kicker** | `04 / AUTOMATION & INTELLIGENCE` | **Local Workspace Component** (`src/components/home/AiEditorialSection.tsx`). | Editorial index. |
-| **Headline** | `“Practical intelligence integrated into day-to-day operations.”` | **Local Workspace Component** (`src/components/home/AiEditorialSection.tsx`). | Clear non-hyperbolic AI narrative. |
-| **Subsections** | Predictive & Analytical Intelligence, Workflow Automation & Conversational CX, Data Engineering & Reporting Infrastructure | **Directly mapped to original 12 services** (`AI-Powered Services`, `Data Analytics and Visualization`, `Analytics Services & Business Intelligence (BI)`). | Professional enterprise tone; no inflated "magic AI" marketing claims. |
+| **Section Heading & Intro** | `“Our Services”` · `“Your strategic partner for outsourcing and digital transformation.”` | **Original Client Content** — supplied verbatim in owner’s chat (`local source file needed`). | Editorial header in `CapabilitiesPortfolioSection.tsx`. |
+| **12 Service Titles** | 1. `BPO & Contact Center with CRM/CX`<br>2. `Finance & Accounting (F&A) BPO`<br>3. `IT BPO`<br>4. `Full Stack Website Development and UI/UX Design`<br>5. `E-commerce Solutions`<br>6. `Backend Development & Cloud Deployment (AWS / Azure)`<br>7. `AI-Powered Services`<br>8. `Data Analytics and Visualization`<br>9. `Analytics Services & Business Intelligence (BI)`<br>10. `B2B & B2C Lead Generation (AI based)`<br>11. `Digital Marketing, Graphic & Branding`<br>12. `IT & Security Services` | **Original Client Content** — 12 service titles from owner’s supplied old-site screenshots (`source supplied in the owner’s chat; local source file needed`). | Shared single source of truth across Desktop Mega Menu, Mobile Navigation Accordion, Hero Network, and Services Tabs. |
+| **4 Category Tab Titles & Pillar Summaries** | `01 BPO & Operations`, `02 Software & Web Development`, `03 AI & Analytics`, `04 Growth, Marketing & Security` and their 1-line category descriptions | **UI Grouping / Rewritten Framing** (`src/lib/services.ts`). | Category tabs are navigation/organisation aids, not replacement service names. |
+| **Individual Service Descriptions** | *(Omitted from UI)* | **Source Needed** | Previously drafted descriptions were removed from `src/lib/services.ts` and the UI so no unverified descriptions are presented. |
 
 ---
 
-### 07. Client Testimonials (Section 06)
-| Element | Current Copy | Provenance & Source Citation | Notes |
+### F. Approach / Operations Section (`OperationsSection.tsx`)
+| Element | Current Copy / Asset | Classification & Source Citation | Notes |
 | :--- | :--- | :--- | :--- |
-| **Client Quote 01** | `“Net Bangla’s support transformed how we handle customer communications and data workflows. Their team demonstrated high consistency and responsiveness across our service areas.”` | **Client Record from Visual Reference** (`design-reference/index.html`). | Attributed to Northern Electricity Supply Company (NESCO) PLC, Bogura. Authentic verbatim quotation preserved; zero fabricated star ratings. |
-| **Client Quote 02** | `“The operational discipline and technical alignment provided by Net Bangla enabled us to expand our delivery capacity reliably while maintaining high service standards.”` | **Client Record from Visual Reference** (`design-reference/index.html`). | Attributed to Prasad Siriwardena, Operations Director, Sterling BPO (Colombo). Authentic verbatim quotation preserved; zero fabricated star ratings. |
+| **Heading, Intro & 3 Numbered Steps** | `“Built on expertise. Delivered through partnership.”`, 3 steps (`Understand the requirement`, `Shape the solution`, `Deliver with accountability`) | **Rewritten Prototype Copy** — adapted from `design-reference/index.html`. | Structural engagement copy only; no fabricated SLAs or metrics. |
+| **Workspace Photo** | `public/assets/operations.jpg` (`alt="Office workspace"`) | **Local Workspace Stock/Placeholder File** (`public/assets/operations.jpg`). | Neutral alt text; overlay badge/caption removed. |
 
 ---
 
-### 08. Institutional Credentials & Industry Partners (Section 07)
-| Element | Current Copy / Asset | Provenance & Source Citation | Notes |
+### G. Client Testimonials (`TestimonialsSection.tsx`)
+| Element | Current Copy | Classification & Source Citation | Notes |
 | :--- | :--- | :--- | :--- |
-| **BASIS Credential** | `public/brand/basis-logo.jpg` | **Local Workspace File** (`public/brand/basis-logo.jpg`). | Bangladesh Association of Software and Information Services. 2025 certificate cited in reference; current status verification note retained in dev docs. |
-| **BACCO Credential** | `public/brand/bacco-logo.png` | **Local Workspace File** (`public/brand/bacco-logo.png`). | Bangladesh Association of Contact Center & Outsourcing. 2025 certificate cited in reference; current status verification note retained in dev docs. |
-| **Partner Names** | Infobip, Serimag, elitbuzz, AllGoVision, Techshino | **Visual Reference File** (`design-reference/index.html`). | Clean typographic strip; partner logos pending formal high-res vector delivery from client. |
+| **Section Heading & Intro** | `“Relationships built through accountability.”`, `“Client perspectives from previously delivered enterprise engagements and technology partnerships.”` | **Rewritten Prototype Copy** — adapted from `design-reference/index.html`. | Editorial framing around client excerpts. |
+| **Quote 01 (NESCO)** | `“Net Bangla Limited successfully designed and developed our complete Data Center Infrastructure.”` — **NESCO, Bogura** (`Data centre design and development`) | **Original Client Record** — present in `design-reference/index.html` and cited as excerpt from previous company website (`source supplied in the owner’s chat; local source file needed`). | Preserved verbatim without invented star ratings. |
+| **Quote 02 (Sterling BPO)** | `“We always look forward to work with Net Bangla LTD, as they serve our clients like their own.”` — **Prasad Siriwardena**, `MD, Sterling BPO Solutions Pvt Ltd, Sri Lanka` | **Original Client Record** — present in `design-reference/index.html` and cited as excerpt from previous company website (`source supplied in the owner’s chat; local source file needed`). | Preserved verbatim without invented star ratings. |
 
 ---
 
-### 09. Leadership (Section 08 & About Page)
-| Element | Current Copy / Asset | Provenance & Source Citation | Notes |
+### H. Industry Association Memberships (`PartnersCredentialsSection.tsx`, `CredentialsSection.tsx`)
+| Element | Current Copy / Asset | Classification & Source Citation | Notes |
 | :--- | :--- | :--- | :--- |
-| **Chief Executive Officer** | **Engr. Md Mamunur Rahman**, Chief Executive Officer | **Source supplied in the owner’s chat; local source file needed.** Also present in `design-reference/index.html`. | Verified verbatim name and role. |
-| **CEO Portrait** | `public/brand/portrait-01.jpg` | **Local Workspace File** (`public/brand/portrait-01.jpg`). | Authentic photograph integrated into Leadership Card 1 in `LeadershipSection.tsx`. |
-| **Chief Technology Officer** | **MD Abu Sama**, Chief Technology Officer | **Source supplied in the owner’s chat; local source file needed.** Also present in `design-reference/index.html`. | Verified verbatim name and role. |
-| **CTO Portrait** | `public/brand/portrait-02.png` | **Local Workspace File** (`public/brand/portrait-02.png`). | Authentic photograph integrated into Leadership Card 2 with purple aesthetic treatment in `LeadershipSection.tsx`. |
+| **BASIS & BACCO Logos** | `public/brand/basis-logo.jpg`, `public/brand/bacco-logo.png` | **Original Supplied Brand Files** (`public/brand/`). | 2025 certificates referenced in supplied materials (`local source file needed`); files in `public/brand/` do not by themselves establish current membership validity. |
+| **Section Heading & Card Text** | `“Industry Association Memberships”`, `BASIS Member`, `BACCO Member`, and descriptive summaries | **Rewritten Prototype / UI Framing** — local components. | ISO/unsupported accreditation wording avoided. |
 
 ---
 
-### 10. Start a Conversation / Enquiry Section (Section 09)
-| Element | Current Copy | Provenance & Source Citation | Notes |
+### I. Leadership (`LeadershipPreviewSection.tsx`, `LeadershipSection.tsx`)
+| Element | Current Copy / Asset | Classification & Source Citation | Notes |
 | :--- | :--- | :--- | :--- |
-| **Section Kicker** | `09 / START A CONVERSATION` | **Local Workspace Component** (`src/components/home/EnquirySection.tsx`). | Editorial index. |
-| **Phone Number** | `+880 1970 711632` | **Source supplied in the owner’s chat; local source file needed.** Also present in `design-reference/index.html`. | Direct `tel:` link. |
-| **Registered Office** | Level 02 & 03, House 07, Road 11, Block L, Sector 03, Aftabnagar, Dhaka 1212 | **Source supplied in the owner’s chat; local source file needed.** Also present in `design-reference/index.html`. | Verbatim Dhaka headquarters address. |
-| **Enquiry Dialog Form** | Name, Email, Organization, Service Selector, Message | **Local Workspace Component** (`src/components/dialogs/EnquiryDialog.tsx`). | Accessible `<dialog>` with focus containment, focus restoration, backdrop dismissal, and demo mode. |
+| **CEO Profile** | **Engr. Md Mamunur Rahman**, Chief Executive Officer · `public/brand/portrait-01.jpg` | **Original Client Content & Supplied Portrait** (`public/brand/portrait-01.jpg`; name/role supplied in owner’s chat & `design-reference/index.html`). | Portrait order confirmed by owner. |
+| **CTO Profile** | **MD Abu Sama**, Chief Technology Officer · `public/brand/portrait-02.png` | **Original Client Content & Supplied Portrait** (`public/brand/portrait-02.png`; name/role supplied in owner’s chat & `design-reference/index.html`). | Portrait order and purple treatment preserved. |
+| **Section Heading & Short Bios** | `“People who take partnership personally.”` and profile blurbs | **Rewritten Prototype Copy** — adapted from `design-reference/index.html`. | — |
 
 ---
 
-### 11. Global Footer
-| Element | Current Copy / Asset | Provenance & Source Citation | Notes |
+### J. Contact Section (`EnquirySection.tsx`) & `/about` Page
+| Element | Current Copy / Asset | Classification & Source Citation | Notes |
 | :--- | :--- | :--- | :--- |
-| **Brand Logo** | `public/brand/net-bangla-logo.png` | **Local Workspace File** (`public/brand/net-bangla-logo.png`). | Displayed on a restrained light container for high contrast against dark `#0d293d` navy. |
-| **Corporate Tagline** | `People, technology and expertise. Working together for your business.` | **Visual Reference File** (`design-reference/index.html`). | Corporate brand tagline. |
-| **International Presence** | Bangladesh, Denmark, Canada | **Visual Reference File** (`design-reference/index.html`). | Regional presence list. |
-| **Working Links** | `/about`, `/#services`, `/#automation`, `/#sectors`, `tel:+8801970711632` | **Verified local routes and anchors**. | Zero broken links or fake page references. |
-| **Copyright Notice** | `© Net Bangla Limited. All rights reserved. BPO & Technology Services · Dhaka, Bangladesh` | **Standard legal attribution**. | Internal staging disclaimer (`UI concept · Contact details pending formal confirmation`) permanently removed from production UI. |
+| **Contact Heading, Subheading & Prompt Copy** | `“Let’s discuss your next requirement.”`, `“How can we support your organisation?”` | **Rewritten Prototype Copy** — adapted from `design-reference/index.html`. | Phone and Dhaka office address inside this section are **Original Client Content**. |
+| **`/about` Page Headings & Prose** | `AboutHero.tsx`, `WhoWeAreSection.tsx`, `MissionVisionSection.tsx` | **Rewritten Prototype Copy** — adapted from `design-reference/index.html` (Mission/Vision/Who We Are adapted from supplied screenshots into prototype prose; verbatim archive needed). | Interactive native `<dialog>` runs in explicit demo mode. |
 
 ---
 
 ## 3. Inventory of Source Materials Needed From Client
 
-To replace the remaining prototype copy and placeholder media, the following original materials should be obtained from client archives:
-1. **Physical Screenshots / Archives of Previous Website**: High-resolution PNG/JPG files of the old website sections and pages to verify complete body copy.
-2. **Current Trade Association Certificates**: Updated 2026 BASIS and BACCO membership renewal certificates to substantiate current active status.
-3. **High-Resolution Partner & Technology Logos**: SVG or high-resolution transparent PNG files for Infobip, Serimag, elitbuzz, AllGoVision, and Techshino.
-4. **Authentic Facility & Operations Photography**: Real interior/team photos of the Dhaka headquarters to replace generic workspace stock photography (`operations.jpg` and `leadership.jpg`).
-5. **Detailed Service Case Studies**: Verified case metrics (e.g. ticket resolution rates, uptime figures, specific client outcomes) to replace qualitative descriptions.
+To replace all remaining rewritten prototype copy and placeholder photography, the following source files should be added to the workspace from client archives:
+1. **Original Service Descriptions**: Exact copy for each of the 12 services (currently omitted from the UI so no descriptions are fabricated).
+2. **Original Website Text / Old-Site Screenshots**: Verbatim old-site copy for Company Introduction, Who We Are, Mission/Vision, Sectors, and Case Studies (`local source files needed`).
+3. **Current Trade Association Certificates**: Updated BASIS and BACCO membership documents to verify current active status before publication.
+4. **High-Resolution Partner Artwork**: Official vector/PNG logos for `infobip`, `Serimag`, `elitbuzz`, `AllGoVision`, and `Techshino`.
+5. **Authentic Facility & Team Photography**: Real photographs of Net Bangla's Dhaka office/operations to replace placeholder stock imagery (`public/assets/operations.jpg`).

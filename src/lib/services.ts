@@ -1,7 +1,6 @@
 export interface ServiceItem {
   title: string;
   href: string;
-  description?: string;
 }
 
 export interface ServiceCategory {
@@ -28,17 +27,14 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
       {
         title: "BPO & Contact Center with CRM/CX",
         href: "/#capability-operations",
-        description: "Inbound and outbound multichannel customer care, CX management, and technical helpdesk workflows.",
       },
       {
         title: "Finance & Accounting (F&A) BPO",
         href: "/#capability-operations",
-        description: "Accounts payable/receivable, reconciliations, invoice auditing, and financial record management.",
       },
       {
         title: "IT BPO",
         href: "/#capability-operations",
-        description: "Back-office IT support, ticket administration, system monitoring, and infrastructure management.",
       },
     ],
   },
@@ -54,17 +50,14 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
       {
         title: "Full Stack Website Development and UI/UX Design",
         href: "/#capability-engineering",
-        description: "Modern enterprise web platforms, accessible interfaces, design systems, and responsive architectures.",
       },
       {
         title: "E-commerce Solutions",
         href: "/#capability-engineering",
-        description: "Secure transactional portals, payment gateway integrations, catalog management, and checkout flows.",
       },
       {
         title: "Backend Development & Cloud Deployment (AWS / Azure)",
         href: "/#capability-engineering",
-        description: "Scalable REST/GraphQL APIs, microservices, containerization, and enterprise cloud hosting infrastructure.",
       },
     ],
   },
@@ -80,17 +73,14 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
       {
         title: "AI-Powered Services",
         href: "/#capability-ai",
-        description: "Intelligent document processing, automated categorization, and conversational AI integrations.",
       },
       {
         title: "Data Analytics and Visualization",
         href: "/#capability-ai",
-        description: "Interactive executive dashboards, KPI tracking, reporting pipelines, and operational intelligence.",
       },
       {
         title: "Analytics Services & Business Intelligence (BI)",
         href: "/#capability-ai",
-        description: "Data warehousing, cross-departmental reporting, predictive trend analysis, and business metrics.",
       },
     ],
   },
@@ -106,17 +96,14 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
       {
         title: "B2B & B2C Lead Generation (AI based)",
         href: "/#capability-growth",
-        description: "Targeted outbound prospecting, prospect qualification, pipeline enrichment, and CRM integration.",
       },
       {
         title: "Digital Marketing, Graphic & Branding",
         href: "/#capability-growth",
-        description: "Corporate visual identity, marketing collaterals, digital campaign execution, and content delivery.",
       },
       {
         title: "IT & Security Services",
         href: "/#capability-growth",
-        description: "Network protection, access governance, endpoint management, and security compliance assessments.",
       },
     ],
   },

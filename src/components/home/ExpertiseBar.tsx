@@ -1,27 +1,170 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
+import Image from "next/image";
+import { Pause, Play } from "lucide-react";
+
+interface ClientLogo {
+  name: string;
+  src: string;
+  alt: string;
+}
 
 export const ExpertiseBar: React.FC = () => {
-  const partners = ["infobip", "Serimag", "elitbuzz", "AllGoVision", "Techshino"];
+  const [isPaused, setIsPaused] = useState(false);
+
+  // Official client & ecosystem partner logos (Strictly pure image logos without cluttering text)
+  const clientLogos: ClientLogo[] = [
+    { name: "BACCO", src: "/clients/BACCO.png", alt: "BACCO Trade Association Member" },
+    { name: "BASIS", src: "/clients/basis-transparent.png", alt: "BASIS Trade Member" },
+    { name: "CMC Telecom", src: "/clients/cmc-logo.png", alt: "CMC Telecom Global Network Partner" },
+    { name: "Infobip", src: "/clients/infobip.webp", alt: "Infobip Omnichannel Platform Partner" },
+    { name: "AllGoVision", src: "/clients/allgovision-transparent.png", alt: "AllGoVision Video Analytics AI" },
+    { name: "ElitBuzz", src: "/clients/ElitBuzz.webp", alt: "ElitBuzz Digital Communications" },
+    { name: "Serimag", src: "/clients/Serimag.webp", alt: "Serimag AI Document Intelligence" },
+    { name: "Techshino", src: "/clients/techshino-transparent.png", alt: "Techshino AI Vision" },
+    { name: "Absolute Reports", src: "/clients/absolute-reports.webp", alt: "Absolute Reports Market Research" },
+  ];
 
   return (
-    <div className="bg-[#f5f4ee] border-b border-[#e8e7e1] py-6 sm:py-8" id="partners-strip">
-      <div className="site-wrap">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
-          <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] font-semibold text-[#8c8c93]">
-            Collaborative Ecosystem & Technology Affiliations
-          </span>
-          <div className="flex flex-wrap items-center gap-6 sm:gap-10 text-[#575961] text-[18px] sm:text-[22px] font-sans font-semibold tracking-tight select-none">
-            {partners.map((partner) => (
-              <span
-                key={partner}
-                className="hover:text-[#18181b] transition-colors duration-200"
-              >
-                {partner}
-              </span>
-            ))}
+    <section
+      id="partners-strip"
+      className="relative z-30 -mt-14 sm:-mt-20 lg:-mt-24 pb-8 sm:pb-10 px-3 sm:px-6 lg:px-8"
+      aria-label="Collaborative Ecosystem & Technology Affiliations"
+    >
+      {/* 60fps GPU-Accelerated Marquee Styles with Reduced Motion & Pause Support */}
+      <style>{`
+        @keyframes continuousMarquee {
+          0% {
+            transform: translate3d(0, 0, 0);
+          }
+          100% {
+            transform: translate3d(-50%, 0, 0);
+          }
+        }
+        .marquee-track {
+          display: flex;
+          width: max-content;
+          align-items: center;
+          gap: 1.25rem;
+          animation: continuousMarquee 34s linear infinite;
+          will-change: transform;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .marquee-track {
+            animation: none !important;
+          }
+        }
+        .marquee-paused {
+          animation-play-state: paused !important;
+        }
+        .marquee-container:hover .marquee-track {
+          animation-play-state: paused;
+        }
+      `}</style>
+
+      {/* Balanced Elevated Bridge Container */}
+      <div className="max-w-7xl mx-auto rounded-[24px] sm:rounded-[32px] bg-white border border-[#e4e3dd] shadow-[0_18px_50px_rgba(24,24,27,0.1),0_2px_8px_rgba(0,0,0,0.04)] py-5 sm:py-6 px-4 sm:px-8 overflow-hidden relative">
+        {/* Header Bar */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 sm:mb-5 px-1">
+          <div className="inline-flex items-center gap-2.5">
+            <span
+              className="w-2 h-2 rounded-full bg-cyan-500 shadow-[0_0_6px_rgba(6,182,212,0.5)]"
+              aria-hidden="true"
+            />
+            <span className="font-sans text-[12px] sm:text-[12.5px] uppercase tracking-wider font-semibold text-slate-800">
+              Collaborative Ecosystem &amp; Technology Affiliations
+            </span>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <span className="font-sans text-[11.5px] sm:text-[12px] text-slate-500 font-medium hidden md:block">
+              Global Enterprise Network &bull; Verified Delivery
+            </span>
+
+            {/* Accessible Play/Pause Toggle Button (WCAG 2.2.2 Pause, Stop, Hide) */}
+            <button
+              type="button"
+              onClick={() => setIsPaused((prev) => !prev)}
+              aria-label={isPaused ? "Play affiliations carousel" : "Pause affiliations carousel"}
+              aria-pressed={isPaused}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200/80 active:bg-slate-200 text-slate-700 text-[11.5px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-1 cursor-pointer"
+            >
+              {isPaused ? (
+                <>
+                  <Play className="w-3 h-3 text-cyan-600 fill-current" aria-hidden="true" />
+                  <span>Play</span>
+                </>
+              ) : (
+                <>
+                  <Pause className="w-3 h-3 text-slate-600" aria-hidden="true" />
+                  <span>Pause</span>
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+
+        {/* Marquee Viewport with Edge Masks */}
+        <div className="marquee-container relative w-full overflow-hidden flex py-2">
+          {/* Left Gradient Edge Fade */}
+          <div
+            className="pointer-events-none absolute left-0 top-0 bottom-0 w-16 sm:w-28 bg-gradient-to-r from-white via-white/80 to-transparent z-10"
+            aria-hidden="true"
+          />
+
+          {/* Right Gradient Edge Fade */}
+          <div
+            className="pointer-events-none absolute right-0 top-0 bottom-0 w-16 sm:w-28 bg-gradient-to-l from-white via-white/80 to-transparent z-10"
+            aria-hidden="true"
+          />
+
+          {/* Marquee Track: Clean Pure Image Cards with Subtle Institutional Hover */}
+          <div className={`marquee-track ${isPaused ? "marquee-paused" : ""}`}>
+            {/* 1. Primary Logos (Accessible to Screen Readers) */}
+            <div className="flex items-center gap-5">
+              {clientLogos.map((logo) => (
+                <div
+                  key={`logo-primary-${logo.name}`}
+                  className="group relative h-[72px] sm:h-[80px] w-[124px] sm:w-[144px] p-3 sm:p-3.5 rounded-2xl bg-[#faf9f6] hover:bg-white border border-[#e8e7e1] hover:border-slate-300 shadow-2xs hover:shadow-md transition-[background-color,border-color,box-shadow] duration-200 flex items-center justify-center flex-shrink-0 cursor-default"
+                  title={logo.name}
+                >
+                  <div className="relative w-full h-full flex items-center justify-center">
+                    <Image
+                      src={logo.src}
+                      alt={logo.alt}
+                      fill
+                      sizes="160px"
+                      className="object-contain filter grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-[filter,opacity] duration-200"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* 2. Seamless Loop Duplicate (Hidden from Screen Readers to Prevent Duplicate Announcements) */}
+            <div className="flex items-center gap-5" aria-hidden="true">
+              {clientLogos.map((logo, index) => (
+                <div
+                  key={`logo-duplicate-${logo.name}-${index}`}
+                  tabIndex={-1}
+                  className="group relative h-[72px] sm:h-[80px] w-[124px] sm:w-[144px] p-3 sm:p-3.5 rounded-2xl bg-[#faf9f6] hover:bg-white border border-[#e8e7e1] hover:border-slate-300 shadow-2xs hover:shadow-md transition-[background-color,border-color,box-shadow] duration-200 flex items-center justify-center flex-shrink-0 cursor-default"
+                >
+                  <div className="relative w-full h-full flex items-center justify-center">
+                    <Image
+                      src={logo.src}
+                      alt=""
+                      fill
+                      sizes="160px"
+                      className="object-contain filter grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-[filter,opacity] duration-200"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };

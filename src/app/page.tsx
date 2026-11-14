@@ -1,46 +1,38 @@
 import { EnterpriseHero } from "@/components/home/EnterpriseHero";
 import { ExpertiseBar } from "@/components/home/ExpertiseBar";
 import { CompanyIntroSection } from "@/components/home/CompanyIntroSection";
-import { SectorsSection } from "@/components/home/SectorsSection";
-import { CapabilitiesPortfolioSection } from "@/components/home/CapabilitiesPortfolioSection";
-import { OperationsSection } from "@/components/home/OperationsSection";
+import { PartnerSuccessSection } from "@/components/home/PartnerSuccessSection";
+import { AchievementsSection } from "@/components/home/AchievementsSection";
+import { CorporateVideoSection } from "@/components/home/CorporateVideoSection";
 import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 import { PartnersCredentialsSection } from "@/components/home/PartnersCredentialsSection";
-import { LeadershipPreviewSection } from "@/components/home/LeadershipPreviewSection";
-import { EnquirySection } from "@/components/home/EnquirySection";
 
 export default function HomePage() {
   return (
-    <main id="home" className="w-full bg-[#faf9f5]">
-      {/* A. Clean header + editorial hero + open animated service visual */}
+    <main id="main-content" className="w-full bg-[#faf9f5]">
+      {/* 1. Header + Hero */}
       <EnterpriseHero />
 
-      {/* B. Existing partner/network strip */}
+      {/* 2. Client & Technology Affiliations Marquee */}
       <ExpertiseBar />
 
-      {/* C. Company introduction with three concise supporting principles */}
+      {/* 3. Why Choose Us: Executive Bento & Capabilities Matrix */}
       <CompanyIntroSection />
 
-      {/* D. Image-led sectors showcase */}
-      <SectorsSection />
+      {/* 4. Choose Net Bangla LTD - Your Partner for Success */}
+      <PartnerSuccessSection />
 
-      {/* E. Services introduction + accessible category tabs + substantial split-layout service content */}
-      <CapabilitiesPortfolioSection />
+      {/* 5. Our Trusted Achievements & Strategic CX Operations Hub */}
+      <AchievementsSection />
 
-      {/* F. Operations / technology explanation with a large visual area */}
-      <OperationsSection />
+      {/* 6. Corporate Film: Empowering business with our Expertise Service */}
+      <CorporateVideoSection />
 
-      {/* G. Editorial testimonial composition using original quotations */}
+      {/* 7. Client Testimonials: What Our Customers Say */}
       <TestimonialsSection />
 
-      {/* H. Memberships using the supplied BASIS/BACCO assets */}
+      {/* 8. Proud Member of: BASIS, BTRC, BACCO */}
       <PartnersCredentialsSection />
-
-      {/* I. Leadership using existing confirmed profiles/portraits */}
-      <LeadershipPreviewSection />
-
-      {/* J. Large closing contact composition and redesigned footer */}
-      <EnquirySection />
     </main>
   );
 }

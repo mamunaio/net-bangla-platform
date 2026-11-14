@@ -24,20 +24,11 @@ export const OperationsSection: React.FC = () => {
             <div className="lg:col-span-5 relative min-h-[380px] sm:min-h-[460px] rounded-[20px] overflow-hidden border border-[#e8e7e1] shadow-xs bg-[#18181b]">
               <Image
                 src="/assets/operations.jpg"
-                alt="Business operations and technology workspace"
+                alt="Office workspace"
                 fill
                 sizes="(max-width: 1024px) 100vw, 45vw"
-                className="object-cover object-center filter brightness-[0.85] contrast-[1.05]"
+                className="object-cover object-center filter brightness-[0.9] contrast-[1.03]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
-              <div className="absolute bottom-6 left-6 right-6 text-white z-10">
-                <span className="font-mono text-[10px] tracking-[0.14em] text-[#0ea5e9] font-semibold block mb-1">
-                  OPERATIONAL ENGAGEMENT MODEL
-                </span>
-                <p className="font-sans text-[13px] text-white/95 font-medium m-0">
-                  Coordinated people, validated processes and dependable technology.
-                </p>
-              </div>
             </div>
 
             {/* Right Copy Container (7 cols) */}

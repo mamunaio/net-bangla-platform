@@ -7,7 +7,7 @@ import {
   Code2,
   Sparkles,
   ShieldCheck,
-  ArrowUpRight,
+  ArrowRight,
   Phone,
 } from "lucide-react";
 import { SERVICE_CATEGORIES } from "@/lib/services";
@@ -15,6 +15,8 @@ import { SERVICE_CATEGORIES } from "@/lib/services";
 interface ServicesMegaMenuProps {
   isOpen: boolean;
   onClose: () => void;
+  onMouseEnter?: () => void;
+  onMouseLeave?: () => void;
 }
 
 const iconMap = {
@@ -24,9 +26,34 @@ const iconMap = {
   ShieldCheck,
 };
 
+const pillarAccents = [
+  {
+    bg: "bg-sky-50 text-sky-700 border-sky-200/60",
+    badge: "text-sky-700 bg-sky-50/80 border-sky-200/50",
+    hoverBullet: "group-hover:bg-sky-600",
+  },
+  {
+    bg: "bg-violet-50 text-violet-700 border-violet-200/60",
+    badge: "text-violet-700 bg-violet-50/80 border-violet-200/50",
+    hoverBullet: "group-hover:bg-violet-600",
+  },
+  {
+    bg: "bg-indigo-50 text-indigo-700 border-indigo-200/60",
+    badge: "text-indigo-700 bg-indigo-50/80 border-indigo-200/50",
+    hoverBullet: "group-hover:bg-indigo-600",
+  },
+  {
+    bg: "bg-emerald-50 text-emerald-700 border-emerald-200/60",
+    badge: "text-emerald-700 bg-emerald-50/80 border-emerald-200/50",
+    hoverBullet: "group-hover:bg-emerald-600",
+  },
+];
+
 export const ServicesMegaMenu: React.FC<ServicesMegaMenuProps> = ({
   isOpen,
   onClose,
+  onMouseEnter,
+  onMouseLeave,
 }) => {
   if (!isOpen) return null;
 
@@ -35,87 +62,100 @@ export const ServicesMegaMenu: React.FC<ServicesMegaMenuProps> = ({
       id="services-menu"
       role="region"
       aria-label="Services Navigation"
-      className="absolute top-full left-0 right-0 bg-[#fcfbf9]/98 backdrop-blur-md border-t border-[#e8e7e1] border-b border-[#e8e7e1] shadow-[0_24px_50px_rgba(24,24,27,0.08)] z-50 animate-in fade-in slide-in-from-top-1 duration-150"
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
+      className="pointer-events-auto absolute top-full left-3 right-3 sm:left-6 sm:right-6 lg:left-8 lg:right-8 mt-2.5 max-w-[1300px] mx-auto bg-white/98 backdrop-blur-3xl border border-slate-200/90 rounded-2xl shadow-[0_30px_70px_-15px_rgba(0,0,0,0.18)] z-50 animate-in fade-in slide-in-from-top-2 duration-150 text-slate-900 overflow-hidden before:absolute before:-top-3 before:left-0 before:right-0 before:h-3 before:content-['']"
     >
-      <div className="site-wrap py-8">
-        {/* 4 Pillars Grid (12 Original Services) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
-          {SERVICE_CATEGORIES.map((cat) => {
-            const Icon = iconMap[cat.iconName];
-            return (
-              <div
-                key={cat.id}
-                className="p-5 rounded-[12px] border border-[#e8e7e1] bg-white hover:border-[#18181b]/20 hover:shadow-xs transition-all duration-200 flex flex-col justify-between"
-              >
-                <div>
-                  {/* Category Header */}
-                  <div className="flex items-center justify-between mb-3.5">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5c4eb4] font-semibold">
-                      {cat.number} / {cat.id.toUpperCase()}
-                    </span>
-                    <div className="w-7 h-7 rounded-[6px] bg-[#faf9f5] border border-[#e8e7e1] flex items-center justify-center text-[#18181b]">
-                      <Icon className="w-3.5 h-3.5" />
-                    </div>
-                  </div>
+      {/* 4 Pillars Enterprise Architecture Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-slate-100 p-3 sm:p-5">
+        {SERVICE_CATEGORIES.map((cat, idx) => {
+          const Icon = iconMap[cat.iconName];
+          const accent = pillarAccents[idx % pillarAccents.length];
 
-                  <Link
-                    href={cat.anchor}
-                    onClick={onClose}
-                    className="group/title block mb-4"
-                  >
-                    <h3 className="font-serif text-[18px] font-medium text-[#18181b] group-hover/title:text-[#5c4eb4] transition-colors leading-snug m-0 flex items-center justify-between">
-                      <span>{cat.title}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-[#8c8c93] group-hover/title:text-[#5c4eb4] transition-transform duration-200 group-hover/title:translate-x-0.5 group-hover/title:-translate-y-0.5" />
-                    </h3>
-                  </Link>
-
-                  {/* 3 Services */}
-                  <ul className="space-y-2 list-none p-0 m-0 border-t border-[#f0eee6] pt-3">
-                    {cat.services.map((svc) => (
-                      <li key={svc.title}>
-                        <Link
-                          href={svc.href}
-                          onClick={onClose}
-                          className="group/svc flex items-start justify-between text-[13px] text-[#575961] hover:text-[#18181b] leading-[1.45] py-1 transition-colors"
-                        >
-                          <span className="font-sans group-hover/svc:underline underline-offset-2">
-                            {svc.title}
-                          </span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Bottom Utility Strip */}
-        <div className="mt-6 pt-5 border-t border-[#e8e7e1] flex flex-col sm:flex-row items-center justify-between gap-4 text-[12px] text-[#6b6d76]">
-          <div className="flex items-center gap-6">
-            <Link
-              href="/#services"
-              onClick={onClose}
-              className="font-medium text-[#18181b] hover:text-[#5c4eb4] transition-colors flex items-center gap-1.5"
+          return (
+            <div
+              key={cat.id}
+              className="flex flex-col justify-between p-3 sm:p-4 hover:bg-slate-50/60 rounded-xl transition-colors duration-150"
             >
-              <span>Explore full services catalog</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </Link>
-            <span className="hidden sm:inline text-[#d4d2c9]">|</span>
-            <span className="font-mono text-[11px] uppercase tracking-wider text-[#8c8c93]">
-              12 Enterprise Capabilities
-            </span>
-          </div>
+              <div>
+                {/* Pillar Header with Refined Icon Pill & Monospace Tag */}
+                <div className="flex items-center gap-2.5 mb-2.5">
+                  <div
+                    className={`w-8 h-8 rounded-lg flex items-center justify-center border shadow-2xs ${accent.bg}`}
+                  >
+                    <Icon className="w-4 h-4" />
+                  </div>
+                  <span
+                    className={`font-sans text-[11px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded-full border ${accent.badge}`}
+                  >
+                    {cat.number} / {cat.id.replace("-", " ")}
+                  </span>
+                </div>
 
+                <h3 className="font-sans text-[15px] font-semibold text-slate-900 tracking-tight leading-snug mb-1">
+                  {cat.title}
+                </h3>
+                <p className="text-[12px] text-slate-500 leading-snug line-clamp-1 mb-3">
+                  {cat.description}
+                </p>
+
+                {/* 3 Authoritative Services interactive row list */}
+                <ul className="space-y-1">
+                  {cat.services.map((svc) => (
+                    <li key={svc.title}>
+                      <Link
+                        href={svc.href}
+                        onClick={onClose}
+                        className="group flex items-start gap-2 p-1.5 rounded-lg hover:bg-slate-100/90 transition-all duration-150"
+                      >
+                        <span
+                          className={`w-1.5 h-1.5 rounded-full bg-slate-300 ${accent.hoverBullet} group-hover:scale-125 transition-all mt-1.5 shrink-0`}
+                        />
+                        <span className="text-[12.5px] font-medium text-slate-700 group-hover:text-slate-950 transition-colors leading-tight">
+                          {svc.title}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Minimal Pillar Deep-Link Anchor */}
+              <Link
+                href={cat.anchor}
+                onClick={onClose}
+                className="mt-4 pt-2.5 border-t border-slate-100/80 inline-flex items-center gap-1 font-sans text-[12px] font-semibold text-slate-500 hover:text-slate-900 transition-colors group"
+              >
+                <span>Explore pillar</span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform text-slate-400 group-hover:text-slate-900" aria-hidden="true" />
+              </Link>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Enterprise Unified Bottom Banner */}
+      <div className="bg-slate-50/90 px-6 py-3 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-[12px]">
+        <div className="flex items-center gap-2 text-slate-600">
+          <span className="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true" />
+          <span>Enterprise Outsourcing & Architecture:</span>
           <a
             href="tel:+8801970711632"
-            className="flex items-center gap-2 font-mono text-[12px] text-[#18181b] hover:text-[#5c4eb4] transition-colors"
+            className="inline-flex items-center gap-1 font-semibold text-slate-900 hover:text-cyan-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded"
           >
-            <Phone className="w-3.5 h-3.5 text-[#5c4eb4]" />
-            <span>Direct Advisory: +880 1970 711632</span>
+            <Phone className="w-3.5 h-3.5 text-cyan-600" aria-hidden="true" />
+            <span>+880 1970 711632</span>
           </a>
         </div>
+
+        <Link
+          href="/#services"
+          onClick={onClose}
+          className="inline-flex items-center gap-1 font-sans text-[12px] text-slate-600 hover:text-slate-950 transition-colors font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded"
+        >
+          <span>View all 12 services in interactive catalog</span>
+          <ArrowRight className="w-3.5 h-3.5 text-cyan-600 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+        </Link>
       </div>
     </div>
   );

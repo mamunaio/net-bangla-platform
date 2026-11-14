@@ -152,29 +152,27 @@ export const CapabilitiesPortfolioSection: React.FC = () => {
                 aria-labelledby={`tab-${cat.id}`}
                 className={isSelected ? "block" : "hidden"}
               >
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-                  {/* Left Column: Substantial Pillar Overview Card (5 cols) */}
-                  <div className="lg:col-span-5 p-7 sm:p-9 rounded-[18px] bg-white border border-[#e8e7e1] shadow-2xs flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-center justify-between mb-6">
-                        <div className="w-12 h-12 rounded-[10px] bg-[#faf9f5] border border-[#e8e7e1] flex items-center justify-center text-[#5c4eb4]">
-                          <Icon className="w-6 h-6" />
-                        </div>
-                        <span className="font-mono text-[11px] font-semibold text-[#5c4eb4] uppercase tracking-widest">
-                          Pillar {cat.number}
-                        </span>
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+                  {/* Left Column: Pillar Overview Card (5 cols) */}
+                  <div className="lg:col-span-5 p-6 sm:p-8 rounded-[18px] bg-white border border-[#e8e7e1] shadow-2xs">
+                    <div className="flex items-center justify-between mb-5">
+                      <div className="w-12 h-12 rounded-[10px] bg-[#faf9f5] border border-[#e8e7e1] flex items-center justify-center text-[#5c4eb4]">
+                        <Icon className="w-6 h-6" />
                       </div>
-
-                      <h3 className="font-serif text-[28px] sm:text-[34px] font-normal leading-[1.14] tracking-[-0.02em] text-[#18181b] m-0 mb-4">
-                        {cat.title}
-                      </h3>
-
-                      <p className="font-sans text-[14px] sm:text-[15px] leading-[1.75] text-[#575961] m-0 mb-8">
-                        {cat.description}
-                      </p>
+                      <span className="font-mono text-[11px] font-semibold text-[#5c4eb4] uppercase tracking-widest">
+                        Pillar {cat.number}
+                      </span>
                     </div>
 
-                    <div className="pt-6 border-t border-[#f0eee6] space-y-4">
+                    <h3 className="font-serif text-[28px] sm:text-[34px] font-normal leading-[1.14] tracking-[-0.02em] text-[#18181b] m-0 mb-3">
+                      {cat.title}
+                    </h3>
+
+                    <p className="font-sans text-[14px] sm:text-[15px] leading-[1.75] text-[#575961] m-0 mb-6">
+                      {cat.description}
+                    </p>
+
+                    <div className="pt-5 border-t border-[#f0eee6] space-y-3.5">
                       <Button
                         variant="primary"
                         size="md"
@@ -194,31 +192,27 @@ export const CapabilitiesPortfolioSection: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Right Column: 3 Detailed Capability Cards (7 cols) */}
-                  <div className="lg:col-span-7 flex flex-col gap-4">
+                  {/* Right Column: 3 Capability Cards (7 cols) */}
+                  <div className="lg:col-span-7 flex flex-col gap-3.5">
                     {cat.services.map((svc, i) => (
                       <article
                         key={svc.title}
-                        className="p-6 sm:p-7 rounded-[16px] bg-white border border-[#e8e7e1] hover:border-[#18181b]/30 shadow-2xs hover:shadow-xs transition-all duration-200 flex flex-col justify-between"
+                        className="p-5 sm:px-6 sm:py-5 rounded-[16px] bg-white border border-[#e8e7e1] hover:border-[#18181b]/30 shadow-2xs hover:shadow-xs transition-all duration-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
                       >
                         <div>
-                          <div className="flex items-center justify-between mb-2">
+                          <div className="flex items-center gap-2 mb-1.5">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#5c4eb4]" aria-hidden="true" />
                             <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8c8c93]">
                               CAPABILITY 0{i + 1}
                             </span>
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#5c4eb4]" aria-hidden="true" />
                           </div>
 
-                          <h4 className="font-sans text-[17px] sm:text-[18px] font-semibold text-[#18181b] leading-snug m-0 mb-2.5">
+                          <h4 className="font-sans text-[16px] sm:text-[17px] font-semibold text-[#18181b] leading-snug m-0">
                             {svc.title}
                           </h4>
-
-                          <p className="font-sans text-[13px] sm:text-[14px] leading-[1.7] text-[#575961] m-0 mb-5">
-                            {svc.description}
-                          </p>
                         </div>
 
-                        <div className="pt-3 border-t border-[#f0eee6]">
+                        <div className="shrink-0 sm:pl-4 sm:border-l sm:border-[#f0eee6]">
                           <button
                             type="button"
                             onClick={(e) => openEnquiry(svc.title, e.currentTarget)}

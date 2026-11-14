@@ -1,14 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Newsreader, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Oswald, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { EnquiryProvider } from "@/context/EnquiryContext";
 import { Header } from "@/components/navigation/Header";
 import { Footer } from "@/components/navigation/Footer";
 import { EnquiryDialog } from "@/components/dialogs/EnquiryDialog";
 
-const newsreader = Newsreader({
+const oswald = Oswald({
   subsets: ["latin"],
-  variable: "--font-newsreader",
+  variable: "--font-oswald",
   display: "swap",
 });
 
@@ -73,7 +73,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`scroll-smooth ${newsreader.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+      className={`scroll-smooth ${oswald.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-screen flex flex-col bg-[#faf9f5] text-[#18181b] antialiased">
         <EnquiryProvider>

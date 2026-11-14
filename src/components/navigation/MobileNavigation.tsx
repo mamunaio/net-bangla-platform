@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ChevronDown, ChevronUp, Phone, ArrowUpRight } from "lucide-react";
+import { ChevronDown, ChevronUp, Phone, ArrowRight } from "lucide-react";
 import { useEnquiry } from "@/context/EnquiryContext";
 import { SERVICE_CATEGORIES } from "@/lib/services";
 import { Button } from "@/components/ui/Button";
@@ -47,110 +47,114 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
   };
 
   return (
-    <div
-      id="mobile-navigation"
-      className="md:hidden absolute top-[64px] left-0 right-0 bg-[#faf9f5] border-b border-[#e8e7e1] shadow-[0_20px_35px_rgba(24,24,27,0.1)] p-6 z-40 max-h-[calc(100vh-64px)] overflow-y-auto animate-in fade-in duration-150"
-    >
-      <nav className="flex flex-col space-y-3 font-sans text-[15px] font-medium text-[#18181b]">
-        <Link
-          href="/about"
-          onClick={onClose}
-          className={`py-2.5 border-b border-[#e8e7e1] flex items-center justify-between ${pathname === "/about" ? "text-[#5c4eb4] font-semibold" : "hover:text-[#5c4eb4]"
-            }`}
-        >
-          <span>About us</span>
-          <ArrowUpRight className="w-4 h-4 text-[#8c8c93]" />
-        </Link>
+    <>
+      {/* Fixed Backdrop Scrim for Focus Isolation */}
+      <div
+        className="fixed inset-0 bg-slate-950/40 backdrop-blur-xs z-30 md:hidden animate-in fade-in duration-200 pointer-events-auto"
+        onClick={onClose}
+        aria-hidden="true"
+      />
 
-        {/* Services Dropdown in Mobile */}
-        <div className="border-b border-[#e8e7e1] pb-2">
+      {/* Mobile Navigation Drawer */}
+      <div
+        id="mobile-navigation"
+        className="pointer-events-auto md:hidden absolute top-full left-3 right-3 sm:left-6 sm:right-6 mt-2 max-w-[1300px] mx-auto bg-white/98 backdrop-blur-2xl border border-slate-200/90 rounded-2xl shadow-[0_20px_40px_rgba(0,0,0,0.14)] p-6 z-40 max-h-[calc(100vh-100px)] overflow-y-auto animate-in fade-in slide-in-from-top-2 duration-150 text-slate-900"
+      >
+        <nav className="flex flex-col space-y-3 font-sans text-[15px] font-medium text-slate-700">
+          {/* 1. Services Collapsible Accordion (Synchronized with Desktop Primary Order) */}
+          <div className="border-b border-slate-100">
+            <button
+              type="button"
+              onClick={() => setServicesExpanded((prev) => !prev)}
+              aria-expanded={servicesExpanded}
+              className="w-full py-2.5 flex items-center justify-between text-left text-slate-700 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded-lg cursor-pointer"
+            >
+              <span className="font-semibold text-slate-900">Services (12 Capabilities)</span>
+              {servicesExpanded ? (
+                <ChevronUp className="w-4 h-4 text-cyan-600" />
+              ) : (
+                <ChevronDown className="w-4 h-4 text-slate-400" />
+              )}
+            </button>
+
+            {servicesExpanded && (
+              <div className="pb-3 pl-3 space-y-3 animate-in fade-in duration-150">
+                {SERVICE_CATEGORIES.map((cat) => (
+                  <div key={cat.id} className="pt-2">
+                    <div className="font-sans text-[11.5px] uppercase tracking-wider text-cyan-800 font-bold mb-1.5">
+                      {cat.title}
+                    </div>
+                    <ul className="space-y-1.5 pl-2 border-l border-slate-200">
+                      {cat.services.map((svc) => (
+                        <li key={svc.title}>
+                          <Link
+                            href={`/#capability-${cat.id}`}
+                            onClick={() => handleAnchorClick(`/#capability-${cat.id}`)}
+                            className="block text-[13px] text-slate-600 hover:text-slate-950 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded"
+                          >
+                            {svc.title}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* 2. About Us */}
+          <Link
+            href="/about"
+            onClick={onClose}
+            className={`py-2.5 border-b border-slate-100 flex items-center justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded-lg ${
+              pathname === "/about" ? "text-cyan-700 font-semibold" : "hover:text-slate-950"
+            }`}
+          >
+            <span>About us</span>
+            <ArrowRight className="w-4 h-4 text-slate-400" aria-hidden="true" />
+          </Link>
+
+          {/* 3. Achievements */}
           <button
             type="button"
-            onClick={() => setServicesExpanded(!servicesExpanded)}
-            aria-expanded={servicesExpanded}
-            aria-controls="mobile-services-panel"
-            className="w-full flex items-center justify-between py-2.5 text-left font-medium hover:text-[#5c4eb4] cursor-pointer"
+            onClick={() => handleAnchorClick("/#achievements")}
+            className="w-full py-2.5 border-b border-slate-100 flex items-center justify-between text-left text-slate-700 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded-lg cursor-pointer"
           >
-            <span>Our Services</span>
-            {servicesExpanded ? (
-              <ChevronUp className="w-4 h-4 text-[#5c4eb4]" aria-hidden="true" />
-            ) : (
-              <ChevronDown className="w-4 h-4 text-[#8c8c93]" aria-hidden="true" />
-            )}
+            <span>Achievements</span>
+            <ArrowRight className="w-4 h-4 text-slate-400" aria-hidden="true" />
           </button>
 
-          {servicesExpanded && (
-            <div
-              id="mobile-services-panel"
-              role="region"
-              aria-label="Services capabilities and sub-services"
-              className="pl-3 pt-3 pb-2 space-y-4 bg-white p-3.5 rounded-[10px] mt-2 border border-[#e8e7e1]"
-            >
-              {SERVICE_CATEGORIES.map((cat) => (
-                <div key={cat.id}>
-                  <Link
-                    href={cat.anchor}
-                    onClick={() => handleAnchorClick(cat.anchor)}
-                    className="flex items-center justify-between text-[13px] font-semibold text-[#18181b] hover:text-[#5c4eb4] transition-colors"
-                  >
-                    <span>{cat.number} {cat.title}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[#8c8c93]" />
-                  </Link>
-                  <div className="pl-2 mt-2 space-y-1.5 flex flex-col text-[12px] text-[#575961]">
-                    {cat.services.map((svc) => (
-                      <Link
-                        key={svc.title}
-                        href={svc.href}
-                        onClick={() => handleAnchorClick(svc.href)}
-                        className="py-1 hover:text-[#18181b] transition-colors"
-                      >
-                        {svc.title}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
+          {/* 4. Experience */}
+          <button
+            type="button"
+            onClick={() => handleAnchorClick("/#experience")}
+            className="w-full py-2.5 border-b border-slate-100 flex items-center justify-between text-left text-slate-700 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded-lg cursor-pointer"
+          >
+            <span>Experience</span>
+            <ArrowRight className="w-4 h-4 text-slate-400" aria-hidden="true" />
+          </button>
+        </nav>
 
-        <Link
-          href="/#sectors"
-          onClick={() => handleAnchorClick("/#sectors")}
-          className="py-2.5 border-b border-[#e8e7e1] flex items-center justify-between hover:text-[#5c4eb4]"
-        >
-          <span>Sectors</span>
-          <ArrowUpRight className="w-4 h-4 text-[#8c8c93]" />
-        </Link>
-
-        <Link
-          href="/#experience"
-          onClick={() => handleAnchorClick("/#experience")}
-          className="py-2.5 border-b border-[#e8e7e1] flex items-center justify-between hover:text-[#5c4eb4]"
-        >
-          <span>Client Experience</span>
-          <ArrowUpRight className="w-4 h-4 text-[#8c8c93]" />
-        </Link>
-
-        <div className="pt-4 flex flex-col gap-3">
+        <div className="mt-6 pt-4 border-t border-slate-100 space-y-3">
           <a
             href="tel:+8801970711632"
-            className="flex items-center gap-2.5 py-2 text-[13px] font-mono text-[#575961] hover:text-[#18181b]"
+            className="flex items-center gap-2 text-[13.5px] font-sans font-medium text-slate-700 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded-lg px-2 py-1"
           >
-            <Phone className="w-4 h-4 text-[#5c4eb4]" />
+            <Phone className="w-4 h-4 text-cyan-600" aria-hidden="true" />
             <span>+880 1970 711632</span>
           </a>
 
           <Button
             variant="primary"
             size="md"
+            className="w-full justify-center bg-slate-950 hover:bg-slate-900 active:scale-[0.98] text-white shadow-md border border-slate-800"
             onClick={handleTalkClick}
-            className="w-full justify-between"
           >
             Let’s talk
           </Button>
         </div>
-      </nav>
-    </div>
+      </div>
+    </>
   );
 };
