@@ -30,19 +30,19 @@ export const EnterpriseHero: React.FC = () => {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
-      // 1. Cinematic Background Image gentle focus
+      // 1. Cinematic Background Image gentle scale (renders immediately at opacity 1 for instant LCP)
       tl.fromTo(
         ".hero-bg-media",
-        { scale: 1.04, opacity: 0 },
-        { scale: 1, opacity: 1, duration: 1.1, ease: "power2.out" }
+        { scale: 1.04 },
+        { scale: 1, duration: 1.1, ease: "power2.out" }
       );
 
       // 2. Editorial Headline Reveal
       tl.fromTo(
         ".hero-headline",
-        { y: 24, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" },
-        "-=0.6"
+        { y: 16 },
+        { y: 0, duration: 0.8, ease: "power3.out" },
+        "-=0.7"
       );
 
       // 3. Subtitle Reveal
@@ -89,7 +89,7 @@ export const EnterpriseHero: React.FC = () => {
         - Balanced ~620-680px desktop height, content-driven on mobile
       */}
       <div className="relative mx-auto w-full max-w-[1380px] rounded-[16px] sm:rounded-[24px] lg:rounded-[28px] overflow-hidden bg-[#020b18] border border-slate-800/80 shadow-[0_20px_50px_rgba(2,11,24,0.35)] py-14 sm:py-18 lg:py-20 px-5 sm:px-8 lg:px-12 flex flex-col items-center justify-center min-h-[540px] sm:min-h-[580px] lg:min-h-[620px]">
-        
+
         {/* 1. Cinematic Corporate Partnership Visual with Optimized Alignment */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
           {/* Background image adjusted for contained card geometry (avoids awkward face cropping) */}
@@ -99,8 +99,8 @@ export const EnterpriseHero: React.FC = () => {
               alt="Net Bangla executive strategic outsourcing partnership"
               fill
               priority
-              quality={90}
-              sizes="(max-width: 1440px) 100vw, 1380px"
+              quality={80}
+              sizes="(max-width: 640px) 100vw, (max-width: 1280px) 90vw, 1380px"
               className="object-cover object-[center_28%] filter brightness-[0.38] contrast-[1.12]"
             />
           </div>
@@ -116,7 +116,7 @@ export const EnterpriseHero: React.FC = () => {
 
         {/* 2. Content Stack */}
         <div className="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center text-center">
-          
+
           {/* Monumental Headline: constrained to 800-840px with deliberate responsive break */}
           <h1 className="hero-headline font-sans text-3xl sm:text-5xl lg:text-[58px] xl:text-[62px] font-extrabold text-white tracking-[-0.03em] leading-[1.12] sm:leading-[1.08] max-w-[840px] mx-auto mb-5 sm:mb-6 text-balance drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
             Empowering Businesses with{" "}
@@ -133,13 +133,13 @@ export const EnterpriseHero: React.FC = () => {
 
           {/* 3. Conversion CTAs: Refined 10-12px button radius with polished hover & pointer-following effects */}
           <div className="hero-actions flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 w-full sm:w-auto mb-8 sm:mb-9">
-            
+
             {/* Primary CTA: Crisp luminous white button with shimmer beam, cursor spotlight & dedicated arrow tile */}
             <button
               type="button"
               onClick={(e) => openEnquiry("Business operations", e.currentTarget)}
               onPointerMove={handleButtonPointerMove}
-              aria-label="Schedule an enterprise consultation meeting with Net Bangla"
+              aria-label="Schedule a Meeting with Us - Enterprise Consultation"
               className="w-full sm:w-auto h-[48px] sm:h-[50px] group relative inline-flex items-center justify-center gap-3 px-6 sm:px-7 rounded-[10px] sm:rounded-[12px] bg-white hover:bg-slate-50 active:scale-[0.98] text-slate-950 font-sans text-[14.5px] sm:text-[15px] font-bold tracking-normal border border-white/90 shadow-[0_4px_18px_rgba(0,0,0,0.3)] hover:shadow-[0_12px_36px_rgba(255,255,255,0.32),0_4px_16px_rgba(0,0,0,0.35)] transition-all duration-300 cursor-pointer select-none whitespace-nowrap overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#020b18] motion-reduce:transition-none"
             >
               {/* Luminous shimmer beam sweep on hover */}

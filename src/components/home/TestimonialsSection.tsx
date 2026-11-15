@@ -420,11 +420,10 @@ export const TestimonialsSection: React.FC = () => {
                 setActiveCategory(cat.id);
                 setCurrentIndex(0);
               }}
-              className={`px-4.5 py-2.5 rounded-[10px] sm:rounded-[12px] font-sans text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer active:scale-[0.98] ${
-                activeCategory === cat.id
+              className={`px-4.5 py-2.5 rounded-[10px] sm:rounded-[12px] font-sans text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer active:scale-[0.98] ${activeCategory === cat.id
                   ? "bg-slate-950 text-white shadow-sm border border-slate-800"
                   : "bg-white hover:bg-cyan-50/70 text-slate-700 hover:text-cyan-950 border border-[#e2e0d8] hover:border-cyan-400/70 shadow-2xs hover:shadow-xs"
-              }`}
+                }`}
             >
               {cat.label}
             </button>
@@ -503,12 +502,15 @@ export const TestimonialsSection: React.FC = () => {
                       setIsPaused(true);
                       setTimeout(() => setIsPaused(false), 3000);
                     }}
-                    className={`h-2 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 transition-[width,background-color] duration-300 cursor-pointer ${
-                      clampedIndex === idx
-                        ? "w-8 bg-cyan-700"
-                        : "w-2 bg-slate-300 hover:bg-slate-400"
-                    }`}
-                  />
+                    className="p-2 flex items-center justify-center focus-visible:outline-none cursor-pointer"
+                  >
+                    <span
+                      className={`h-2 rounded-full transition-[width,background-color] duration-300 block ${clampedIndex === idx
+                          ? "w-8 bg-cyan-700"
+                          : "w-2 bg-slate-300 hover:bg-slate-400"
+                        }`}
+                    />
+                  </button>
                 ))}
               </div>
             </div>
