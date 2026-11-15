@@ -99,10 +99,12 @@ skills/
 skills-lock.json
 
 # Local research, references, scrapes & QA artifacts
-artifacts/
-design-md/
-design-reference/
-clients/
-reviews/
-data/
-PRODUCT.md
+/artifacts/
+/design-md/
+/design-reference/
+/clients/
+/reviews/
+/data/
+/PRODUCT.md
+!public/clients/
+!public/reviews/
