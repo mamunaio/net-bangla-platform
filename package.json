@@ -26,6 +26,8 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "gifshot": "^0.4.5",
+    "puppeteer-core": "^25.17.0",
     "typescript": "^5"
   }
 }

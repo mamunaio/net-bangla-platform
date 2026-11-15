@@ -28,7 +28,9 @@ interface Testimonial {
   location?: string;
 }
 
-// Hoisted Static Array (Zero Heap Re-allocations during component re-renders)
+// ============================================================================
+// HOISTED STATIC CONSTANTS
+// ============================================================================
 const TESTIMONIALS: Testimonial[] = [
   {
     id: "marc-zaragoza",
@@ -116,35 +118,43 @@ const TESTIMONIALS: Testimonial[] = [
   },
 ];
 
-// Reusable Luxury Endorsement Card Component
+// ============================================================================
+// REUSABLE ENDORSEMENT CARD COMPONENT WITH RICH HOVER INTERACTIONS
+// ============================================================================
 const TestimonialCard: React.FC<{ item: Testimonial }> = ({ item }) => {
   return (
-    <article className="group h-full relative rounded-[28px] sm:rounded-[32px] bg-white border border-[#e2e0d8] hover:border-cyan-400/60 shadow-[0_12px_35px_rgba(0,0,0,0.04)] hover:shadow-[0_22px_50px_rgba(8,145,178,0.1),0_4px_14px_rgba(0,0,0,0.03)] hover:-translate-y-1.5 transition-[transform,box-shadow,border-color] duration-300 p-6 sm:p-8 flex flex-col justify-between overflow-hidden cursor-default">
+    <article className="group h-full relative rounded-[20px] sm:rounded-[24px] bg-white hover:bg-gradient-to-b hover:from-white hover:to-cyan-50/25 border border-[#e2e0d8] hover:border-cyan-400 shadow-[0_2px_8px_rgba(0,0,0,0.03)] hover:shadow-[0_20px_45px_rgba(8,145,178,0.15),0_4px_12px_rgba(0,0,0,0.04)] hover:-translate-y-2 transition-all duration-300 p-6 sm:p-7 flex flex-col justify-between overflow-hidden cursor-default select-none">
       {/* Top Ambient Sheen Beam on Hover */}
       <div
-        className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-cyan-500 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-500 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
         aria-hidden="true"
       />
 
-      <div>
+      {/* Diagonal Luminous Shimmer Sweep */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-750 ease-out bg-gradient-to-r from-transparent via-white/80 to-transparent motion-reduce:hidden"
+      />
+
+      <div className="relative z-10">
         {/* Top Row: Institutional Trust Badge + Domain Tag */}
-        <div className="flex items-center justify-between gap-2 mb-5">
+        <div className="flex items-center justify-between gap-2 mb-4">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-800 text-[11px] font-mono font-semibold">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" aria-hidden="true" />
             <span>Verified Partnership</span>
           </div>
-          <span className="font-mono text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100/90 group-hover:bg-cyan-50/90 border border-slate-200/80 group-hover:border-cyan-200 text-slate-700 group-hover:text-cyan-900 shrink-0 transition-[background-color,border-color,color] duration-200">
+          <span className="font-mono text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100/90 group-hover:bg-cyan-50/90 border border-slate-200/80 group-hover:border-cyan-300 text-slate-700 group-hover:text-cyan-900 shrink-0 transition-colors duration-200">
             {item.tag}
           </span>
         </div>
 
         {/* Quote Mark & Scope Eyebrow */}
         <div className="flex items-center justify-between gap-3 mb-4">
-          <div className="w-10 h-10 rounded-xl bg-cyan-50/90 group-hover:bg-cyan-600 border border-cyan-100 group-hover:border-cyan-600 text-cyan-800 group-hover:text-white flex items-center justify-center shrink-0 shadow-2xs transition-[background-color,border-color,color] duration-250">
-            <Quote className="w-4.5 h-4.5" aria-hidden="true" />
+          <div className="w-10 h-10 rounded-xl bg-cyan-50/90 group-hover:bg-cyan-600 border border-cyan-100 group-hover:border-cyan-600 text-cyan-800 group-hover:text-white flex items-center justify-center shrink-0 shadow-2xs group-hover:scale-105 group-hover:shadow-[0_4px_16px_rgba(8,145,178,0.35)] transition-all duration-300">
+            <Quote className="w-4.5 h-4.5 transition-transform duration-300 group-hover:rotate-6" aria-hidden="true" />
           </div>
           <div className="text-right">
-            <span className="block font-mono text-[10.5px] uppercase tracking-wider text-cyan-800 font-semibold truncate max-w-[190px]">
+            <span className="block font-mono text-[10.5px] uppercase tracking-wider text-cyan-800 group-hover:text-cyan-700 font-semibold truncate max-w-[190px] transition-colors">
               {item.contractScope}
             </span>
           </div>
@@ -156,16 +166,16 @@ const TestimonialCard: React.FC<{ item: Testimonial }> = ({ item }) => {
         </p>
       </div>
 
-      {/* Author / Client Profile Footer */}
-      <div className="pt-4.5 border-t border-slate-100 flex items-center gap-3.5 mt-auto">
+      {/* Author / Client Profile Footer with Avatar Zoom on Hover */}
+      <div className="relative z-10 pt-4.5 border-t border-slate-100 flex items-center gap-3.5 mt-auto">
         {/* Avatar / Logo Frame */}
-        <div className="relative w-12 h-12 rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 group-hover:border-cyan-400/60 shadow-2xs shrink-0 transition-colors duration-200 p-0.5 flex items-center justify-center">
+        <div className="relative w-12 h-12 rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 group-hover:border-cyan-400/80 shadow-2xs shrink-0 transition-all duration-300 p-0.5 flex items-center justify-center">
           <Image
             src={item.avatar}
             alt={item.name}
             fill
             sizes="48px"
-            className="object-cover object-center rounded-xl"
+            className="object-cover object-center rounded-xl group-hover:scale-110 transition-transform duration-300 ease-out"
           />
         </div>
 
@@ -186,10 +196,19 @@ const TestimonialCard: React.FC<{ item: Testimonial }> = ({ item }) => {
           </span>
         </div>
       </div>
+
+      {/* Bottom Active Expansion Line */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 h-[2.5px] w-0 group-hover:w-20 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full transition-all duration-300 opacity-0 group-hover:opacity-100"
+      />
     </article>
   );
 };
 
+// ============================================================================
+// MAIN TESTIMONIALS SECTION
+// ============================================================================
 export const TestimonialsSection: React.FC = () => {
   const { openEnquiry } = useEnquiry();
 
@@ -203,6 +222,14 @@ export const TestimonialsSection: React.FC = () => {
   // Performance: Mutable Refs for Touch gestures
   const touchStartRef = useRef<number | null>(null);
   const touchEndRef = useRef<number | null>(null);
+
+  const handleButtonPointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    e.currentTarget.style.setProperty("--mouse-x", `${x}px`);
+    e.currentTarget.style.setProperty("--mouse-y", `${y}px`);
+  };
 
   // Filtered list
   const filteredTestimonials = activeCategory === "all"
@@ -306,7 +333,7 @@ export const TestimonialsSection: React.FC = () => {
         aria-hidden="true"
       />
 
-      <div className="site-wrap relative z-10">
+      <div className="mx-auto w-full max-w-[1380px] px-3 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-14">
           <div className="max-w-2xl">
@@ -335,7 +362,7 @@ export const TestimonialsSection: React.FC = () => {
             <button
               type="button"
               onClick={() => setViewMode(viewMode === "carousel" ? "grid" : "carousel")}
-              className="inline-flex items-center gap-2 px-4.5 py-2.5 rounded-full bg-white hover:bg-cyan-50/60 border border-[#e2e0d8] hover:border-cyan-400 text-slate-800 hover:text-cyan-950 font-sans text-xs sm:text-sm font-semibold shadow-2xs hover:shadow-xs active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 transition-[background-color,border-color,box-shadow,color,transform] duration-200 cursor-pointer"
+              className="inline-flex items-center gap-2 px-4.5 py-2.5 rounded-[10px] sm:rounded-[12px] bg-white hover:bg-cyan-50/80 border border-[#e2e0d8] hover:border-cyan-400 text-slate-800 hover:text-cyan-950 font-sans text-xs sm:text-sm font-semibold shadow-2xs hover:shadow-xs active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 transition-all duration-200 cursor-pointer"
               title="Toggle All Reviews View"
             >
               {viewMode === "carousel" ? (
@@ -353,25 +380,25 @@ export const TestimonialsSection: React.FC = () => {
 
             {/* Slider Navigation Arrows (in carousel mode) */}
             {viewMode === "carousel" && (
-              <div className="inline-flex items-center gap-1.5 p-1 rounded-full bg-white border border-[#e2e0d8] shadow-2xs">
+              <div className="inline-flex items-center gap-1.5 p-1 rounded-[10px] sm:rounded-[12px] bg-white border border-[#e2e0d8] shadow-2xs">
                 <button
                   type="button"
                   onClick={handlePrev}
                   disabled={clampedIndex === 0}
-                  className="w-9 h-9 rounded-full flex items-center justify-center text-slate-700 hover:text-cyan-700 hover:bg-cyan-50/70 disabled:opacity-35 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 transition-colors cursor-pointer"
+                  className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-700 hover:text-cyan-700 hover:bg-cyan-50/80 disabled:opacity-30 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 transition-colors cursor-pointer"
                   aria-label="Previous testimonial"
                 >
-                  <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+                  <ChevronLeft className="w-4.5 h-4.5" aria-hidden="true" />
                 </button>
                 <div className="w-[1px] h-4 bg-slate-200" aria-hidden="true" />
                 <button
                   type="button"
                   onClick={handleNext}
                   disabled={clampedIndex >= maxIndex}
-                  className="w-9 h-9 rounded-full flex items-center justify-center text-slate-700 hover:text-cyan-700 hover:bg-cyan-50/70 disabled:opacity-35 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 transition-colors cursor-pointer"
+                  className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-700 hover:text-cyan-700 hover:bg-cyan-50/80 disabled:opacity-30 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 transition-colors cursor-pointer"
                   aria-label="Next testimonial"
                 >
-                  <ChevronRight className="w-5 h-5" aria-hidden="true" />
+                  <ChevronRight className="w-4.5 h-4.5" aria-hidden="true" />
                 </button>
               </div>
             )}
@@ -379,7 +406,7 @@ export const TestimonialsSection: React.FC = () => {
         </div>
 
         {/* Category Filter Tabs */}
-        <div className="flex flex-wrap items-center gap-2.5 mb-8 sm:mb-10">
+        <div className="flex flex-wrap items-center gap-2 mb-8 sm:mb-10">
           {[
             { id: "all" as Category, label: `All Endorsements (${TESTIMONIALS.length})` },
             { id: "bpo" as Category, label: "BPO & Contact Center" },
@@ -393,10 +420,11 @@ export const TestimonialsSection: React.FC = () => {
                 setActiveCategory(cat.id);
                 setCurrentIndex(0);
               }}
-              className={`px-4.5 py-2 rounded-full font-sans text-xs sm:text-sm font-semibold transition-[background-color,border-color,color,box-shadow] duration-200 cursor-pointer active:scale-[0.98] ${activeCategory === cat.id
+              className={`px-4.5 py-2.5 rounded-[10px] sm:rounded-[12px] font-sans text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer active:scale-[0.98] ${
+                activeCategory === cat.id
                   ? "bg-slate-950 text-white shadow-sm border border-slate-800"
-                  : "bg-white hover:bg-cyan-50/60 text-slate-700 hover:text-cyan-950 border border-[#e2e0d8] hover:border-cyan-300 shadow-2xs"
-                }`}
+                  : "bg-white hover:bg-cyan-50/70 text-slate-700 hover:text-cyan-950 border border-[#e2e0d8] hover:border-cyan-400/70 shadow-2xs hover:shadow-xs"
+              }`}
             >
               {cat.label}
             </button>
@@ -456,8 +484,8 @@ export const TestimonialsSection: React.FC = () => {
               })}
             </div>
 
-            {/* Semantic Pagination Dot Indicators + Live Auto-Slide Telemetry Pill */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 mt-8 sm:mt-10">
+            {/* Semantic Pagination Dot Indicators */}
+            <div className="flex items-center justify-center mt-8 sm:mt-10">
               <div
                 role="tablist"
                 aria-label="Endorsement slides"
@@ -475,26 +503,14 @@ export const TestimonialsSection: React.FC = () => {
                       setIsPaused(true);
                       setTimeout(() => setIsPaused(false), 3000);
                     }}
-                    className={`h-2 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 transition-[width,background-color] duration-300 cursor-pointer ${clampedIndex === idx
+                    className={`h-2 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 transition-[width,background-color] duration-300 cursor-pointer ${
+                      clampedIndex === idx
                         ? "w-8 bg-cyan-700"
                         : "w-2 bg-slate-300 hover:bg-slate-400"
-                      }`}
+                    }`}
                   />
                 ))}
               </div>
-
-              {/* Live Auto-Slide Telemetry Pill */}
-              {maxIndex > 0 && (
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100/90 border border-slate-200/80 text-[11px] font-mono text-slate-500">
-                  <span
-                    className={`w-1.5 h-1.5 rounded-full ${
-                      isPaused ? "bg-amber-400" : "bg-emerald-400 animate-pulse"
-                    }`}
-                    aria-hidden="true"
-                  />
-                  <span>{isPaused ? "Paused on hover" : "Auto-sliding (4.5s)"}</span>
-                </div>
-              )}
             </div>
           </div>
         ) : (
@@ -507,7 +523,13 @@ export const TestimonialsSection: React.FC = () => {
         )}
 
         {/* Bottom Executive Cinema Partnership Banner */}
-        <div className="mt-14 sm:mt-20 p-8 sm:p-10 lg:p-12 rounded-[32px] sm:rounded-[40px] bg-slate-950 text-white flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-8 shadow-[0_24px_65px_rgba(15,23,42,0.3)] relative overflow-hidden border border-slate-800/90 hover:border-cyan-500/40 group/banner transition-[border-color,box-shadow] duration-300">
+        <div className="mt-14 sm:mt-20 p-8 sm:p-10 lg:p-12 rounded-[24px] sm:rounded-[28px] bg-slate-950 text-white flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-8 shadow-[0_24px_65px_rgba(15,23,42,0.3)] hover:shadow-[0_24px_70px_rgba(6,182,212,0.18)] relative overflow-hidden border border-slate-800 hover:border-cyan-500/50 group/banner transition-all duration-300">
+          {/* Top Illuminated Accent Beam on Hover */}
+          <div
+            className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-500 to-transparent opacity-0 group-hover/banner:opacity-100 transition-opacity duration-300 z-20"
+            aria-hidden="true"
+          />
+
           {/* Subtle Ambient Radial Lighting Bloom */}
           <div
             className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 bg-gradient-to-br from-cyan-500/15 to-transparent rounded-full blur-3xl"
@@ -523,40 +545,62 @@ export const TestimonialsSection: React.FC = () => {
               Join Over 120+ Global Enterprises Partnering with Net Bangla
             </h3>
             <p className="font-sans text-sm sm:text-[15px] text-slate-300 leading-relaxed font-normal m-0">
-              Transform your operational efficiency with bank-grade contact centers, 99.8% SLAs, and dedicated specialist pods tailored to your exact regulatory requirements.
+              Transform your operational efficiency with dedicated contact centers, committed SLAs, and custom specialist pods tailored to your exact operational requirements.
             </p>
           </div>
 
-          {/* Dual Action Dock */}
+          {/* Dual Action Dock with Refined Button System */}
           <div className="relative z-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 sm:gap-4 shrink-0">
-            {/* Primary Action Button: Executive Luminous Cyan Pill */}
+            {/* Primary Action Button: Executive Luminous Cyan Button with Pointer Cursor Spotlight */}
             <button
               type="button"
               onClick={(e) =>
                 openEnquiry("Client Testimonials - Strategic Partnership", e.currentTarget)
               }
+              onPointerMove={handleButtonPointerMove}
               aria-haspopup="dialog"
-              className="group/btn relative overflow-hidden inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-cyan-600 hover:bg-cyan-500 text-white font-sans text-sm font-semibold tracking-wide border border-cyan-400/40 shadow-[0_4px_20px_rgba(6,182,212,0.35)] hover:shadow-[0_8px_30px_rgba(6,182,212,0.5)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 transition-[background-color,border-color,box-shadow,transform] duration-200 cursor-pointer whitespace-nowrap"
+              className="group/btn relative overflow-hidden inline-flex items-center justify-center gap-3 px-6 sm:px-7 py-3.5 rounded-[10px] sm:rounded-[12px] bg-cyan-600 hover:bg-cyan-500 text-white font-sans text-sm font-semibold tracking-wide border border-cyan-400/40 shadow-[0_4px_16px_rgba(6,182,212,0.35)] hover:shadow-[0_12px_32px_rgba(6,182,212,0.55),0_2px_8px_rgba(0,0,0,0.2)] active:scale-[0.98] transition-all duration-300 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 motion-reduce:transition-none"
             >
               {/* Slanted Internal Luminous Sheen Beam */}
-              <div
-                className="absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-white/30 to-transparent -skew-x-12 -translate-x-full group-hover/btn:translate-x-[250%] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] pointer-events-none"
+              <span
+                className="pointer-events-none absolute inset-0 -translate-x-full group-hover/btn:translate-x-full transition-transform duration-750 ease-out bg-gradient-to-r from-transparent via-white/35 to-transparent motion-reduce:hidden"
                 aria-hidden="true"
               />
+
+              {/* Cursor Spotlight */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 opacity-0 group-hover/btn:opacity-100 transition-opacity duration-200 bg-[radial-gradient(130px_circle_at_var(--mouse-x,50%)_var(--mouse-y,50%),rgba(255,255,255,0.35),transparent_75%)] motion-reduce:hidden"
+              />
+
               <span className="relative z-10 font-bold">Start a Strategic Partnership</span>
-              <ArrowUpRight className="relative z-10 w-4 h-4 text-white group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform duration-200 shrink-0" aria-hidden="true" />
+
+              {/* Dedicated Arrow Tile */}
+              <span
+                aria-hidden="true"
+                className="relative z-10 w-7 h-7 rounded-[7px] bg-cyan-700/80 group-hover/btn:bg-white group-hover/btn:text-cyan-900 border border-cyan-400/40 group-hover/btn:border-white flex items-center justify-center text-white transition-all duration-200 flex-shrink-0"
+              >
+                <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+              </span>
             </button>
 
             {/* Secondary Action: Direct Phone Hotline Capsule */}
             <a
               href="tel:+8801970711632"
-              className="group/tel inline-flex items-center justify-center gap-3 px-5 py-3.5 rounded-full bg-slate-900 hover:bg-slate-800/90 border border-slate-800 hover:border-cyan-500/50 shadow-2xs hover:shadow-xs active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 transition-[background-color,border-color,box-shadow,transform] duration-200 cursor-pointer"
+              onPointerMove={handleButtonPointerMove}
+              className="group/tel relative overflow-hidden inline-flex items-center justify-center gap-3 px-5 py-3 rounded-[10px] sm:rounded-[12px] bg-slate-900 hover:bg-slate-800/90 border border-slate-800 hover:border-cyan-400/60 shadow-2xs hover:shadow-[0_8px_24px_rgba(6,182,212,0.2)] active:scale-[0.98] transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
               aria-label="Direct line: +88 01970 711632"
             >
-              <div className="w-8 h-8 rounded-full bg-cyan-950 border border-cyan-700/60 group-hover/tel:bg-cyan-600 text-cyan-300 group-hover/tel:text-white flex items-center justify-center shrink-0 transition-colors duration-200 shadow-2xs">
+              {/* Cursor Spotlight */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 opacity-0 group-hover/tel:opacity-100 transition-opacity duration-200 bg-[radial-gradient(100px_circle_at_var(--mouse-x,50%)_var(--mouse-y,50%),rgba(6,182,212,0.2),transparent_75%)] motion-reduce:hidden"
+              />
+
+              <div className="relative z-10 w-8 h-8 rounded-lg bg-cyan-950 border border-cyan-700/60 group-hover/tel:bg-cyan-500 text-cyan-300 group-hover/tel:text-slate-950 group-hover/tel:border-cyan-400 group-hover/tel:shadow-[0_0_15px_rgba(6,182,212,0.6)] flex items-center justify-center shrink-0 transition-all duration-200 shadow-2xs">
                 <Phone className="w-3.5 h-3.5" aria-hidden="true" />
               </div>
-              <div className="text-left">
+              <div className="relative z-10 text-left">
                 <span className="block font-mono text-[10px] uppercase tracking-wider text-slate-400 font-semibold leading-tight">
                   Call Anytime 24/7
                 </span>

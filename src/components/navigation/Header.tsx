@@ -1,32 +1,183 @@
 "use client";
 
-import React, { useRef, useEffect, useState } from "react";
+import React, { useRef, useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X, ArrowRight, FileText } from "lucide-react";
+import gsap from "gsap";
 import { useEnquiry } from "@/context/EnquiryContext";
 
 import { ServicesMegaMenu } from "./ServicesMegaMenu";
 import { MobileNavigation } from "./MobileNavigation";
 
+/* =========================================================================
+   Magnetic Business Profile CTA
+   - Outer button has fixed clickable bounds and stationary focus ring
+   - Separate inner visual layers:
+     * Background movement: max 4px
+     * Label movement: max 1px
+     * Arrow tile movement: max 6px
+   - Uses GSAP quickTo setters
+   - Restrained spring-like return on pointer leave without excessive bounce
+   - Disabled on touch / reduced-motion
+   ========================================================================= */
+interface MagneticCTAProps {
+  onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
+  className?: string;
+}
+
+const MagneticBusinessProfileBtn: React.FC<MagneticCTAProps> = ({
+  onClick,
+  className,
+}) => {
+  const btnRef = useRef<HTMLAnchorElement>(null);
+  const bgRef = useRef<HTMLSpanElement>(null);
+  const labelRef = useRef<HTMLSpanElement>(null);
+  const arrowRef = useRef<HTMLSpanElement>(null);
+
+  const settersRef = useRef<{
+    bgX?: gsap.QuickToFunc;
+    bgY?: gsap.QuickToFunc;
+    labelX?: gsap.QuickToFunc;
+    labelY?: gsap.QuickToFunc;
+    arrowX?: gsap.QuickToFunc;
+    arrowY?: gsap.QuickToFunc;
+  }>({});
+
+  useEffect(() => {
+    const isPointerFine =
+      typeof window !== "undefined" &&
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!isPointerFine || prefersReducedMotion) return;
+
+    if (bgRef.current && labelRef.current && arrowRef.current) {
+      settersRef.current = {
+        bgX: gsap.quickTo(bgRef.current, "x", { duration: 0.28, ease: "power2.out" }),
+        bgY: gsap.quickTo(bgRef.current, "y", { duration: 0.28, ease: "power2.out" }),
+        labelX: gsap.quickTo(labelRef.current, "x", { duration: 0.28, ease: "power2.out" }),
+        labelY: gsap.quickTo(labelRef.current, "y", { duration: 0.28, ease: "power2.out" }),
+        arrowX: gsap.quickTo(arrowRef.current, "x", { duration: 0.28, ease: "power2.out" }),
+        arrowY: gsap.quickTo(arrowRef.current, "y", { duration: 0.28, ease: "power2.out" }),
+      };
+    }
+
+    return () => {
+      settersRef.current = {};
+    };
+  }, []);
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLAnchorElement>) => {
+    const s = settersRef.current;
+    if (!s.bgX || !btnRef.current) return;
+
+    const rect = btnRef.current.getBoundingClientRect();
+    const relX = (e.clientX - rect.left) / rect.width - 0.5; // -0.5 to 0.5
+    const relY = (e.clientY - rect.top) / rect.height - 0.5;
+
+    // Background: max 4px
+    s.bgX(relX * 8);
+    s.bgY?.(relY * 8);
+
+    // Label: max 1px
+    s.labelX?.(relX * 2);
+    s.labelY?.(relY * 2);
+
+    // Arrow tile: max 6px
+    s.arrowX?.(relX * 12);
+    s.arrowY?.(relY * 12);
+  };
+
+  const handlePointerLeave = () => {
+    const elements = [bgRef.current, labelRef.current, arrowRef.current].filter(Boolean);
+    if (elements.length > 0) {
+      gsap.to(elements, {
+        x: 0,
+        y: 0,
+        duration: 0.45,
+        ease: "elastic.out(1, 0.75)",
+        overwrite: "auto",
+      });
+    }
+  };
+
+  return (
+    <a
+      ref={btnRef}
+      href="/documents/Business-Profile_Net-Bangla-Limited_2025_GENERAL.pdf"
+      download="Business-Profile_Net-Bangla-Limited_2025_GENERAL.pdf"
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={onClick}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      aria-label="Download Net Bangla Limited Official Business Profile 2025 (PDF)"
+      className={`group relative h-[46px] min-h-[44px] px-4 rounded-[10px] overflow-hidden select-none cursor-pointer border border-blue-400/30 text-white font-sans text-[13.5px] font-semibold tracking-normal inline-flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06152b] active:scale-[0.98] transition-transform duration-100 ${className || ""}`}
+    >
+      {/* 1. Background layer: solid brand-blue with subtle depth (moves max 4px) */}
+      <span
+        ref={bgRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-[6px] bg-blue-600 rounded-[12px] group-hover:bg-blue-500 transition-colors duration-200 shadow-[inset_0_1px_1px_rgba(255,255,255,0.25)]"
+      />
+
+      {/* 2. Label & Icon layer (moves max 1px) */}
+      <span
+        ref={labelRef}
+        className="pointer-events-none relative z-10 flex items-center gap-2 will-change-transform"
+      >
+        <FileText className="w-4 h-4 text-blue-100 flex-shrink-0" aria-hidden="true" />
+        <span className="whitespace-nowrap">Business Profile</span>
+      </span>
+
+      {/* 3. Separate Arrow Tile layer (moves max 6px) */}
+      <span
+        ref={arrowRef}
+        aria-hidden="true"
+        className="pointer-events-none relative z-10 w-7 h-7 rounded-[7px] bg-blue-700/70 group-hover:bg-blue-700/90 border border-blue-400/25 flex items-center justify-center text-blue-100 group-hover:text-white transition-colors duration-200 flex-shrink-0 will-change-transform shadow-[0_1px_3px_rgba(0,0,0,0.2)]"
+      >
+        <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transform-none" />
+      </span>
+    </a>
+  );
+};
+
+/* =========================================================================
+   Primary Floating Header Component
+   ========================================================================= */
 export const Header: React.FC = () => {
   const pathname = usePathname();
   const { openEnquiry } = useEnquiry();
 
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMegaOpen, setIsMegaOpen] = useState(false);
+  const [openedByClick, setOpenedByClick] = useState(false);
+  const openedByClickRef = useRef(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
-
-  // Gliding capsule indicator for nav links
-  const [hoveredNav, setHoveredNav] = useState({ left: 0, width: 0, opacity: 0 });
+  const [activeSection, setActiveSection] = useState<string>("");
 
   const headerRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const navHighlightRef = useRef<HTMLDivElement>(null);
   const servicesBtnRef = useRef<HTMLButtonElement>(null);
-  const navContainerRef = useRef<HTMLElement>(null);
+  const mobileToggleBtnRef = useRef<HTMLButtonElement>(null);
+  const lightBlobRef = useRef<HTMLDivElement>(null);
   const megaTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Clear timeout on unmount
+  // GSAP quickTo refs for shared navigation highlight
+  const highlightXTo = useRef<gsap.QuickToFunc | null>(null);
+  const highlightWidthTo = useRef<gsap.QuickToFunc | null>(null);
+  const highlightOpacityTo = useRef<gsap.QuickToFunc | null>(null);
+
+  // GSAP quickTo refs for faint pointer-following header light
+  const lightXTo = useRef<gsap.QuickToFunc | null>(null);
+  const lightYTo = useRef<gsap.QuickToFunc | null>(null);
+
+  // Clear hover timeout on unmount
   useEffect(() => {
     return () => {
       if (megaTimeoutRef.current) {
@@ -35,26 +186,93 @@ export const Header: React.FC = () => {
     };
   }, []);
 
-  // Passive scroll listener for kinetic morphing flight deck
+  // Passive scroll listener for subtle surface changes without layout shifts
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 25);
+      setIsScrolled(window.scrollY > 20);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Close menus on Esc key and restore focus if mega menu was open
+  // Active section tracking on homepage for elegant cyan underline indicator
+  useEffect(() => {
+    if (pathname !== "/") {
+      setActiveSection("");
+      return;
+    }
+
+    const sectionIds = ["capability-ai", "achievements", "credentials", "experience"];
+    const handleScrollOrHash = () => {
+      const hash = window.location.hash.replace("#", "");
+      if (hash && sectionIds.includes(hash)) {
+        setActiveSection(hash);
+        return;
+      }
+
+      const scrollY = window.scrollY + 140;
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el) {
+          const top = el.offsetTop;
+          const height = el.offsetHeight;
+          if (scrollY >= top && scrollY < top + height) {
+            setActiveSection(id);
+            return;
+          }
+        }
+      }
+      setActiveSection("");
+    };
+
+    window.addEventListener("scroll", handleScrollOrHash, { passive: true });
+    window.addEventListener("hashchange", handleScrollOrHash);
+    handleScrollOrHash();
+
+    return () => {
+      window.removeEventListener("scroll", handleScrollOrHash);
+      window.removeEventListener("hashchange", handleScrollOrHash);
+    };
+  }, [pathname]);
+
+  // Outside click dismissal for mega menu & mobile drawer
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      const target = e.target as Node;
+      const megaMenu = document.getElementById("services-menu");
+      const mobileNav = document.getElementById("mobile-navigation");
+
+      if (
+        headerRef.current &&
+        !headerRef.current.contains(target) &&
+        (!megaMenu || !megaMenu.contains(target)) &&
+        (!mobileNav || !mobileNav.contains(target))
+      ) {
+        setIsMegaOpen(false);
+        openedByClickRef.current = false;
+        setOpenedByClick(false);
+        setIsMobileOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  // Close menus on Escape key & restore focus
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         if (isMegaOpen) {
           setIsMegaOpen(false);
+          openedByClickRef.current = false;
+          setOpenedByClick(false);
           servicesBtnRef.current?.focus();
         }
         if (isMobileOpen) {
           setIsMobileOpen(false);
+          mobileToggleBtnRef.current?.focus();
         }
       }
     };
@@ -63,52 +281,179 @@ export const Header: React.FC = () => {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isMegaOpen, isMobileOpen]);
 
-  // Close mega menu on route change
+  // Close menus on route change
   const prevPathnameRef = useRef(pathname);
   useEffect(() => {
     if (prevPathnameRef.current !== pathname) {
       prevPathnameRef.current = pathname;
       setIsMegaOpen(false);
+      openedByClickRef.current = false;
+      setOpenedByClick(false);
       setIsMobileOpen(false);
     }
   }, [pathname]);
 
+  // Initialize GSAP quickTo setters for Shared Nav Highlight & Pointer Light
+  useEffect(() => {
+    const isPointerFine =
+      typeof window !== "undefined" &&
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (navHighlightRef.current) {
+      highlightXTo.current = gsap.quickTo(navHighlightRef.current, "x", {
+        duration: prefersReducedMotion ? 0 : 0.26,
+        ease: "power2.out",
+      });
+      highlightWidthTo.current = gsap.quickTo(navHighlightRef.current, "width", {
+        duration: prefersReducedMotion ? 0 : 0.26,
+        ease: "power2.out",
+      });
+      highlightOpacityTo.current = gsap.quickTo(navHighlightRef.current, "opacity", {
+        duration: prefersReducedMotion ? 0 : 0.2,
+        ease: "power2.out",
+      });
+    }
+
+    if (isPointerFine && !prefersReducedMotion && lightBlobRef.current) {
+      lightXTo.current = gsap.quickTo(lightBlobRef.current, "x", {
+        duration: 0.35,
+        ease: "power2.out",
+      });
+      lightYTo.current = gsap.quickTo(lightBlobRef.current, "y", {
+        duration: 0.35,
+        ease: "power2.out",
+      });
+    }
+
+    return () => {
+      highlightXTo.current = null;
+      highlightWidthTo.current = null;
+      highlightOpacityTo.current = null;
+      lightXTo.current = null;
+      lightYTo.current = null;
+    };
+  }, []);
+
+  // Shared Nav Highlight: Return to active route or fade out
+  const returnHighlightToActive = useCallback(() => {
+    if (!navRef.current || !highlightXTo.current) return;
+    const activeEl = navRef.current.querySelector<HTMLElement>('[data-active="true"]');
+    if (activeEl) {
+      const linkRect = activeEl.getBoundingClientRect();
+      const navRect = navRef.current.getBoundingClientRect();
+      const baseLeft = linkRect.left - navRect.left;
+      const width = linkRect.width;
+
+      highlightXTo.current(baseLeft);
+      highlightWidthTo.current?.(width);
+      highlightOpacityTo.current?.(0.45);
+    } else {
+      highlightOpacityTo.current?.(0);
+    }
+  }, []);
+
+  // Recalculate measurements on resize / font load
+  useEffect(() => {
+    const navEl = navRef.current;
+    if (!navEl) return;
+
+    const handleResize = () => {
+      returnHighlightToActive();
+    };
+
+    const ro = new ResizeObserver(handleResize);
+    ro.observe(navEl);
+    window.addEventListener("resize", handleResize);
+
+    if (typeof document !== "undefined" && document.fonts) {
+      document.fonts.ready.then(handleResize);
+    }
+
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", handleResize);
+    };
+  }, [returnHighlightToActive]);
+
+  // Pointer light handlers
+  const handleHeaderPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!lightXTo.current || !headerRef.current) return;
+    const rect = headerRef.current.getBoundingClientRect();
+    lightXTo.current(e.clientX - rect.left);
+    lightYTo.current?.(e.clientY - rect.top);
+    if (lightBlobRef.current) {
+      lightBlobRef.current.style.opacity = "1";
+    }
+  };
+
+  const handleHeaderPointerLeave = () => {
+    if (lightBlobRef.current) {
+      lightBlobRef.current.style.opacity = "0";
+    }
+  };
+
+  // Nav item hover & focus handler
+  const handleNavTargetEnterOrMove = (
+    e: React.PointerEvent<HTMLElement> | React.FocusEvent<HTMLElement> | React.MouseEvent<HTMLElement>
+  ) => {
+    const target = e.currentTarget;
+    if (!target || !navRef.current || !highlightXTo.current) return;
+
+    const linkRect = target.getBoundingClientRect();
+    const navRect = navRef.current.getBoundingClientRect();
+    const baseLeft = linkRect.left - navRect.left;
+    const width = linkRect.width;
+
+    // Pointer-following offset: max 2.5px
+    let offset = 0;
+    if ("clientX" in e && typeof e.clientX === "number") {
+      const relX = (e.clientX - linkRect.left) / linkRect.width - 0.5;
+      offset = Math.max(-1, Math.min(1, relX)) * 2.5;
+    }
+
+    highlightXTo.current(baseLeft + offset);
+    highlightWidthTo.current?.(width);
+    highlightOpacityTo.current?.(1);
+  };
+
+  const handleNavPointerLeave = () => {
+    returnHighlightToActive();
+    if (megaTimeoutRef.current) clearTimeout(megaTimeoutRef.current);
+    if (!openedByClickRef.current) {
+      megaTimeoutRef.current = setTimeout(() => {
+        setIsMegaOpen(false);
+      }, 220);
+    }
+  };
+
+  // Services dropdown triggers
   const toggleMega = () => {
-    setIsMegaOpen((prev) => !prev);
+    // If it was opened by hover, clicking pins it open rather than closing it
+    if (isMegaOpen && !openedByClickRef.current) {
+      openedByClickRef.current = true;
+      setOpenedByClick(true);
+      return;
+    }
+
+    setIsMegaOpen((prev) => {
+      const next = !prev;
+      openedByClickRef.current = next;
+      setOpenedByClick(next);
+      return next;
+    });
   };
 
   const toggleMobile = () => {
     setIsMobileOpen((prev) => !prev);
   };
 
-  // Close mega menu when focus leaves the header
-  const handleFocusOut = (e: React.FocusEvent<HTMLDivElement>) => {
-    if (headerRef.current && !headerRef.current.contains(e.relatedTarget as Node)) {
-      setIsMegaOpen(false);
-    }
-  };
-
-  const handleNavMouseLeave = () => {
-    setHoveredNav((prev) => ({ ...prev, opacity: 0 }));
-    if (megaTimeoutRef.current) clearTimeout(megaTimeoutRef.current);
-    megaTimeoutRef.current = setTimeout(() => {
-      setIsMegaOpen(false);
-    }, 200);
-  };
-
-  // Gliding capsule position handler (works on mouse hover and keyboard focus)
-  const handleNavHover = (e: React.MouseEvent<HTMLElement> | React.FocusEvent<HTMLElement>) => {
-    const el = e.currentTarget;
-    setHoveredNav({
-      left: el.offsetLeft,
-      width: el.offsetWidth,
-      opacity: 1,
-    });
-  };
-
-  // Services hover handlers for seamless mega menu opening
-  const handleServicesMouseEnter = (e: React.MouseEvent<HTMLElement> | React.FocusEvent<HTMLElement>) => {
-    handleNavHover(e);
+  const handleServicesMouseEnter = (
+    e: React.PointerEvent<HTMLElement> | React.FocusEvent<HTMLElement> | React.MouseEvent<HTMLElement>
+  ) => {
+    handleNavTargetEnterOrMove(e);
     if (megaTimeoutRef.current) {
       clearTimeout(megaTimeoutRef.current);
       megaTimeoutRef.current = null;
@@ -117,10 +462,11 @@ export const Header: React.FC = () => {
   };
 
   const handleServicesMouseLeave = () => {
+    if (openedByClickRef.current) return;
     if (megaTimeoutRef.current) clearTimeout(megaTimeoutRef.current);
     megaTimeoutRef.current = setTimeout(() => {
       setIsMegaOpen(false);
-    }, 200);
+    }, 220);
   };
 
   const handleMegaMenuMouseEnter = () => {
@@ -132,201 +478,305 @@ export const Header: React.FC = () => {
   };
 
   const handleMegaMenuMouseLeave = () => {
+    if (openedByClickRef.current) return;
     if (megaTimeoutRef.current) clearTimeout(megaTimeoutRef.current);
     megaTimeoutRef.current = setTimeout(() => {
       setIsMegaOpen(false);
-    }, 200);
+    }, 220);
   };
 
-  const handleOtherNavHover = (e: React.MouseEvent<HTMLElement> | React.FocusEvent<HTMLElement>) => {
-    handleNavHover(e);
+  const handleOtherNavHover = (
+    e?: React.PointerEvent<HTMLElement> | React.FocusEvent<HTMLElement> | React.MouseEvent<HTMLElement>
+  ) => {
+    if (e) handleNavTargetEnterOrMove(e);
     if (megaTimeoutRef.current) {
       clearTimeout(megaTimeoutRef.current);
       megaTimeoutRef.current = null;
     }
     setIsMegaOpen(false);
+    openedByClickRef.current = false;
+    setOpenedByClick(false);
   };
 
+  const handleNavClick = (sectionId?: string) => {
+    if (sectionId) {
+      setActiveSection(sectionId);
+    }
+    setIsMegaOpen(false);
+    openedByClickRef.current = false;
+    setOpenedByClick(false);
+  };
+
+  // Nav active states
+  const isAboutActive = pathname === "/about";
+  const isServicesActive = isMegaOpen;
+  const isAiActive = pathname === "/" && activeSection === "capability-ai";
+  const isSuccessActive = pathname === "/" && activeSection === "achievements";
+  const isTechPartnersActive = pathname === "/" && activeSection === "credentials";
+  const isContactActive = pathname === "/" && activeSection === "experience";
+
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 w-full pt-2.5 sm:pt-3.5 px-3 sm:px-6 lg:px-8 pointer-events-none transition-[padding] duration-300">
+    <header className="sticky top-0 z-50 w-full pt-3 pb-3 px-3 sm:px-6 lg:px-8 pointer-events-none">
       {/* 
-        Sovereign Kinetic Flight Deck:
-        Exact navigation items from user reference image (About, Services, AI Automation, Success Story, Sales Enquiry, Technology Partners, Contact, Business Profile).
-        All items strictly single-line (whitespace-nowrap flex-shrink-0).
+        Refined Floating Header Chassis:
+        - One floating translucent deep-navy surface
+        - Subtle backdrop blur with sufficient opacity for readability
+        - Fine low-contrast border and restrained shadow
+        - Approximately 16–20px corner radius (rounded-[18px])
+        - Approximately 76–84px desktop height (h-[78px] sm:h-[82px])
+        - Zero layout shifts on scroll
       */}
       <div
         ref={headerRef}
-        onMouseLeave={handleNavMouseLeave}
-        onBlur={handleFocusOut}
-        className={`pointer-events-auto mx-auto rounded-full bg-[#06152b]/92 backdrop-blur-2xl border transition-[max-width,padding,background-color,border-color,box-shadow,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] relative overflow-visible ${
+        onPointerMove={handleHeaderPointerMove}
+        onPointerLeave={handleHeaderPointerLeave}
+        className={`pointer-events-auto mx-auto w-full max-w-[1380px] rounded-[18px] border transition-[background-color,border-color,box-shadow] duration-200 relative ${
           isScrolled
-            ? "max-w-[1360px] px-4 sm:px-6 py-2 bg-[#06152b]/98 border-slate-600/90 shadow-[0_20px_50px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.22),0_0_35px_rgba(6,182,212,0.1)] scale-[0.995]"
-            : "max-w-[1420px] px-5 sm:px-8 py-2.5 sm:py-3 bg-[#06152b]/88 border-slate-700/80 shadow-[0_16px_45px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.16)] hover:border-slate-500/80 hover:shadow-[0_22px_60px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.25)]"
+            ? "bg-[#06152b]/96 backdrop-blur-md border-slate-700/70 shadow-[0_12px_36px_rgba(0,0,0,0.5)]"
+            : "bg-[#06152b]/88 backdrop-blur-md border-slate-700/50 shadow-[0_8px_30px_rgba(0,0,0,0.35)]"
         }`}
       >
-        <div className="flex items-center justify-between h-[52px] sm:h-[60px] relative z-10 gap-2 sm:gap-4 lg:gap-6">
+        {/* 
+          Pointer-following faint radial header light:
+          Clipped to header 18px rounded radius, behind all content
+        */}
+        <div
+          className="pointer-events-none absolute inset-0 rounded-[18px] overflow-hidden z-0"
+          aria-hidden="true"
+        >
+          <div
+            ref={lightBlobRef}
+            className="w-[340px] h-[340px] rounded-full -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(circle,rgba(6,182,212,0.12)_0%,rgba(139,92,246,0.06)_40%,transparent_70%)] blur-2xl opacity-0 transition-opacity duration-300 will-change-transform"
+          />
+        </div>
+
+        {/* Inner header bar content: 76–84px desktop height */}
+        <div className="flex items-center justify-between h-[72px] sm:h-[78px] lg:h-[82px] px-5 sm:px-7 relative z-10 gap-4">
           
-          {/* Left: Sovereign Brand Identity */}
+          {/* Left: Original Prominent Logo (150-165px wide on desktop, aspect ratio preserved, no CSS recolouring) */}
           <Link
             href="/"
-            className="flex-shrink-0 flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06152b] rounded-full px-1.5 py-1 transition-transform duration-200 hover:scale-[1.02]"
+            onClick={() => handleNavClick()}
+            className="flex-shrink-0 flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06152b] rounded-lg p-1 transition-opacity duration-150 hover:opacity-90"
             aria-label="Net Bangla Limited home"
           >
-            <div className={`relative transition-[width,height] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] flex items-center flex-shrink-0 ${
-              isScrolled ? "w-[125px] sm:w-[150px] h-[32px] sm:h-[38px]" : "w-[135px] sm:w-[165px] h-[34px] sm:h-[40px]"
-            }`}>
+            <div className="relative w-[150px] sm:w-[165px] h-[38px] sm:h-[42px] flex items-center flex-shrink-0">
               <Image
                 src="/brand/net-bangla-logo-white.svg"
                 alt="Net Bangla Limited"
                 fill
                 priority
-                sizes="(max-width: 640px) 135px, 165px"
-                className="object-contain object-left transition-opacity duration-200 group-hover:opacity-95"
+                sizes="(max-width: 640px) 150px, 165px"
+                className="object-contain object-left"
               />
             </div>
           </Link>
 
-          {/* Center: Desktop Navigation Bar with exact structure from Image 2 */}
+          {/* 
+            Center: Desktop Navigation
+            - One softly tinted highlight layer behind links (pointer-events: none)
+            - 44px minimum interactive targets
+            - Balanced spacing
+            - Restrained cyan underline for active routes
+            - AI Automation styled uniformly as nav link (no permanent blue pill)
+            - Hidden below xl (1280px) to prevent collisions on tablet/intermediate widths
+          */}
           <nav
-            ref={navContainerRef}
+            ref={navRef}
             aria-label="Main navigation"
-            onMouseLeave={() => setHoveredNav((prev) => ({ ...prev, opacity: 0 }))}
-            className="hidden xl:flex items-center gap-1 sm:gap-1.5 p-1 rounded-full bg-slate-950/75 backdrop-blur-xl border border-white/[0.08] relative shadow-[inset_0_1px_3px_rgba(0,0,0,0.5)] flex-shrink-0"
+            onPointerLeave={handleNavPointerLeave}
+            className="hidden xl:flex items-center gap-1 relative z-10 flex-shrink-0"
           >
-            {/* Smooth Gliding Capsule Backdrop */}
+            {/* Shared Navigation Highlight Pill (smooth GSAP motion 220-300ms, pointer-events-none) */}
             <div
-              className="pointer-events-none absolute h-[32px] sm:h-[34px] rounded-full bg-white/[0.08] border border-white/[0.12] shadow-[0_2px_10px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.12)] transition-[left,width,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] z-0"
-              style={{
-                left: `${hoveredNav.left}px`,
-                width: `${hoveredNav.width}px`,
-                opacity: hoveredNav.opacity,
-                top: "50%",
-                transform: "translateY(-50%)",
-              }}
+              ref={navHighlightRef}
+              className="pointer-events-none absolute h-[40px] rounded-[10px] bg-white/[0.06] border border-white/[0.08] shadow-[0_2px_8px_rgba(0,0,0,0.25)] opacity-0 z-0 will-change-transform"
+              style={{ top: "50%", transform: "translateY(-50%)" }}
               aria-hidden="true"
             />
 
             {/* 1. About */}
             <Link
               href="/about"
-              onMouseEnter={handleOtherNavHover}
+              data-active={isAboutActive}
+              onPointerMove={handleOtherNavHover}
               onFocus={handleOtherNavHover}
-              className={`relative z-10 flex-shrink-0 px-3.5 py-1.5 rounded-full font-sans text-[13.5px] font-medium whitespace-nowrap tracking-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06152b] transition-colors duration-150 select-none ${
-                pathname === "/about"
-                  ? "text-cyan-400 font-bold drop-shadow-[0_0_8px_rgba(34,211,238,0.5)]"
+              onBlur={returnHighlightToActive}
+              className={`relative h-11 min-h-[44px] flex items-center px-3.5 text-[13.5px] font-medium whitespace-nowrap transition-colors duration-150 select-none rounded-lg z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06152b] ${
+                isAboutActive
+                  ? "text-white font-semibold"
                   : "text-slate-300 hover:text-white"
               }`}
             >
-              <span className="whitespace-nowrap">About</span>
+              <span>About</span>
+              {isAboutActive && (
+                <span
+                  className="absolute bottom-1 left-3 right-3 h-[2px] bg-cyan-400 rounded-full shadow-[0_0_8px_rgba(34,211,238,0.5)] pointer-events-none"
+                  aria-hidden="true"
+                />
+              )}
             </Link>
 
             {/* 2. Services Dropdown Trigger */}
             <button
               ref={servicesBtnRef}
               type="button"
+              data-active={isServicesActive}
               onClick={toggleMega}
-              onMouseEnter={handleServicesMouseEnter}
+              onPointerMove={handleServicesMouseEnter}
               onMouseLeave={handleServicesMouseLeave}
               onFocus={handleServicesMouseEnter}
+              onBlur={returnHighlightToActive}
               aria-expanded={isMegaOpen}
+              aria-haspopup="true"
               aria-controls="services-menu"
-              className={`relative z-10 flex-shrink-0 flex items-center gap-1 px-3.5 py-1.5 rounded-full font-sans text-[13.5px] font-medium whitespace-nowrap tracking-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06152b] transition-colors duration-150 cursor-pointer select-none group ${
-                isMegaOpen
-                  ? "text-cyan-400 font-bold drop-shadow-[0_0_8px_rgba(34,211,238,0.5)]"
+              className={`relative h-11 min-h-[44px] flex items-center gap-1.5 px-3.5 text-[13.5px] font-medium whitespace-nowrap transition-colors duration-150 cursor-pointer select-none rounded-lg z-10 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06152b] ${
+                isServicesActive
+                  ? "text-white font-semibold"
                   : "text-slate-300 hover:text-white"
               }`}
             >
-              <span className="whitespace-nowrap">Services</span>
+              <span>Services</span>
               <ChevronDown
                 className={`w-3.5 h-3.5 transition-transform duration-200 flex-shrink-0 ${
                   isMegaOpen
-                    ? "rotate-180 text-cyan-400 drop-shadow-[0_0_6px_rgba(34,211,238,0.6)]"
+                    ? "rotate-180 text-cyan-400"
                     : "text-slate-400 group-hover:text-slate-200"
                 }`}
                 aria-hidden="true"
               />
+              {isServicesActive && (
+                <span
+                  className="absolute bottom-1 left-3 right-3 h-[2px] bg-cyan-400 rounded-full shadow-[0_0_8px_rgba(34,211,238,0.5)] pointer-events-none"
+                  aria-hidden="true"
+                />
+              )}
             </button>
 
-            {/* 3. AI Automation (Featured Pill Highlight as in Reference Image 2) */}
+            {/* 3. AI Automation (Uniform Nav Link, Permanent Blue Pill Removed) */}
             <Link
               href="/#capability-ai"
-              onMouseEnter={handleOtherNavHover}
+              data-active={isAiActive}
+              onClick={() => handleNavClick("capability-ai")}
+              onPointerMove={handleOtherNavHover}
               onFocus={handleOtherNavHover}
-              className="relative z-10 flex-shrink-0 inline-flex items-center px-3.5 py-1 rounded-full bg-blue-600 hover:bg-blue-500 active:scale-[0.98] text-white font-sans text-[13px] font-semibold tracking-wide whitespace-nowrap shadow-[0_0_15px_rgba(37,99,235,0.45)] hover:shadow-[0_0_22px_rgba(37,99,235,0.65)] transition-[transform,box-shadow,background-color] duration-200 ease-out select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06152b]"
+              onBlur={returnHighlightToActive}
+              className={`relative h-11 min-h-[44px] flex items-center px-3.5 text-[13.5px] font-medium whitespace-nowrap transition-colors duration-150 select-none rounded-lg z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06152b] ${
+                isAiActive
+                  ? "text-white font-semibold"
+                  : "text-slate-300 hover:text-white"
+              }`}
             >
-              <span className="whitespace-nowrap">AI Automation</span>
+              <span>AI Automation</span>
+              {isAiActive && (
+                <span
+                  className="absolute bottom-1 left-3 right-3 h-[2px] bg-cyan-400 rounded-full shadow-[0_0_8px_rgba(34,211,238,0.5)] pointer-events-none"
+                  aria-hidden="true"
+                />
+              )}
             </Link>
 
             {/* 4. Success Story */}
             <Link
               href="/#achievements"
-              onMouseEnter={handleOtherNavHover}
+              data-active={isSuccessActive}
+              onClick={() => handleNavClick("achievements")}
+              onPointerMove={handleOtherNavHover}
               onFocus={handleOtherNavHover}
-              className="relative z-10 flex-shrink-0 px-3.5 py-1.5 rounded-full font-sans text-[13.5px] font-medium whitespace-nowrap tracking-normal text-slate-300 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06152b] transition-colors duration-150 select-none"
+              onBlur={returnHighlightToActive}
+              className={`relative h-11 min-h-[44px] flex items-center px-3.5 text-[13.5px] font-medium whitespace-nowrap transition-colors duration-150 select-none rounded-lg z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06152b] ${
+                isSuccessActive
+                  ? "text-white font-semibold"
+                  : "text-slate-300 hover:text-white"
+              }`}
             >
-              <span className="whitespace-nowrap">Success Story</span>
+              <span>Success Story</span>
+              {isSuccessActive && (
+                <span
+                  className="absolute bottom-1 left-3 right-3 h-[2px] bg-cyan-400 rounded-full shadow-[0_0_8px_rgba(34,211,238,0.5)] pointer-events-none"
+                  aria-hidden="true"
+                />
+              )}
             </Link>
 
             {/* 5. Sales Enquiry */}
             <button
               type="button"
-              onClick={(e) => openEnquiry("Sales Enquiry", e.currentTarget)}
-              onMouseEnter={handleOtherNavHover}
+              onClick={(e) => {
+                handleOtherNavHover(e);
+                openEnquiry("Sales Enquiry", e.currentTarget);
+              }}
+              onPointerMove={handleOtherNavHover}
               onFocus={handleOtherNavHover}
-              className="relative z-10 flex-shrink-0 px-3.5 py-1.5 rounded-full font-sans text-[13.5px] font-medium whitespace-nowrap tracking-normal text-slate-300 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06152b] transition-colors duration-150 cursor-pointer select-none"
+              onBlur={returnHighlightToActive}
+              className="relative h-11 min-h-[44px] flex items-center px-3.5 text-[13.5px] font-medium whitespace-nowrap text-slate-300 hover:text-white transition-colors duration-150 cursor-pointer select-none rounded-lg z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06152b]"
             >
-              <span className="whitespace-nowrap">Sales Enquiry</span>
+              <span>Sales Enquiry</span>
             </button>
 
             {/* 6. Technology Partners */}
             <Link
               href="/#credentials"
-              onMouseEnter={handleOtherNavHover}
+              data-active={isTechPartnersActive}
+              onClick={() => handleNavClick("credentials")}
+              onPointerMove={handleOtherNavHover}
               onFocus={handleOtherNavHover}
-              className="relative z-10 flex-shrink-0 px-3.5 py-1.5 rounded-full font-sans text-[13.5px] font-medium whitespace-nowrap tracking-normal text-slate-300 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06152b] transition-colors duration-150 select-none"
+              onBlur={returnHighlightToActive}
+              className={`relative h-11 min-h-[44px] flex items-center px-3.5 text-[13.5px] font-medium whitespace-nowrap transition-colors duration-150 select-none rounded-lg z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06152b] ${
+                isTechPartnersActive
+                  ? "text-white font-semibold"
+                  : "text-slate-300 hover:text-white"
+              }`}
             >
-              <span className="whitespace-nowrap">Technology Partners</span>
+              <span>Technology Partners</span>
+              {isTechPartnersActive && (
+                <span
+                  className="absolute bottom-1 left-3 right-3 h-[2px] bg-cyan-400 rounded-full shadow-[0_0_8px_rgba(34,211,238,0.5)] pointer-events-none"
+                  aria-hidden="true"
+                />
+              )}
             </Link>
 
             {/* 7. Contact */}
             <Link
               href="/#experience"
-              onMouseEnter={handleOtherNavHover}
+              data-active={isContactActive}
+              onClick={() => handleNavClick("experience")}
+              onPointerMove={handleOtherNavHover}
               onFocus={handleOtherNavHover}
-              className="relative z-10 flex-shrink-0 px-3.5 py-1.5 rounded-full font-sans text-[13.5px] font-medium whitespace-nowrap tracking-normal text-slate-300 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06152b] transition-colors duration-150 select-none"
+              onBlur={returnHighlightToActive}
+              className={`relative h-11 min-h-[44px] flex items-center px-3.5 text-[13.5px] font-medium whitespace-nowrap transition-colors duration-150 select-none rounded-lg z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06152b] ${
+                isContactActive
+                  ? "text-white font-semibold"
+                  : "text-slate-300 hover:text-white"
+              }`}
             >
-              <span className="whitespace-nowrap">Contact</span>
+              <span>Contact</span>
+              {isContactActive && (
+                <span
+                  className="absolute bottom-1 left-3 right-3 h-[2px] bg-cyan-400 rounded-full shadow-[0_0_8px_rgba(34,211,238,0.5)] pointer-events-none"
+                  aria-hidden="true"
+                />
+              )}
             </Link>
           </nav>
 
-          {/* Right: Signature Business Profile CTA Button (from Image 2) */}
-          <div className="flex items-center gap-3 flex-shrink-0">
-            <button
-              type="button"
-              onClick={(e) => openEnquiry("Business Profile Request", e.currentTarget)}
-              aria-label="Request Net Bangla enterprise business profile"
-              className="hidden sm:inline-flex group relative items-center gap-2 px-5 sm:px-6 py-2 sm:py-2.5 rounded-full overflow-hidden text-white font-sans text-[13.5px] font-bold tracking-wide whitespace-nowrap bg-gradient-to-r from-blue-600 via-blue-500 to-blue-600 hover:from-blue-500 hover:to-blue-600 border border-blue-400/40 shadow-[0_4px_18px_rgba(37,99,235,0.45),inset_0_1px_1px_rgba(255,255,255,0.6)] hover:shadow-[0_6px_25px_rgba(37,99,235,0.65),inset_0_1px_2px_rgba(255,255,255,0.8)] hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06152b] transition-[transform,box-shadow,background-color] duration-200 cursor-pointer flex-shrink-0 select-none"
-            >
-              {/* Slanted Internal Crystalline Sheen Sweep */}
-              <div
-                className="absolute inset-0 -translate-x-full group-hover:translate-x-[250%] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] bg-gradient-to-r from-transparent via-white/40 to-transparent -skew-x-12 pointer-events-none"
-                aria-hidden="true"
-              />
-              <FileText className="w-3.5 h-3.5 text-blue-100 flex-shrink-0" />
-              <span className="relative z-10 font-bold whitespace-nowrap">Business Profile</span>
-              <ArrowRight
-                className="w-3.5 h-3.5 text-blue-100 group-hover:translate-x-1 transition-transform duration-200 relative z-10 flex-shrink-0"
-                aria-hidden="true"
-              />
-            </button>
+          {/* Right: Magnetic Business Profile CTA & Mobile Toggle */}
+          <div className="flex items-center gap-3.5 flex-shrink-0 z-10">
+            {/* Magnetic Business Profile CTA (Visible on tablet & desktop) */}
+            <MagneticBusinessProfileBtn
+              className="hidden sm:inline-flex"
+            />
 
-            {/* Mobile Menu Toggle Button */}
+            {/* Mobile/Tablet Menu Toggle Button (44px hit target, switches before collisions occur) */}
             <button
+              ref={mobileToggleBtnRef}
               type="button"
               onClick={toggleMobile}
               aria-expanded={isMobileOpen}
-              aria-label="Toggle navigation menu"
-              className="xl:hidden p-2 rounded-full text-slate-200 hover:text-white bg-slate-950/60 hover:bg-slate-900 border border-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06152b] transition-colors cursor-pointer flex-shrink-0"
+              aria-controls="mobile-navigation"
+              aria-label={isMobileOpen ? "Close navigation menu" : "Open navigation menu"}
+              className="xl:hidden w-11 h-11 rounded-[10px] flex items-center justify-center text-slate-200 hover:text-white bg-slate-900/70 hover:bg-slate-800/80 border border-slate-700/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06152b] transition-colors cursor-pointer flex-shrink-0"
             >
               {isMobileOpen ? (
                 <X className="w-5 h-5 text-white" aria-hidden="true" />
@@ -339,19 +789,23 @@ export const Header: React.FC = () => {
         </div>
       </div>
 
-      {/* Services Mega Menu HUD Panel (Exact 5 columns from Image 3) */}
+      {/* Services Mega Menu Dropdown */}
       <ServicesMegaMenu
         isOpen={isMegaOpen}
-        onClose={() => setIsMegaOpen(false)}
+        onClose={() => {
+          setIsMegaOpen(false);
+          setOpenedByClick(false);
+        }}
         onMouseEnter={handleMegaMenuMouseEnter}
         onMouseLeave={handleMegaMenuMouseLeave}
       />
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile/Tablet Navigation Drawer */}
       <MobileNavigation
         isOpen={isMobileOpen}
         onClose={() => setIsMobileOpen(false)}
         pathname={pathname}
+        triggerRef={mobileToggleBtnRef}
       />
     </header>
   );

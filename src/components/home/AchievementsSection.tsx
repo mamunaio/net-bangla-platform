@@ -13,11 +13,108 @@ import {
   CheckCircle2,
   ShieldCheck,
   TrendingUp,
-  Radio,
 } from "lucide-react";
 import { useEnquiry } from "@/context/EnquiryContext";
 
-// Hoisted Static Constants (Zero Heap Re-allocations during modal state updates)
+// ============================================================================
+// ANIMATED NUMBER COUNTDOWN / COUNTER COMPONENT
+// ============================================================================
+interface AnimatedCounterProps {
+  value: string;
+  className?: string;
+}
+
+const AnimatedCounter: React.FC<AnimatedCounterProps> = ({ value, className }) => {
+  const [displayValue, setDisplayValue] = React.useState<string>(() => {
+    // Generate initial zero-state value preserving prefix/suffix
+    const match = value.match(/^([^0-9.]*)([0-9.]+)(.*)$/);
+    if (!match) return value;
+    const prefix = match[1] || "";
+    const isDecimal = match[2].includes(".");
+    const suffix = match[3] || "";
+    return `${prefix}${isDecimal ? "0.0" : "0"}${suffix}`;
+  });
+  const ref = React.useRef<HTMLSpanElement>(null);
+  const hasAnimated = React.useRef<boolean>(false);
+
+  React.useEffect(() => {
+    const match = value.match(/^([^0-9.]*)([0-9.]+)(.*)$/);
+    if (!match) {
+      setDisplayValue(value);
+      return;
+    }
+
+    const prefix = match[1] || "";
+    const targetNum = parseFloat(match[2]);
+    const isDecimal = match[2].includes(".");
+    const decimalPlaces = isDecimal ? match[2].split(".")[1].length : 0;
+    const suffix = match[3] || "";
+
+    // If reduced motion is requested, instantly show the target value
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setDisplayValue(value);
+      return;
+    }
+
+    const element = ref.current;
+    if (!element) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry.isIntersecting && !hasAnimated.current) {
+          hasAnimated.current = true;
+
+          const duration = 1200; // 1.2s snappy count-up duration
+          const startTime = performance.now();
+
+          const step = (currentTime: number) => {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            // Ease-out cubic for realistic deceleration
+            const easeProgress = 1 - Math.pow(1 - progress, 3);
+            const currentNum = targetNum * easeProgress;
+
+            const formattedNum = isDecimal
+              ? currentNum.toFixed(decimalPlaces)
+              : Math.floor(currentNum).toString();
+
+            setDisplayValue(`${prefix}${formattedNum}${suffix}`);
+
+            if (progress < 1) {
+              requestAnimationFrame(step);
+            } else {
+              setDisplayValue(value);
+            }
+          };
+
+          requestAnimationFrame(step);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+
+    observer.observe(element);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, [value]);
+
+  return (
+    <span ref={ref} className={className}>
+      {displayValue}
+    </span>
+  );
+};
+
+// ============================================================================
+// HOISTED STATIC CONSTANTS
+// ============================================================================
 const ACHIEVEMENTS = [
   {
     metric: "352+",
@@ -41,10 +138,10 @@ const ACHIEVEMENTS = [
     icon: Award,
   },
   {
-    metric: "15+",
-    label: "Years In Service",
-    subtext: "Continuous digital operations & carrier uptime since 2011",
-    badge: "Since 2011 Proven",
+    metric: "10+",
+    label: "Years In Operations",
+    subtext: "Continuous digital operations & high carrier uptime reliability",
+    badge: "Enterprise Proven",
     icon: Handshake,
   },
 ] as const;
@@ -85,8 +182,49 @@ const CX_PILLARS = [
   },
 ] as const;
 
+const COMMAND_DECK_INFO = [
+  {
+    title: "Omnichannel Support",
+    tag: "24/7 Coverage",
+    icon: Headphones,
+    points: [
+      "Inbound & outbound call handling",
+      "Live chat, WhatsApp & email queues",
+      "Ticketing & prompt query escalation",
+    ],
+  },
+  {
+    title: "Dedicated Talent",
+    tag: "Trained Pods",
+    icon: Users2,
+    points: [
+      "Domain-trained customer care agents",
+      "Custom onboarding aligned to client SOPs",
+      "Dedicated supervisor oversight per shift",
+    ],
+  },
+  {
+    title: "Quality & Security",
+    tag: "Audited QA",
+    icon: ShieldCheck,
+    points: [
+      "100% voice & screen recording",
+      "Continuous supervisory quality scoring",
+      "Strict data confidentiality & client NDAs",
+    ],
+  },
+] as const;
+
 export const AchievementsSection: React.FC = () => {
   const { openEnquiry } = useEnquiry();
+
+  const handleButtonPointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    e.currentTarget.style.setProperty("--mouse-x", `${x}px`);
+    e.currentTarget.style.setProperty("--mouse-y", `${y}px`);
+  };
 
   return (
     <section
@@ -100,7 +238,7 @@ export const AchievementsSection: React.FC = () => {
         aria-hidden="true"
       />
 
-      <div className="site-wrap relative z-10">
+      <div className="mx-auto w-full max-w-[1380px] px-3 sm:px-6 lg:px-8 relative z-10">
         {/* =========================================================
             PART 1: OUR TRUSTED ACHIEVEMENTS (4 TELEMETRY CARDS)
             ========================================================= */}
@@ -131,28 +269,37 @@ export const AchievementsSection: React.FC = () => {
             return (
               <div
                 key={item.label}
-                className="group relative rounded-[28px] sm:rounded-[32px] bg-white border border-[#e2e0d8] hover:border-cyan-400/70 shadow-2xs hover:shadow-[0_20px_45px_rgba(8,145,178,0.1),0_4px_12px_rgba(0,0,0,0.03)] hover:-translate-y-1.5 transition-[transform,box-shadow,border-color,background-color] duration-300 p-6 sm:p-7 flex flex-col justify-between overflow-hidden cursor-default"
+                className="group relative rounded-[20px] sm:rounded-[24px] bg-white hover:bg-gradient-to-b hover:from-white hover:to-cyan-50/25 border border-[#e2e0d8] hover:border-cyan-400 shadow-[0_2px_8px_rgba(0,0,0,0.03)] hover:shadow-[0_20px_45px_rgba(8,145,178,0.16),0_4px_12px_rgba(0,0,0,0.04)] hover:-translate-y-2 transition-all duration-300 p-6 sm:p-7 flex flex-col justify-between overflow-hidden cursor-default select-none"
               >
                 {/* Top Illuminated Accent Beam */}
                 <div
-                  className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-cyan-500 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                  className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-500 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                   aria-hidden="true"
                 />
 
-                <div>
+                {/* Diagonal Luminous Shimmer Sweep */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-750 ease-out bg-gradient-to-r from-transparent via-white/80 to-transparent motion-reduce:hidden"
+                />
+
+                <div className="relative z-10">
                   {/* Card Top: Icon & Micro-Tag */}
                   <div className="flex items-center justify-between gap-2 mb-6">
-                    <div className="w-11 h-11 rounded-xl flex items-center justify-center bg-cyan-50/90 group-hover:bg-cyan-600 border border-cyan-100 group-hover:border-cyan-600 text-cyan-800 group-hover:text-white transition-[background-color,border-color,color] duration-250 shrink-0 shadow-2xs">
-                      <Icon className="w-5 h-5" aria-hidden="true" />
+                    <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-cyan-50/90 group-hover:bg-cyan-600 border border-cyan-100 group-hover:border-cyan-600 text-cyan-800 group-hover:text-white group-hover:scale-105 group-hover:shadow-[0_4px_16px_rgba(8,145,178,0.35)] transition-all duration-300 shrink-0 shadow-2xs">
+                      <Icon className="w-5 h-5 transition-transform duration-300 group-hover:rotate-3" aria-hidden="true" />
                     </div>
-                    <span className="font-mono text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100/90 group-hover:bg-cyan-50/90 border border-slate-200/80 group-hover:border-cyan-200 text-slate-700 group-hover:text-cyan-900 whitespace-nowrap shrink-0 transition-[background-color,border-color,color] duration-200">
+                    <span className="font-mono text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100/90 group-hover:bg-cyan-50/90 border border-slate-200/80 group-hover:border-cyan-300 text-slate-700 group-hover:text-cyan-900 whitespace-nowrap shrink-0 transition-colors duration-200">
                       {item.badge}
                     </span>
                   </div>
 
-                  {/* Primary Large Counter Metric in Solid Slate Ink */}
-                  <div className="font-sans text-[44px] sm:text-[50px] font-black text-slate-950 group-hover:text-cyan-950 tracking-[-0.035em] leading-none mb-2.5 tabular-nums transition-colors duration-200">
-                    {item.metric}
+                  {/* Primary Large Counter Metric with Animated Countdown */}
+                  <div className="mb-2.5">
+                    <AnimatedCounter
+                      value={item.metric}
+                      className="font-sans text-[44px] sm:text-[50px] font-black text-slate-950 group-hover:text-cyan-950 tracking-[-0.035em] leading-none tabular-nums transition-colors duration-200 block"
+                    />
                   </div>
 
                   {/* Verbatim Label */}
@@ -165,16 +312,22 @@ export const AchievementsSection: React.FC = () => {
                   </p>
                 </div>
 
-                {/* Card Bottom Hairline Indicator */}
-                <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600 font-medium">
+                {/* Card Bottom Hairline Indicator with Animated Accent Line */}
+                <div className="relative z-10 mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600 font-medium">
                   <div className="flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-cyan-600 shrink-0 group-hover:scale-110 transition-transform duration-200" aria-hidden="true" />
                     <span className="font-sans text-[11.5px] text-slate-600 font-medium">Verified Metric</span>
                   </div>
-                  <span className="font-mono text-[11px] text-slate-400 group-hover:text-slate-600 transition-colors">
+                  <span className="font-mono text-[11px] text-slate-400 group-hover:text-cyan-800 transition-colors font-medium">
                     SLA Audited
                   </span>
                 </div>
+
+                {/* Bottom Active Expansion Line */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 h-[2.5px] w-0 group-hover:w-20 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full transition-all duration-300 opacity-0 group-hover:opacity-100"
+                />
               </div>
             );
           })}
@@ -182,7 +335,6 @@ export const AchievementsSection: React.FC = () => {
 
         {/* =========================================================
             PART 2: STRATEGIC PARTNERSHIP & SUSTAINABLE GROWTH
-            (Complete Executive Master Redesign)
             ========================================================= */}
         <div className="mb-10 sm:mb-14">
           {/* Section Header */}
@@ -211,21 +363,27 @@ export const AchievementsSection: React.FC = () => {
               return (
                 <div
                   key={pillar.title}
-                  className="rounded-[28px] sm:rounded-[32px] bg-white border border-[#e2e0d8] hover:border-cyan-400/60 shadow-[0_12px_35px_rgba(0,0,0,0.04)] hover:shadow-[0_22px_50px_rgba(8,145,178,0.1),0_4px_14px_rgba(0,0,0,0.03)] hover:-translate-y-1.5 transition-[transform,box-shadow,border-color] duration-300 p-6 sm:p-8 flex flex-col justify-between group overflow-hidden relative cursor-default"
+                  className="group relative rounded-[22px] sm:rounded-[26px] bg-white hover:bg-gradient-to-b hover:from-white hover:to-cyan-50/20 border border-[#e2e0d8] hover:border-cyan-400 shadow-[0_4px_16px_rgba(0,0,0,0.03)] hover:shadow-[0_22px_48px_rgba(8,145,178,0.15),0_6px_16px_rgba(0,0,0,0.03)] hover:-translate-y-2 transition-all duration-300 p-6 sm:p-8 flex flex-col justify-between overflow-hidden cursor-default select-none"
                 >
                   {/* Top Ambient Sheen Beam */}
                   <div
-                    className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-cyan-500 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                    className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-500 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                     aria-hidden="true"
                   />
 
-                  <div>
+                  {/* Diagonal Luminous Shimmer Sweep */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-750 ease-out bg-gradient-to-r from-transparent via-white/80 to-transparent motion-reduce:hidden"
+                  />
+
+                  <div className="relative z-10">
                     {/* Top: Icon Box & Live Badge */}
                     <div className="flex items-center justify-between gap-2 mb-5">
-                      <div className="w-12 h-12 rounded-2xl bg-cyan-50/90 group-hover:bg-cyan-600 border border-cyan-100 group-hover:border-cyan-600 text-cyan-800 group-hover:text-white flex items-center justify-center shrink-0 shadow-2xs transition-[background-color,border-color,color] duration-300">
-                        <PillarIcon className="w-5 h-5" aria-hidden="true" />
+                      <div className="w-12 h-12 rounded-2xl bg-cyan-50/90 group-hover:bg-cyan-600 border border-cyan-100 group-hover:border-cyan-600 text-cyan-800 group-hover:text-white group-hover:scale-105 group-hover:shadow-[0_4px_16px_rgba(8,145,178,0.35)] flex items-center justify-center shrink-0 shadow-2xs transition-all duration-300">
+                        <PillarIcon className="w-5 h-5 transition-transform duration-300 group-hover:rotate-3" aria-hidden="true" />
                       </div>
-                      <span className="font-mono text-[11px] font-semibold px-2.5 py-1 rounded-full bg-cyan-50 group-hover:bg-cyan-100/90 border border-cyan-200/80 text-cyan-900 shrink-0 transition-colors">
+                      <span className="font-mono text-[11px] font-semibold px-2.5 py-1 rounded-full bg-cyan-50 group-hover:bg-cyan-100/90 border border-cyan-200/80 group-hover:border-cyan-300 text-cyan-900 shrink-0 transition-colors">
                         {pillar.badge}
                       </span>
                     </div>
@@ -243,131 +401,153 @@ export const AchievementsSection: React.FC = () => {
                     {/* Operational Delivery Capabilities Checklist */}
                     <div className="space-y-2.5 pt-4 border-t border-slate-100">
                       {pillar.pills.map((pill) => (
-                        <div key={pill} className="flex items-center gap-2.5 text-xs sm:text-[12.5px] text-slate-800">
-                          <span className="w-1.5 h-1.5 rounded-full bg-cyan-600 group-hover:bg-cyan-500 shrink-0 transition-colors" aria-hidden="true" />
-                          <span className="font-medium">{pill}</span>
+                        <div key={pill} className="flex items-center gap-2.5 text-xs sm:text-[12.5px] text-slate-800 group/pill">
+                          <span className="w-1.5 h-1.5 rounded-full bg-cyan-600 group-hover:bg-cyan-500 group-hover:shadow-[0_0_8px_rgba(6,182,212,0.8)] shrink-0 transition-all" aria-hidden="true" />
+                          <span className="font-medium group-hover:text-slate-950 transition-colors">{pill}</span>
                         </div>
                       ))}
                     </div>
                   </div>
 
                   {/* Micro Trust Guarantee Indicator */}
-                  <div className="pt-4 mt-6 border-t border-slate-100 flex items-center justify-between text-xs">
+                  <div className="relative z-10 pt-4 mt-6 border-t border-slate-100 flex items-center justify-between text-xs">
                     <span className="font-mono text-[11px] text-cyan-800 font-semibold uppercase tracking-wider">
                       Service Guarantee
                     </span>
-                    <span className="font-mono text-[11px] text-slate-400 group-hover:text-slate-600 transition-colors">
+                    <span className="font-mono text-[11px] text-slate-400 group-hover:text-cyan-800 transition-colors font-medium">
                       SLA Committed
                     </span>
                   </div>
+
+                  {/* Bottom Active Expansion Line */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 h-[2.5px] w-0 group-hover:w-20 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full transition-all duration-300 opacity-0 group-hover:opacity-100"
+                  />
                 </div>
               );
             })}
           </div>
 
-          {/* Grand Operations Command Deck (Wide Cinema-Grade Live Telemetry Showcase) */}
-          <div className="relative rounded-[32px] sm:rounded-[40px] bg-slate-950 border border-slate-800/90 hover:border-cyan-500/40 shadow-[0_24px_65px_rgba(15,23,42,0.3)] overflow-hidden group/deck transition-[border-color,box-shadow] duration-300">
+          {/* Grand Operations Command Deck (Wide Cinema-Grade Live Operations Showcase) */}
+          <div className="relative rounded-[24px] sm:rounded-[28px] bg-slate-950 border border-slate-800 hover:border-cyan-500/50 shadow-[0_24px_65px_rgba(15,23,42,0.3)] hover:shadow-[0_24px_70px_rgba(6,182,212,0.18)] overflow-hidden group/deck transition-all duration-300">
+            {/* Top Illuminated Accent Beam */}
+            <div
+              className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-500 to-transparent opacity-0 group-hover/deck:opacity-100 transition-opacity duration-300 z-20"
+              aria-hidden="true"
+            />
+
             <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
               
-              {/* Left Wing (5 Cols): Authentic Operations Photography & Live HUD */}
-              <div className="lg:col-span-5 min-h-[340px] sm:min-h-[420px] lg:min-h-full relative overflow-hidden bg-slate-900 group/img flex flex-col justify-end p-6 sm:p-8">
+              {/* Left Wing (5 Cols): Authentic Operations Photography & Grounded Information */}
+              <div className="lg:col-span-5 min-h-[360px] sm:min-h-[440px] lg:min-h-full relative overflow-hidden bg-slate-900 group/img flex flex-col justify-end p-6 sm:p-8">
                 <Image
                   src="/partner-success/cx-operations-specialists.jpg"
                   alt="Net Bangla Contact Center Specialists Delivering Customer Care"
                   fill
                   loading="lazy"
                   sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover object-center group-hover/deck:scale-[1.03] transition-transform duration-700 ease-out filter brightness-[0.88] contrast-[1.08]"
+                  className="object-cover object-center group-hover/deck:scale-[1.08] transition-transform duration-700 ease-out filter brightness-[0.85] contrast-[1.08] group-hover/deck:brightness-[0.96] group-hover/deck:contrast-[1.12]"
                 />
 
                 {/* Cinematic Vignette Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-slate-950 via-slate-950/40 to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-slate-950 via-slate-950/40 to-transparent pointer-events-none z-[2]" />
 
-                {/* Floating Operational HUD */}
+                {/* Diagonal Luminous Shimmer Light Sweep across photo */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 -translate-x-full group-hover/deck:translate-x-full transition-transform duration-1000 ease-out bg-gradient-to-r from-transparent via-cyan-400/20 to-transparent motion-reduce:hidden z-[3]"
+                />
+
+                {/* Operations Overview Overlay */}
                 <div className="relative z-10 max-w-sm">
-                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-950/85 backdrop-blur-md border border-white/20 text-white text-xs font-semibold mb-3">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true" />
-                    <span>Live Shift &bull; Dhaka Operations Hub</span>
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-950/90 backdrop-blur-md border border-white/20 group-hover/deck:border-cyan-400/60 text-white text-xs font-semibold mb-3 shadow-lg transition-colors duration-300">
+                    <span className="w-2 h-2 rounded-full bg-cyan-400" aria-hidden="true" />
+                    <span>Dhaka Operations Hub</span>
                   </div>
                   <h5 className="font-sans text-xl sm:text-2xl font-bold text-white tracking-tight leading-snug mb-1">
-                    Carrier-Grade Voice &amp; BPO Operations
+                    Dedicated Contact Center Specialists
                   </h5>
                   <p className="font-sans text-xs sm:text-[13px] text-slate-300 leading-relaxed font-normal">
-                    Equipped with E1/SIP trunks, supervisory QA whisper lines, and dedicated supervisor pods.
+                    Trained customer service professionals delivering reliable support across voice, email, and digital channels.
                   </p>
                 </div>
               </div>
 
-              {/* Right Wing (7 Cols): Executive Telemetry & Action Engine */}
+              {/* Right Wing (7 Cols): Grounded Executive Capabilities & Action Engine */}
               <div className="lg:col-span-7 p-6 sm:p-10 lg:p-12 flex flex-col justify-between relative z-10">
                 <div>
-                  {/* Console Header Status Row */}
-                  <div className="flex items-center justify-between gap-3 pb-4 border-b border-slate-800/90 mb-6">
-                    <div className="flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" aria-hidden="true" />
-                      <span className="text-xs font-mono font-semibold tracking-wider text-emerald-400 uppercase">
-                        Active Telemetry Telephony Stream
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-1.5 text-slate-300 text-xs font-mono">
-                      <Radio className="w-3.5 h-3.5 text-cyan-400 shrink-0" aria-hidden="true" />
-                      <span>Dhaka HQ &bull; Tier-1 Carrier Trunks</span>
-                    </div>
+                  {/* Clean Grounded Operations Tag (AI Telephony Jargon Completely Removed) */}
+                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-950/50 border border-cyan-800/40 text-cyan-300 text-xs font-mono font-medium mb-4">
+                    <span className="w-2 h-2 rounded-full bg-cyan-400" aria-hidden="true" />
+                    <span>Enterprise Contact Center &amp; BPO Operations</span>
                   </div>
 
-                  {/* Headline in Command Deck */}
-                  <h4 className="font-sans text-2xl sm:text-3xl font-bold text-white tracking-tight leading-snug mb-3">
-                    Proven SLA Precision &bull; Bank-Grade Execution
+                  {/* Grounded Headline */}
+                  <h4 className="font-sans text-2xl sm:text-3xl font-bold text-white tracking-tight leading-snug mb-2.5">
+                    Operational Excellence &bull; Dedicated Supervision
                   </h4>
                   <p className="font-sans text-sm sm:text-[14.5px] text-slate-300 leading-relaxed font-normal mb-7">
-                    Every inbound inquiry, outbound conversion campaign, and back-office dataset is governed by strict ISO-certified performance benchmarks and real-time supervisory audit trails.
+                    We manage end-to-end customer care and business support operations with dedicated agents, structured quality audits, and clear performance benchmarks.
                   </p>
 
-                  {/* 3 Calibrated Telemetry KPI Docks (Bank-Grade Solid White Ink) */}
-                  <div className="grid grid-cols-3 gap-2 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-slate-900/90 border border-slate-800 mb-8 text-center group-hover/deck:border-slate-700/80 transition-colors duration-200">
-                    <div className="px-1 py-1">
-                      <span className="block font-mono text-[10.5px] sm:text-xs uppercase tracking-wider text-slate-400 font-semibold mb-1.5">
-                        First-Contact
-                      </span>
-                      <span className="block font-sans text-2xl sm:text-3xl font-black text-white tracking-tight leading-none mb-1.5 tabular-nums">
-                        99.8%
-                      </span>
-                      <span className="block text-[11px] sm:text-xs text-slate-400 font-medium">
-                        Resolution SLA
-                      </span>
-                    </div>
+                  {/* 3 Core Operational Capability Cards (Authentic Enterprise Info, Zero AI Numbering) */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-8">
+                    {COMMAND_DECK_INFO.map((card) => {
+                      const Icon = card.icon;
+                      return (
+                        <div
+                          key={card.title}
+                          className="group/kpi relative p-4 sm:p-4.5 rounded-2xl bg-slate-900/90 hover:bg-slate-850 border border-slate-800 hover:border-cyan-500/50 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden cursor-default"
+                        >
+                          {/* Top Accent Beam */}
+                          <div
+                            className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-0 group-hover/kpi:opacity-100 transition-opacity duration-300"
+                            aria-hidden="true"
+                          />
 
-                    <div className="px-1 py-1 border-x border-slate-800">
-                      <span className="block font-mono text-[10.5px] sm:text-xs uppercase tracking-wider text-slate-400 font-semibold mb-1.5">
-                        Queue Speed
-                      </span>
-                      <span className="block font-sans text-2xl sm:text-3xl font-black text-white tracking-tight leading-none mb-1.5 tabular-nums">
-                        &lt; 15s
-                      </span>
-                      <span className="block text-[11px] sm:text-xs text-slate-400 font-medium">
-                        Avg. Response
-                      </span>
-                    </div>
+                          <div>
+                            {/* Top: Icon & Clean Tag */}
+                            <div className="flex items-center justify-between gap-2 mb-3">
+                              <div className="w-8 h-8 rounded-lg bg-cyan-950 border border-cyan-800/60 text-cyan-400 group-hover/kpi:bg-cyan-600 group-hover/kpi:text-white group-hover/kpi:border-cyan-500 transition-all duration-200 flex items-center justify-center shrink-0">
+                                <Icon className="w-4 h-4" aria-hidden="true" />
+                              </div>
+                              <span className="font-mono text-[10px] sm:text-[10.5px] font-semibold px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-slate-300 group-hover/kpi:border-cyan-700/60 group-hover/kpi:text-cyan-300 transition-colors">
+                                {card.tag}
+                              </span>
+                            </div>
 
-                    <div className="px-1 py-1">
-                      <span className="block font-mono text-[10.5px] sm:text-xs uppercase tracking-wider text-slate-400 font-semibold mb-1.5">
-                        Compliance
-                      </span>
-                      <span className="block font-sans text-2xl sm:text-3xl font-black text-white tracking-tight leading-none mb-1.5 tabular-nums">
-                        100%
-                      </span>
-                      <span className="block text-[11px] sm:text-xs text-slate-400 font-medium">
-                        QA &amp; Audit
-                      </span>
-                    </div>
+                            {/* Card Title */}
+                            <h5 className="font-sans text-[15px] font-bold text-white group-hover/kpi:text-cyan-200 transition-colors mb-2.5 leading-snug">
+                              {card.title}
+                            </h5>
+
+                            {/* Bullet Points with Essential Info */}
+                            <ul className="space-y-1.5 text-xs text-slate-300/90 m-0 p-0 list-none">
+                              {card.points.map((pt) => (
+                                <li key={pt} className="flex items-start gap-2 leading-relaxed">
+                                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0 mt-1.5" aria-hidden="true" />
+                                  <span>{pt}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+
+                          {/* Bottom Active Indicator Line */}
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 h-[2px] w-0 group-hover/kpi:w-16 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full transition-all duration-300 opacity-0 group-hover/kpi:opacity-100"
+                          />
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
 
                 {/* Conversion Actions Row & Trust Guarantees */}
                 <div>
                   <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4 mb-6">
-                    {/* Primary Action: Executive Luminous Glass Pill */}
+                    {/* Primary Action: Obsidian/Cyan Precision Button with Pointer Cursor Spotlight */}
                     <button
                       type="button"
                       onClick={(e) =>
@@ -376,28 +556,50 @@ export const AchievementsSection: React.FC = () => {
                           e.currentTarget
                         )
                       }
+                      onPointerMove={handleButtonPointerMove}
                       aria-haspopup="dialog"
-                      className="group/btn relative overflow-hidden inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-cyan-600 hover:bg-cyan-500 text-white font-sans text-sm font-semibold tracking-wide border border-cyan-400/40 shadow-[0_4px_20px_rgba(6,182,212,0.35)] hover:shadow-[0_8px_30px_rgba(6,182,212,0.5)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 transition-[background-color,border-color,box-shadow,transform] duration-200 cursor-pointer whitespace-nowrap"
+                      className="group/btn relative overflow-hidden inline-flex items-center justify-center gap-3 px-6 sm:px-7 py-3.5 rounded-[10px] sm:rounded-[12px] bg-cyan-600 hover:bg-cyan-500 text-white font-sans text-sm font-semibold tracking-wide border border-cyan-400/40 shadow-[0_4px_16px_rgba(6,182,212,0.35)] hover:shadow-[0_12px_32px_rgba(6,182,212,0.55),0_2px_8px_rgba(0,0,0,0.2)] active:scale-[0.98] transition-all duration-300 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 motion-reduce:transition-none"
                     >
                       {/* Slanted Internal Luminous Sheen Beam */}
-                      <div
-                        className="absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-white/30 to-transparent -skew-x-12 -translate-x-full group-hover/btn:translate-x-[250%] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] pointer-events-none"
+                      <span
+                        className="pointer-events-none absolute inset-0 -translate-x-full group-hover/btn:translate-x-full transition-transform duration-750 ease-out bg-gradient-to-r from-transparent via-white/35 to-transparent motion-reduce:hidden"
                         aria-hidden="true"
                       />
+
+                      {/* Cursor Spotlight */}
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 opacity-0 group-hover/btn:opacity-100 transition-opacity duration-200 bg-[radial-gradient(130px_circle_at_var(--mouse-x,50%)_var(--mouse-y,50%),rgba(255,255,255,0.35),transparent_75%)] motion-reduce:hidden"
+                      />
+
                       <span className="relative z-10 font-bold">Explore Strategic BPO Solutions</span>
-                      <ArrowUpRight className="relative z-10 w-4 h-4 text-white group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform duration-200 shrink-0" aria-hidden="true" />
+
+                      {/* Dedicated Arrow Tile */}
+                      <span
+                        aria-hidden="true"
+                        className="relative z-10 w-7 h-7 rounded-[7px] bg-cyan-700/80 group-hover/btn:bg-white group-hover/btn:text-cyan-900 border border-cyan-400/40 group-hover/btn:border-white flex items-center justify-center text-white transition-all duration-200 flex-shrink-0"
+                      >
+                        <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+                      </span>
                     </button>
 
-                    {/* Secondary Action: Direct Phone Hotline Capsule */}
+                    {/* Secondary Action: Direct Phone Hotline Capsule with Hover Spotlight & Gilded Icon Tile */}
                     <a
                       href="tel:+8801970711632"
-                      className="group/tel inline-flex items-center justify-center gap-3 px-5 py-3 rounded-full bg-slate-900 hover:bg-slate-800/90 border border-slate-800 hover:border-cyan-500/50 shadow-2xs hover:shadow-xs active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 transition-[background-color,border-color,box-shadow,transform] duration-200 cursor-pointer"
+                      onPointerMove={handleButtonPointerMove}
+                      className="group/tel relative overflow-hidden inline-flex items-center justify-center gap-3 px-5 py-3 rounded-[10px] sm:rounded-[12px] bg-slate-900 hover:bg-slate-800/90 border border-slate-800 hover:border-cyan-400/60 shadow-2xs hover:shadow-[0_8px_24px_rgba(6,182,212,0.2)] active:scale-[0.98] transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
                       aria-label="Direct line: +88 01970 711632"
                     >
-                      <div className="w-8 h-8 rounded-full bg-cyan-950 border border-cyan-700/60 group-hover/tel:bg-cyan-600 text-cyan-300 group-hover/tel:text-white flex items-center justify-center shrink-0 transition-colors duration-200 shadow-2xs">
+                      {/* Cursor Spotlight */}
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 opacity-0 group-hover/tel:opacity-100 transition-opacity duration-200 bg-[radial-gradient(100px_circle_at_var(--mouse-x,50%)_var(--mouse-y,50%),rgba(6,182,212,0.2),transparent_75%)] motion-reduce:hidden"
+                      />
+
+                      <div className="relative z-10 w-8 h-8 rounded-lg bg-cyan-950 border border-cyan-700/60 group-hover/tel:bg-cyan-500 text-cyan-300 group-hover/tel:text-slate-950 group-hover/tel:border-cyan-400 group-hover/tel:shadow-[0_0_15px_rgba(6,182,212,0.6)] flex items-center justify-center shrink-0 transition-all duration-200 shadow-2xs">
                         <Phone className="w-3.5 h-3.5" aria-hidden="true" />
                       </div>
-                      <div className="text-left">
+                      <div className="relative z-10 text-left">
                         <span className="block font-mono text-[10px] uppercase tracking-wider text-slate-400 font-semibold leading-tight">
                           Call Anytime 24/7
                         </span>
@@ -409,10 +611,10 @@ export const AchievementsSection: React.FC = () => {
                   </div>
 
                   {/* Horizontal Enterprise Guarantees Strip */}
-                  <div className="pt-4 border-t border-slate-800/80 flex flex-wrap items-center gap-y-2 gap-x-4 sm:gap-x-6 text-xs text-slate-400">
+                  <div className="pt-4 border-t border-slate-800 flex flex-wrap items-center gap-y-2 gap-x-4 sm:gap-x-6 text-xs text-slate-400">
                     <div className="flex items-center gap-1.5">
                       <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0" aria-hidden="true" />
-                      <span className="text-slate-300 font-medium">Zero Operational Downtime</span>
+                      <span className="text-slate-300 font-medium">24/7 Operations Continuity</span>
                     </div>
                     <div className="flex items-center gap-1.5">
                       <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0" aria-hidden="true" />

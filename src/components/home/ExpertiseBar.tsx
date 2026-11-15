@@ -29,7 +29,7 @@ export const ExpertiseBar: React.FC = () => {
   return (
     <section
       id="partners-strip"
-      className="relative z-30 -mt-14 sm:-mt-20 lg:-mt-24 pb-8 sm:pb-10 px-3 sm:px-6 lg:px-8"
+      className="relative z-20 w-full px-3 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-8 sm:pb-12 bg-[#faf9f5]"
       aria-label="Collaborative Ecosystem & Technology Affiliations"
     >
       {/* 60fps GPU-Accelerated Marquee Styles with Reduced Motion & Pause Support */}
@@ -63,8 +63,8 @@ export const ExpertiseBar: React.FC = () => {
         }
       `}</style>
 
-      {/* Balanced Elevated Bridge Container */}
-      <div className="max-w-7xl mx-auto rounded-[24px] sm:rounded-[32px] bg-white border border-[#e4e3dd] shadow-[0_18px_50px_rgba(24,24,27,0.1),0_2px_8px_rgba(0,0,0,0.04)] py-5 sm:py-6 px-4 sm:px-8 overflow-hidden relative">
+      {/* Balanced Elevated Partner Container matching navbar & hero geometry */}
+      <div className="mx-auto w-full max-w-[1380px] rounded-[16px] sm:rounded-[24px] lg:rounded-[28px] bg-white border border-[#e4e3dd] shadow-[0_18px_50px_rgba(24,24,27,0.06),0_2px_8px_rgba(0,0,0,0.03)] py-5 sm:py-6 px-4 sm:px-8 overflow-hidden relative">
         {/* Header Bar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 sm:mb-5 px-1">
           <div className="inline-flex items-center gap-2.5">
@@ -79,7 +79,7 @@ export const ExpertiseBar: React.FC = () => {
 
           <div className="flex items-center gap-3">
             <span className="font-sans text-[11.5px] sm:text-[12px] text-slate-500 font-medium hidden md:block">
-              Global Enterprise Network &bull; Verified Delivery
+              Global Enterprise &amp; Technology Ecosystem
             </span>
 
             {/* Accessible Play/Pause Toggle Button (WCAG 2.2.2 Pause, Stop, Hide) */}
@@ -106,7 +106,7 @@ export const ExpertiseBar: React.FC = () => {
         </div>
 
         {/* Marquee Viewport with Edge Masks */}
-        <div className="marquee-container relative w-full overflow-hidden flex py-2">
+        <div className="marquee-container relative w-full overflow-hidden flex py-3 sm:py-4 -my-1">
           {/* Left Gradient Edge Fade */}
           <div
             className="pointer-events-none absolute left-0 top-0 bottom-0 w-16 sm:w-28 bg-gradient-to-r from-white via-white/80 to-transparent z-10"
@@ -126,18 +126,37 @@ export const ExpertiseBar: React.FC = () => {
               {clientLogos.map((logo) => (
                 <div
                   key={`logo-primary-${logo.name}`}
-                  className="group relative h-[72px] sm:h-[80px] w-[124px] sm:w-[144px] p-3 sm:p-3.5 rounded-2xl bg-[#faf9f6] hover:bg-white border border-[#e8e7e1] hover:border-cyan-400/60 shadow-2xs hover:shadow-[0_12px_28px_rgba(8,145,178,0.12),0_2px_8px_rgba(0,0,0,0.04)] hover:-translate-y-1 transition-[transform,background-color,border-color,box-shadow] duration-250 flex items-center justify-center flex-shrink-0 cursor-default"
+                  className="group relative h-[76px] sm:h-[84px] w-[130px] sm:w-[152px] p-3.5 sm:p-4 rounded-2xl bg-white hover:bg-gradient-to-b hover:from-white hover:to-cyan-50/30 border border-slate-200/90 hover:border-cyan-400 shadow-[0_2px_8px_rgba(0,0,0,0.04)] hover:shadow-[0_16px_32px_-4px_rgba(6,182,212,0.22),0_4px_12px_rgba(0,0,0,0.06)] hover:-translate-y-1.5 transition-all duration-300 flex items-center justify-center flex-shrink-0 cursor-pointer overflow-hidden select-none"
                   title={logo.name}
                 >
-                  <div className="relative w-full h-full flex items-center justify-center">
+                  {/* Ambient glowing edge reflection on hover */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-cyan-400/15 via-transparent to-blue-500/10"
+                  />
+
+                  {/* Diagonal luminous shimmer sweep on hover */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-750 ease-out bg-gradient-to-r from-transparent via-white/80 to-transparent motion-reduce:hidden"
+                  />
+
+                  {/* Logo Container with Smooth Grayscale to Color Pop */}
+                  <div className="relative w-full h-full flex items-center justify-center z-10">
                     <Image
                       src={logo.src}
                       alt={logo.alt}
                       fill
                       sizes="160px"
-                      className="object-contain filter grayscale contrast-[0.95] opacity-65 group-hover:grayscale-0 group-hover:contrast-100 group-hover:opacity-100 group-hover:scale-105 transition-[filter,opacity,transform] duration-300 ease-out"
+                      className="object-contain filter grayscale contrast-[0.92] opacity-60 group-hover:grayscale-0 group-hover:contrast-100 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300 ease-out"
                     />
                   </div>
+
+                  {/* Bottom Active Cyan Indicator Line on hover */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 h-[2.5px] w-0 group-hover:w-12 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full transition-all duration-300 opacity-0 group-hover:opacity-100"
+                  />
                 </div>
               ))}
             </div>
@@ -148,17 +167,36 @@ export const ExpertiseBar: React.FC = () => {
                 <div
                   key={`logo-duplicate-${logo.name}-${index}`}
                   tabIndex={-1}
-                  className="group relative h-[72px] sm:h-[80px] w-[124px] sm:w-[144px] p-3 sm:p-3.5 rounded-2xl bg-[#faf9f6] hover:bg-white border border-[#e8e7e1] hover:border-cyan-400/60 shadow-2xs hover:shadow-[0_12px_28px_rgba(8,145,178,0.12),0_2px_8px_rgba(0,0,0,0.04)] hover:-translate-y-1 transition-[transform,background-color,border-color,box-shadow] duration-250 flex items-center justify-center flex-shrink-0 cursor-default"
+                  className="group relative h-[76px] sm:h-[84px] w-[130px] sm:w-[152px] p-3.5 sm:p-4 rounded-2xl bg-white hover:bg-gradient-to-b hover:from-white hover:to-cyan-50/30 border border-slate-200/90 hover:border-cyan-400 shadow-[0_2px_8px_rgba(0,0,0,0.04)] hover:shadow-[0_16px_32px_-4px_rgba(6,182,212,0.22),0_4px_12px_rgba(0,0,0,0.06)] hover:-translate-y-1.5 transition-all duration-300 flex items-center justify-center flex-shrink-0 cursor-pointer overflow-hidden select-none"
                 >
-                  <div className="relative w-full h-full flex items-center justify-center">
+                  {/* Ambient glowing edge reflection on hover */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-cyan-400/15 via-transparent to-blue-500/10"
+                  />
+
+                  {/* Diagonal luminous shimmer sweep on hover */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-750 ease-out bg-gradient-to-r from-transparent via-white/80 to-transparent motion-reduce:hidden"
+                  />
+
+                  {/* Logo Container with Smooth Grayscale to Color Pop */}
+                  <div className="relative w-full h-full flex items-center justify-center z-10">
                     <Image
                       src={logo.src}
                       alt=""
                       fill
                       sizes="160px"
-                      className="object-contain filter grayscale contrast-[0.95] opacity-65 group-hover:grayscale-0 group-hover:contrast-100 group-hover:opacity-100 group-hover:scale-105 transition-[filter,opacity,transform] duration-300 ease-out"
+                      className="object-contain filter grayscale contrast-[0.92] opacity-60 group-hover:grayscale-0 group-hover:contrast-100 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300 ease-out"
                     />
                   </div>
+
+                  {/* Bottom Active Cyan Indicator Line on hover */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 h-[2.5px] w-0 group-hover:w-12 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full transition-all duration-300 opacity-0 group-hover:opacity-100"
+                  />
                 </div>
               ))}
             </div>
