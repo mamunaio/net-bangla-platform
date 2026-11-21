@@ -108,3 +108,10 @@ skills-lock.json
 /PRODUCT.md
 !public/clients/
 !public/reviews/
+
+# Test outputs, logs & temporary scripts
+/test-results/
+/tests/screenshots/
+/public/screenshots/
+/scratch/
+*.log
