@@ -22,7 +22,7 @@ export function Marquee({
     >
       <div className="flex gap-[18px] w-max py-[18px]">
         {children}
-        {children}
+        <div aria-hidden="true" className="mq-copy contents">{children}</div>
       </div>
     </div>
   );

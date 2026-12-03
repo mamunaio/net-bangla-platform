@@ -1,6 +1,4 @@
-"use client";
-
-import React, { useCallback } from "react";
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { siteConfig } from "@/content/site";
 import { bentoCapabilities, BentoCardItem } from "@/content/services";
@@ -30,24 +28,14 @@ function renderBentoViz(vizType: string) {
 }
 
 function BentoCard({ item }: { item: BentoCardItem }) {
-  const handleMouseMove = useCallback(
-    (e: React.MouseEvent<HTMLAnchorElement>) => {
-      const rect = e.currentTarget.getBoundingClientRect();
-      e.currentTarget.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-      e.currentTarget.style.setProperty("--my", `${e.clientY - rect.top}px`);
-    },
-    []
-  );
-
   const spanClass = item.span === "s4" ? "s4" : "s2";
   const hotClass = item.isFeaturedGradient ? "hot" : "";
 
   return (
     <Link
-      href="#contact"
-      onMouseMove={handleMouseMove}
+      href={item.href}
       className={`bc gl ${spanClass} ${hotClass}`}
-      style={{ "--c": item.color } as React.CSSProperties}
+      style={{ "--c": item.color } as CSSProperties}
     >
       {renderBentoViz(item.vizType)}
       <h3 className="display">{item.title}</h3>

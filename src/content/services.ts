@@ -37,6 +37,27 @@ export interface ServiceDivisionFull {
   services: ServiceSubItem[];
 }
 
+export const inboundCallServicePath = "/services/contact-center/inbound-call-service";
+
+export const outboundCallServicePath = "/services/contact-center/outbound-call-service";
+
+export const liveChatEmailServicePath = "/services/contact-center/live-chat-and-email-support";
+
+export const multilingualSupportServicePath = "/services/contact-center/multilingual-support-options";
+
+export const contactCenterSoftwarePath = "/services/contact-center/contact-center-software";
+
+export const webResearchServicePath = "/services/lead-generation/web-research";
+
+export const emailListBuildingServicePath = "/services/lead-generation/email-list-building";
+
+export function getServicePagePath(divisionSlug: string, serviceSlug: string): string | undefined {
+  const division = getDivisionBySlug(divisionSlug);
+  return division?.services.some(({ slug }) => slug === serviceSlug)
+    ? `/services/${divisionSlug}/${serviceSlug}`
+    : undefined;
+}
+
 export const divisionsData: ServiceDivisionFull[] = [
   {
     id: "contact-center",
@@ -46,13 +67,13 @@ export const divisionsData: ServiceDivisionFull[] = [
     color: "#5b7bff",
     heroHighlight: "omnichannel customer care",
     description:
-      "Global contact center solutions with 24/7 bilingual and multilingual support, BTRC licensed infrastructure, and dedicated supervisory teams.",
+      "Support customers across phone, live chat, and email with a contact center team built around your workflows, language needs, and operating hours.",
     vizType: "waves",
     workflow: [
-      { step: "01", title: "Discover & Scope", description: "Audit call drivers, SLA baselines, peak volume curves, and CRM routing logic." },
-      { step: "02", title: "Playbook Onboarding", description: "Train dedicated agents on your product guidelines, brand voice, and escalation protocols." },
-      { step: "03", title: "24/7 Operations", description: "Deploy redundant shift teams in Dhaka with real-time QA supervision and CSAT monitoring." },
-      { step: "04", title: "Review & Optimize", description: "Weekly executive telemetry reports with FCR, AHT, and customer sentiment analytics." },
+      { step: "01", title: "Understand your needs", description: "Review why customers reach out, when demand peaks, and how requests move through your CRM." },
+      { step: "02", title: "Prepare the team", description: "Train agents on your products, brand voice, and how to escalate requests." },
+      { step: "03", title: "Run daily operations", description: "Handle enquiries on the agreed channels and shifts, with supervisors monitoring quality and customer satisfaction." },
+      { step: "04", title: "Review performance", description: "Review resolution rates, handling times, and customer feedback to identify improvements." },
     ],
     engagementModels: [
       { title: "Dedicated Pods", description: "Full-time dedicated agents operating exclusively for your enterprise account.", bestFor: "High-volume brands and 24/7 customer support." },
@@ -160,7 +181,7 @@ export const divisionsData: ServiceDivisionFull[] = [
     color: "#2ee6c5",
     heroHighlight: "data-driven pipeline growth",
     description:
-      "B2B and B2C sales intelligence combining proprietary web research, verified decision-maker lists, targeted outreach, and AI-powered lead scoring.",
+      "Reach business buyers and consumers with audience research, verified contact lists, and targeted outreach. We tailor the campaign and CRM handoff to your goals.",
     vizType: "funnel",
     workflow: [
       { step: "01", title: "ICP Definition", description: "Map target company attributes, employee tiers, technographics, and buying committee titles." },
@@ -222,14 +243,14 @@ export const divisionsData: ServiceDivisionFull[] = [
       {
         slug: "email-marketing",
         title: "Email marketing",
-        tagline: "Cold outreach and nurture campaigns designed for high reply rates.",
+        tagline: "Plan, send, and measure targeted email campaigns throughout the customer journey.",
         overview:
-          "End-to-end cold email infrastructure, domain warmup, persuasive copywriting, and sequence management that turns cold prospects into active pipeline.",
+          "We help you prepare email campaigns, organize subscriber segments, and review delivery and engagement after each send.",
         deliverables: [
-          "Secondary sending domain setup with SPF, DKIM, and DMARC enforcement",
-          "Automated mailbox warmup and sender reputation protection",
+          "Review of sending domain setup and email authentication",
+          "Delivery, bounce, and unsubscribe reporting",
           "Personalized multi-touch copy variations with A/B subject testing",
-          "Positive reply triage and instant handoff to your internal closers",
+          "Reply triage and agreed handoff to your team",
         ],
         whoItIsFor: ["B2B technology providers", "Corporate services firms", "Digital marketing agencies"],
         relatedServices: ["email-list-building", "crm-cx"],
@@ -239,7 +260,7 @@ export const divisionsData: ServiceDivisionFull[] = [
         title: "Content management",
         tagline: "Sales collateral, landing page updates, and asset governance.",
         overview:
-          "Keep your digital catalog, case studies, and sales assets up to date across Webflow, WordPress, Shopify, and enterprise CMS environments.",
+          "Plan, create, and maintain blog posts, multimedia, product pages, and sales assets in your content management system.",
         deliverables: [
           "Product catalog population and technical spec updates",
           "Blog and case study publishing with SEO formatting compliance",
@@ -252,14 +273,14 @@ export const divisionsData: ServiceDivisionFull[] = [
       {
         slug: "crm-cx",
         title: "CRM / CX",
-        tagline: "Clean pipeline management, lead routing, and customer lifecycle automation.",
+        tagline: "Manage customer relationships across sales and support with organized records, communication workflows, and feedback.",
         overview:
-          "Prevent valuable leads from falling through the cracks. We manage data hygiene, pipeline stages, automated reminders, and lifecycle marketing flows.",
+          "We organize CRM data, configure lead and enquiry routing, and help teams track customer feedback alongside pipeline activity.",
         deliverables: [
           "CRM deduplication, contact enrichment, and pipeline audits",
           "Automated lead scoring, territory routing, and assignment rules",
           "Customer lifecycle nurture email setup and automated follow-ups",
-          "Sales activity dashboard creation and conversion rate tracking",
+          "Dashboards for sales activity, conversions, and customer feedback",
         ],
         whoItIsFor: ["Sales teams with messy databases", "Fast-growing venture-backed startups", "Enterprises merging CRM systems"],
         relatedServices: ["email-marketing", "ai-based-lead-gen"],
@@ -289,7 +310,7 @@ export const divisionsData: ServiceDivisionFull[] = [
     color: "#a58bff",
     heroHighlight: "organic search authority",
     description:
-      "Enterprise search optimization addressing technical Core Web Vitals, programmatic content architectures, authoritative link acquisition, and AI answer engine visibility.",
+      "Improve how people find your site through technical SEO, keyword research, on-page improvements, and better visibility in search, video, and AI answers.",
     vizType: "growth",
     workflow: [
       { step: "01", title: "Comprehensive Audit", description: "Scan crawl efficiency, indexation bloat, render bottlenecks, and schema gaps." },
@@ -418,7 +439,7 @@ export const divisionsData: ServiceDivisionFull[] = [
     color: "#ffb54d",
     heroHighlight: "performance-first growth",
     description:
-      "Integrated performance marketing, enterprise social media, multi-channel ad management, audience segmentation, and attribution analytics focused on measurable ROI.",
+      "Plan and manage digital campaigns across social media, content, and paid advertising. Use audience research and performance reporting to see what is working.",
     vizType: "orbits",
     workflow: [
       { step: "01", title: "Audience & Unit Economics", description: "Calculate target CAC, LTV thresholds, and define high-converting buyer cohorts." },
@@ -519,6 +540,19 @@ export const divisionsData: ServiceDivisionFull[] = [
         relatedServices: ["digital-marketing-solution", "comprehensive-analytics"],
       },
       {
+        slug: "digital-messaging-sms",
+        title: "Digital Messaging SMS",
+        tagline: "Send timely text messages for customer updates, reminders, and opted-in campaigns.",
+        overview: "Plan how SMS fits into your customer workflows, from order and billing notifications to appointment reminders and promotional updates.",
+        deliverables: [
+          "Message templates and a send schedule",
+          "Recipient lists with consent and opt-out handling",
+          "Delivery status and campaign reporting",
+        ],
+        whoItIsFor: ["Customer service teams", "Marketing teams with opted-in audiences", "Businesses sending billing or appointment reminders"],
+        relatedServices: ["audience-research-segmentation", "comprehensive-analytics"],
+      },
+      {
         slug: "comprehensive-analytics",
         title: "Comprehensive analytics",
         tagline: "Full-funnel attribution dashboards that replace guesswork with certainty.",
@@ -543,7 +577,7 @@ export const divisionsData: ServiceDivisionFull[] = [
     color: "#ff6f9f",
     heroHighlight: "operational excellence",
     description:
-      "Enterprise data processing, Business Intelligence consulting, high-volume transactional data entry, business reporting, and finance & accounting (F&A) operations.",
+      "Keep back-office work moving with data entry and processing, reporting and dashboards, and finance and accounting support.",
     vizType: "grid",
     workflow: [
       { step: "01", title: "Workflow Standardization", description: "Map operational steps, exception cases, security boundaries, and SLA thresholds." },
@@ -622,12 +656,12 @@ export const divisionsData: ServiceDivisionFull[] = [
         title: "Data entry",
         tagline: "Fast, double-verified manual and digitized record processing.",
         overview:
-          "Eliminate data backlogs with our 24/7 dedicated data entry teams. We process invoices, medical claims, customer applications, and real estate catalogs with 99.85%+ accuracy.",
+          "Process invoices, applications, claims, and catalog records using manual entry or document conversion, with validation tailored to the workflow.",
         deliverables: [
-          "Dual-operator entry protocol guaranteeing extreme accuracy thresholds",
-          "Rapid turnaround SLAs (sub-4 hour batch turnaround available)",
+          "Review checks for completeness, formatting, and accuracy",
+          "Batch sizes and delivery schedules agreed during scoping",
           "Direct entry into your proprietary ERP, CRM, or cloud database",
-          "Stringent clean-desk security and NDA compliance on every workstation",
+          "Document handling and access requirements agreed during scoping",
         ],
         whoItIsFor: ["Healthcare networks with patient records", "Legal and insurance claims processing", "Real estate directories"],
         relatedServices: ["data-processing", "finance-accounting"],
@@ -652,7 +686,7 @@ export const divisionsData: ServiceDivisionFull[] = [
         title: "Finance & accounting (F&A)",
         tagline: "Dependable general ledger, accounts payable/receivable, and payroll.",
         overview:
-          "Scale your financial back office without high overhead. Our accounting teams handle book closing, bank reconciliation, invoice reconciliation, and payroll processing in strict compliance with GAAP/IFRS.",
+          "Get support for bookkeeping, closing, invoice reconciliation, payroll inputs, and financial reporting under the procedures agreed with your finance team.",
         deliverables: [
           "Daily bookkeeping, journal entries, and bank account reconciliations",
           "Accounts Payable (AP) matching, three-way invoice verification, and payment prep",
@@ -686,6 +720,7 @@ export function getServiceBySlug(
 
 export interface BentoCardItem {
   id: string;
+  href: string;
   title: string;
   description: string;
   tags: string[];
@@ -707,7 +742,7 @@ export const megaMenuData = {
     title: d.title,
     color: d.color,
     description: d.description,
-    services: d.services.map((s) => s.title),
+    services: d.services.map(({ slug, title }) => ({ slug, title })),
     vizType: d.vizType,
   })),
 };
@@ -715,6 +750,7 @@ export const megaMenuData = {
 export const bentoCapabilities: BentoCardItem[] = [
   {
     id: "contact-center-cx",
+    href: "/services/contact-center",
     title: "Contact Center & CX",
     description: "Omnichannel customer care, inbound and outbound support.",
     tags: ["Voice", "Chat", "CRM"],
@@ -724,6 +760,7 @@ export const bentoCapabilities: BentoCardItem[] = [
   },
   {
     id: "finance-accounting",
+    href: "/services/data-back-office/finance-accounting",
     title: "Finance & Accounting",
     description: "Accurate back-office support for everyday financial operations.",
     tags: ["Accounts", "Payroll", "Reconciliation"],
@@ -733,6 +770,7 @@ export const bentoCapabilities: BentoCardItem[] = [
   },
   {
     id: "ai-data-intelligence",
+    href: "/ai-automation",
     title: "AI & Data Intelligence",
     description: "Analytics, automation and connected workflows.",
     tags: ["BI", "Automation", "Data"],
@@ -743,6 +781,7 @@ export const bentoCapabilities: BentoCardItem[] = [
   },
   {
     id: "software-cloud",
+    href: "/ai-automation#automation-solutions",
     title: "Software & Cloud",
     description: "Digital platforms and infrastructure built around your operations.",
     tags: ["Applications", "Cloud", "Integrations"],

@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
-import { divisionsData, getDivisionBySlug } from "@/content/services";
+import { notFound } from "next/navigation";
+
+import { divisionsData, getDivisionBySlug, getServicePagePath } from "@/content/services";
+import { EnquiryForm } from "@/app/about/enquiry-form";
+import { LogoMarquee } from "@/components/home/LogoMarquee";
 import { PageHero } from "@/components/ui/PageHero";
 import { ContactWaves } from "@/components/viz/ContactWaves";
 import { LeadFunnel } from "@/components/viz/LeadFunnel";
@@ -11,7 +15,52 @@ import { DataGrid } from "@/components/viz/DataGrid";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { Reveal } from "@/components/ui/Reveal";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
-import { CtaBand } from "@/components/ui/CtaBand";
+import { Button } from "@/components/ui/Button";
+import { siteConfig } from "@/content/site";
+
+import { ServiceDetailsSection } from "./service-details-section";
+import "./service-details.css";
+
+const contactCenterPhoto = "/partner-success/contact-center-agents.webp";
+const contactCenterPhotoAlt = "Two support agents wearing headsets at their desks";
+
+const leadPhoto = { url: "/why-choose-us/team-collaboration.jpg", width: 2400, height: 1600, alt: "Two colleagues high-fiving during a meeting" };
+
+const platformLogos: Record<string, string> = {
+  "Apollo.io": "apollo",
+  "LinkedIn Sales Navigator": "linkedin",
+  ZoomInfo: "zoominfo",
+  Clay: "clay",
+  "HubSpot CRM": "hubspot",
+  "Instantly.ai": "instantly",
+  Zendesk: "zendesk",
+  Freshdesk: "freshdesk",
+  "Genesys Cloud": "genesys",
+  "Twilio Flex": "twilio",
+  Intercom: "intercom",
+  "Salesforce Service Cloud": "salesforce",
+  Ahrefs: "ahrefs",
+  SEMrush: "semrush",
+  "Screaming Frog": "screamingfrog",
+  "Google Search Console": "searchconsole",
+  SurferSEO: "surfer",
+  Sitebulb: "sitebulb",
+  "Google Ads": "googleads",
+  "Meta Ads Manager": "meta",
+  "LinkedIn Campaign Manager": "linkedin-campaign",
+  HubSpot: "hubspot",
+  "Triple Whale": "triplewhale",
+  GA4: "analytics",
+  "Power BI": "powerbi",
+  Tableau: "tableau",
+  QuickBooks: "quickbooks",
+  Xero: "xero",
+  NetSuite: "netsuite",
+  "Excel Advanced VBA": "excel",
+  Alteryx: "alteryx",
+};
+
+export const instant = false;
 
 export async function generateStaticParams() {
   return divisionsData.map((d) => ({
@@ -28,29 +77,36 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const division = getDivisionBySlug(divisionSlug);
   if (!division) return {};
 
+  const name = division.slug === "contact-center" ? "Contact Center" : division.title;
+  const isLeadGeneration = division.slug === "lead-generation";
+  const title = isLeadGeneration ? "B2B & B2C Lead Generation | Net Bangla Ltd" : `${name} Services | Net Bangla Ltd`;
+  const description = division.description;
+  const url = `/services/${division.slug}`;
+  const images = division.slug === "contact-center"
+    ? [{ url: contactCenterPhoto, width: 640, height: 960, alt: contactCenterPhotoAlt }]
+    : isLeadGeneration ? [leadPhoto] : undefined;
+
   return {
-    title: `${division.title} Services | Net Bangla Ltd`,
-    description: division.description,
-    openGraph: {
-      title: `${division.title} Solutions | Net Bangla Ltd`,
-      description: division.tagline,
-      url: `https://netbanglaltd.com/services/${division.slug}`,
-    },
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { title, description, url, type: "website", siteName: siteConfig.name, images },
+    twitter: { card: images ? "summary_large_image" : "summary", title, description, images },
   };
 }
 
 function renderHeroViz(vizType: string) {
   switch (vizType) {
     case "waves":
-      return <ContactWaves className="w-[280px] h-[180px]" />;
+      return <ContactWaves className="division-diagram" />;
     case "funnel":
-      return <LeadFunnel className="w-[280px] h-[180px]" />;
+      return <LeadFunnel className="division-diagram" />;
     case "growth":
-      return <SeoGrowth className="w-[280px] h-[180px]" />;
+      return <SeoGrowth className="division-diagram" />;
     case "orbits":
-      return <MarketingOrbits className="w-[280px] h-[180px]" />;
+      return <MarketingOrbits className="division-diagram" />;
     case "grid":
-      return <DataGrid className="w-[280px] h-[180px]" />;
+      return <DataGrid className="division-diagram" />;
     default:
       return null;
   }
@@ -63,6 +119,12 @@ export default async function DivisionPage({ params }: PageProps) {
   if (!division) {
     notFound();
   }
+
+  const isContactCenter = division.slug === "contact-center";
+  const isLeadGeneration = division.slug === "lead-generation";
+  const hasHeroPhoto = isContactCenter || isLeadGeneration;
+  const enquiryId = `${division.slug}-enquiry`;
+  const phoneHref = 'tel:' + siteConfig.phone.replace(/[^\d+]/g, "").replace(/^\+8800/, "+880");
 
   // Division Service JSON-LD Schema
   const jsonLd = {
@@ -90,7 +152,7 @@ export default async function DivisionPage({ params }: PageProps) {
   };
 
   return (
-    <main id={`division-${division.slug}`}>
+    <main className="services-division" id={`division-${division.slug}`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -98,105 +160,102 @@ export default async function DivisionPage({ params }: PageProps) {
 
       {/* 1. Division Hero */}
       <PageHero
-        badge={`${division.title} Division`}
-        badgeColor={division.color}
-        titlePrefix="Specialized"
-        titleHighlight={division.heroHighlight}
+        titlePrefix={isLeadGeneration ? "B2B & B2C" : isContactCenter ? "Contact Center" : division.title}
+        titleHighlight={isLeadGeneration ? "Lead Generation" : "services"}
         description={division.description}
         breadcrumbs={[
           { label: "Services", href: "/services" },
           { label: division.title },
         ]}
-        primaryCta={{ label: "Request team proposal ↗", href: "/sales-enquiry" }}
-        secondaryCta={{ label: "Download profile", href: "/business-profile" }}
-        visual={
+        primaryCta={{ label: "Explore services", href: "#division-services" }}
+        secondaryCta={{ label: "Discuss your requirements", href: isContactCenter ? "/about#about-enquiry" : `#${enquiryId}` }}
+        visual={hasHeroPhoto ? (
+          <div className="division-visual division-photo hover-media relative aspect-[4/3] overflow-hidden rounded-[30px] border border-[#8a9cff40] bg-[#0b1028]">
+            <Image
+              src={isLeadGeneration ? leadPhoto.url : contactCenterPhoto}
+              alt={isLeadGeneration ? leadPhoto.alt : contactCenterPhotoAlt}
+              fill
+              preload
+              sizes="(min-width: 1024px) 480px, (min-width: 528px) 480px, 92vw"
+              className={isLeadGeneration ? "object-cover" : "object-cover object-[center_60%]"}
+            />
+          </div>
+        ) : (
           <div
-            className="p-8 rounded-[30px] border border-[var(--line)] bg-[#070d26]/80 backdrop-blur-[12px]"
+            className="division-visual rounded-[30px] border border-[#8a9cff40] bg-gradient-to-br from-[#18234f] to-[#0b1028]" aria-hidden="true"
             style={{ color: division.color }}
           >
             {renderHeroViz(division.vizType)}
           </div>
-        }
+        )}
         accentColor={division.color}
       />
 
+      {!isContactCenter && <LogoMarquee stationary />}
+
       {/* 2. What Is Included: Ruled Rows */}
-      <section className="py-20 md:py-28 border-t border-[var(--line)]">
+      <ServiceDetailsSection>
         <div className="w">
           <Reveal>
-            <div className="mb-14">
-              <span
-                className="text-xs uppercase tracking-wider font-semibold mb-3 block"
-                style={{ color: division.color }}
-              >
-                Division Scope
-              </span>
-              <h2 className="t2 display text-3xl md:text-5xl font-extrabold text-white tracking-[-0.04em]">
-                What is included in this division
+            <div className="division-heading">
+              <h2 className="t2 display">
+                Included services
               </h2>
             </div>
           </Reveal>
 
-          <div className="divide-y divide-[var(--line)] border-y border-[var(--line)]">
-            {division.services.map((service, index) => (
-              <Reveal key={service.slug}>
-                <Link
-                  href={`/services/${division.slug}/${service.slug}`}
-                  className="py-8 md:py-10 flex flex-col md:flex-row md:items-center justify-between gap-6 group hover:px-4 transition-all duration-300"
-                >
-                  <div className="flex items-start md:items-center gap-6">
-                    <span className="font-mono text-sm text-[var(--muted)] pt-1 md:pt-0">
-                      0{index + 1}
-                    </span>
-                    <div>
-                      <h3 className="display text-2xl md:text-3xl font-bold text-white group-hover:text-[#4d6bff] transition-colors mb-2">
-                        {service.title}
-                      </h3>
-                      <p className="text-[var(--muted)] text-base max-w-2xl leading-relaxed">
+          <div className="grid gap-3">
+            {division.services.map((service) => {
+              const servicePage = getServicePagePath(division.slug, service.slug);
+              return (
+                <Reveal key={service.slug}>
+                  <details id={service.slug} className="division-service hover-panel scroll-mt-28 rounded-[22px] border border-[var(--line)] bg-white/[0.04]">
+                    <summary className="division-summary cursor-pointer rounded-[20px] px-4 py-4 text-lg font-bold text-white marker:text-[#9bb7ff] hover:text-[#c5d2ff] sm:px-6 sm:text-xl">
+                      <span>{service.title}</span>
+                      <span className="mt-1 block text-sm font-normal leading-relaxed text-[#b5c0e2]">
                         {service.tagline}
-                      </p>
+                      </span>
+                    </summary>
+                    <div className="border-t border-[var(--line)] px-4 py-5 sm:px-6">
+                      <p className="text-base leading-relaxed text-[#dce4ff]">{service.overview}</p>
+                      <h4 className="display mb-2 mt-5 text-lg font-bold">Deliverables</h4>
+                      <ul className="list-disc space-y-2 pl-5 text-[#b5c0e2]">
+                        {service.deliverables.map((deliverable) => <li key={deliverable}>{deliverable}</li>)}
+                      </ul>
+                      {servicePage && (
+                        <Link href={servicePage} className="mt-4 inline-flex min-h-8 items-center font-semibold text-[#bbcbff] underline">
+                          Explore {service.title} ↗
+                        </Link>
+                      )}
                     </div>
-                  </div>
-
-                  <div className="flex items-center gap-4 flex-none">
-                    <span className="text-xs font-semibold px-3 py-1.5 rounded-full border border-[rgba(255,255,255,0.12)] text-[#cfd8f5] group-hover:border-white transition-colors">
-                      Explore deliverables
-                    </span>
-                    <span
-                      className="w-10 h-10 rounded-full flex items-center justify-center bg-[rgba(255,255,255,0.06)] text-white group-hover:rotate-45 transition-transform duration-300"
-                      style={{ color: division.color }}
-                    >
-                      ↗
-                    </span>
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
+                  </details>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
-      </section>
+      </ServiceDetailsSection>
 
       {/* 3. How We Work: 4-Step Operating Sequence */}
-      <section className="py-20 md:py-28 border-t border-[var(--line)]">
+      <section className="services-section border-t border-[var(--line)]">
         <div className="w">
           <Reveal>
-            <div className="mb-14">
-              <span
-                className="text-xs uppercase tracking-wider font-semibold mb-3 block"
-                style={{ color: division.color }}
-              >
-                Delivery Methodology
-              </span>
-              <h2 className="t2 display text-3xl md:text-5xl font-extrabold text-white tracking-[-0.04em]">
+            <div className="division-heading">
+              <h2 className="t2 display">
                 How we work with your team
               </h2>
+              {isContactCenter && (
+                <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#b5c0e2]">
+                  We work with your team to understand what customers need, agree how to handle and escalate requests, and use feedback to improve service over time.
+                </p>
+              )}
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {division.workflow.map((w) => (
               <Reveal key={w.step}>
-                <GlassCard className="p-8 h-full flex flex-col justify-between border-[rgba(255,255,255,0.08)]">
+                <GlassCard className="hover-panel h-full p-5 sm:p-6">
                   <div>
                     <span
                       className="font-mono text-xs font-bold px-2.5 py-1 rounded-md mb-6 inline-block"
@@ -210,7 +269,7 @@ export default async function DivisionPage({ params }: PageProps) {
                     <h3 className="display text-xl font-bold text-white mb-3">
                       {w.title}
                     </h3>
-                    <p className="text-sm text-[var(--muted)] leading-relaxed">
+                    <p className="text-base text-[#b5c0e2] leading-relaxed">
                       {w.description}
                     </p>
                   </div>
@@ -222,31 +281,25 @@ export default async function DivisionPage({ params }: PageProps) {
       </section>
 
       {/* 4. Engagement Models */}
-      <section className="py-20 md:py-28 border-t border-[var(--line)]">
+      <section className="services-section border-t border-[var(--line)]">
         <div className="w">
           <Reveal>
-            <div className="mb-14">
-              <span
-                className="text-xs uppercase tracking-wider font-semibold mb-3 block"
-                style={{ color: division.color }}
-              >
-                Flexible Contracting
-              </span>
-              <h2 className="t2 display text-3xl md:text-5xl font-extrabold text-white tracking-[-0.04em]">
-                Engagement models built for flexibility
+            <div className="division-heading">
+              <h2 className="t2 display">
+                Engagement models
               </h2>
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {division.engagementModels.map((m) => (
               <Reveal key={m.title}>
-                <GlassCard className="p-8 h-full flex flex-col justify-between hover:border-[var(--line)] transition-all">
+                <GlassCard className="hover-panel flex h-full flex-col justify-between p-5 sm:p-6">
                   <div>
                     <h3 className="display text-2xl font-bold text-white mb-3">
                       {m.title}
                     </h3>
-                    <p className="text-sm text-[var(--muted)] leading-relaxed mb-6">
+                    <p className="text-base text-[#b5c0e2] leading-relaxed mb-6">
                       {m.description}
                     </p>
                   </div>
@@ -262,10 +315,10 @@ export default async function DivisionPage({ params }: PageProps) {
       </section>
 
       {/* 5. Tools & Technology Stack */}
-      <section className="py-16 border-t border-[var(--line)]">
+      <section className="services-section border-t border-[var(--line)]">
         <div className="w">
           <Reveal>
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
+            <div className="grid gap-5 lg:grid-cols-[1fr_1.5fr] lg:items-center">
               <div>
                 <span className="text-xs uppercase tracking-wider font-semibold text-[var(--muted)] mb-1 block">
                   Tooling &amp; Infrastructure
@@ -275,14 +328,23 @@ export default async function DivisionPage({ params }: PageProps) {
                 </h3>
               </div>
               <div className="flex flex-wrap gap-2.5">
-                {division.tools.map((tool) => (
-                  <span
-                    key={tool}
-                    className="px-4 py-2 rounded-full border border-[var(--line)] bg-[rgba(255,255,255,0.03)] text-sm font-medium text-[#cfd8f5]"
-                  >
-                    {tool}
-                  </span>
-                ))}
+                {division.tools.map((tool) => {
+                  const logo = platformLogos[tool];
+
+                  return (
+                    <span
+                      key={tool}
+                      className="inline-flex max-w-full items-center gap-2 rounded-full border border-[var(--line)] bg-white/[0.03] px-4 py-2 text-sm font-medium text-[#dce4ff]"
+                    >
+                      {logo && (
+                        <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-white">
+                          <Image src={"/platform-logos/" + logo + ".png"} alt="" width={18} height={18} className="object-contain" />
+                        </span>
+                      )}
+                      {tool}
+                    </span>
+                  );
+                })}
               </div>
             </div>
           </Reveal>
@@ -290,17 +352,11 @@ export default async function DivisionPage({ params }: PageProps) {
       </section>
 
       {/* 6. FAQ Accordion */}
-      <section className="py-20 md:py-28 border-t border-[var(--line)]">
-        <div className="w max-w-4xl">
+      <section className="services-section division-faq border-t border-[var(--line)]">
+        <div className="w">
           <Reveal>
-            <div className="mb-14 text-center">
-              <span
-                className="text-xs uppercase tracking-wider font-semibold mb-3 block"
-                style={{ color: division.color }}
-              >
-                Direct Answers
-              </span>
-              <h2 className="t2 display text-3xl md:text-5xl font-extrabold text-white tracking-[-0.04em]">
+            <div className="division-heading">
+              <h2 className="t2 display">
                 Frequently asked questions
               </h2>
             </div>
@@ -312,13 +368,38 @@ export default async function DivisionPage({ params }: PageProps) {
         </div>
       </section>
 
-      {/* 7. Next Step CTA */}
-      <CtaBand
-        title={`Scale your ${division.title} operations.`}
-        description={`Contact our managing team to configure SLA targets, agent requirements, and pilot onboarding for ${division.title}.`}
-        primaryCta={{ label: "Request custom proposal ↗", href: "/sales-enquiry" }}
-        secondaryCta={{ label: "Schedule exploratory call", href: "/contact" }}
-      />
+      {!isContactCenter ? (
+        <section id={enquiryId} className="services-section scroll-mt-24 border-t border-[var(--line)]" aria-labelledby={`${enquiryId}-title`}>
+          <div className="w grid items-start gap-6 lg:grid-cols-2 lg:gap-10">
+            <div className="min-w-0">
+              <h2 id={`${enquiryId}-title`} className="t2 display">Get a <span>{division.title} proposal.</span></h2>
+              <p className="mb-6 mt-4 max-w-lg leading-relaxed text-[#dce4ff]">
+                Share your goals and the work you need help with so we can discuss a proposal.
+              </p>
+              <Button href={phoneHref} variant="ghost">Call {siteConfig.phone}</Button>
+            </div>
+            <GlassCard className="min-w-0 p-5 sm:p-8">
+              <EnquiryForm email={siteConfig.email} />
+            </GlassCard>
+          </div>
+        </section>
+      ) : (
+        <section className="w services-section" aria-labelledby="division-enquiry">
+          <div className="rounded-[30px] border border-[#8199ff4d] bg-gradient-to-br from-[#202c68] to-[#0c1437] p-6 sm:p-9 lg:p-12">
+            <h2 id="division-enquiry" className="t2 display">Tell us <span>what you need.</span></h2>
+            <p className="mb-6 mt-4 text-base text-[#dce4ff]">Share your requirements so we can put together a proposal.</p>
+            <div className="flex flex-wrap gap-3">
+              <Button href="/about#about-enquiry" variant="white">Request a proposal</Button>
+              <Button href={siteConfig.header.cta.href} variant="ghost">Download business profile</Button>
+              {isContactCenter && (
+                <a href={phoneHref} className="inline-flex min-h-11 items-center px-3 text-sm font-semibold text-[#dce4ff] hover:underline">
+                  Call {siteConfig.phone}
+                </a>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
     </main>
   );
 }

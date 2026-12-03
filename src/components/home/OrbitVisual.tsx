@@ -89,7 +89,7 @@ export const OrbitVisual = forwardRef<HTMLDivElement, OrbitVisualProps>(
         {orbitNodes.map((node) => (
           <div
             key={node.label}
-            className="nd"
+            className={`nd ${Number.parseInt(node.x, 10) > 50 ? "nd-right" : ""}`}
             style={
               {
                 "--x": node.x,

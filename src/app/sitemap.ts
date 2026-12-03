@@ -1,39 +1,17 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import { divisionsData, getServicePagePath } from "@/content/services";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://netbanglaltd.com";
-  const lastModified = new Date();
+  const paths = ["", "/about", "/services", "/ai-automation", "/success-stories", "/sales-enquiry", "/technology-partners", "/contact", "/our-certification", "/privacy-policy", "/data-security", "/faq", "/company-business-profile"];
 
-  return [
-    {
-      url: baseUrl,
-      lastModified,
-      changeFrequency: "weekly",
-      priority: 1.0,
-    },
-    {
-      url: `${baseUrl}/#about`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/#expertise`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/#trust`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/#contact`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-  ];
+  for (const division of divisionsData) {
+    paths.push(`/services/${division.slug}`);
+    for (const service of division.services) {
+      const path = getServicePagePath(division.slug, service.slug);
+      if (path) paths.push(path);
+    }
+  }
+
+  return paths.map((path) => ({ url: `${baseUrl}${path}` }));
 }

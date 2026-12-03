@@ -13,13 +13,13 @@ export function ContactCta() {
     message: "",
     honeypot: "", // Bot prevention honeypot
   });
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isDraftReady, setIsDraftReady] = useState(false);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     // Bot check
-    if (formData.honeypot) return;
-    setIsSubmitted(true);
+    if (formData.honeypot || !formData.name.trim()) return;
+    setIsDraftReady(true);
   };
 
   const handleReset = () => {
@@ -30,7 +30,7 @@ export function ContactCta() {
       message: "",
       honeypot: "",
     });
-    setIsSubmitted(false);
+    setIsDraftReady(false);
   };
 
   return (
@@ -48,16 +48,14 @@ export function ContactCta() {
             </div>
 
             {/* Right Column: Accessible Form or Confirmation */}
-            {isSubmitted ? (
+            {isDraftReady ? (
               <div className="cn-success" role="status" aria-live="polite">
                 <div className="cn-success-icon" aria-hidden="true">
                   ✓
                 </div>
-                <h3 className="display">Thank you, {formData.name || "partner"}!</h3>
+                <h3 className="display">Your email draft is ready</h3>
                 <p>
-                  Your enquiry regarding <b>{formData.service}</b> has been
-                  received. Our team will review your requirements and reach out
-                  to <b>{formData.email}</b> within 24 hours.
+                  Open your email app to review and send your enquiry about <b>{formData.service}</b>.
                 </p>
                 <div className="cn-success-actions">
                   <button
@@ -65,7 +63,7 @@ export function ContactCta() {
                     onClick={handleReset}
                     className="cn-reset-btn"
                   >
-                    Send another message
+                    Start a new draft
                   </button>
                   <a
                     href={`mailto:${contact.email}?subject=${encodeURIComponent(
@@ -110,6 +108,8 @@ export function ContactCta() {
                       id="fn"
                       type="text"
                       placeholder="Your name"
+                      autoComplete="name"
+                      pattern=".*\S.*"
                       required
                       value={formData.name}
                       onChange={(e) =>
@@ -123,6 +123,7 @@ export function ContactCta() {
                       id="fe"
                       type="email"
                       placeholder="you@company.com"
+                      autoComplete="email"
                       required
                       value={formData.email}
                       onChange={(e) =>

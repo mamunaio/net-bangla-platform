@@ -1,0 +1,18 @@
+@supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+  .division-service::details-content {
+    interpolate-size: allow-keywords;
+    block-size: 0;
+    overflow: clip;
+    contain: layout;
+  }
+
+  .division-service[open]::details-content {
+    block-size: auto;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .division-service::details-content {
+      transition: block-size 300ms ease-in-out, content-visibility 300ms allow-discrete;
+    }
+  }
+}

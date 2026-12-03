@@ -66,7 +66,7 @@ test.describe("Net Bangla Homepage Smoke Test", () => {
     await page.goto("/", { waitUntil: "networkidle" });
     const width = page.viewportSize()?.width || 1440;
 
-    if (width > 960) {
+    if (width >= 1180) {
       // Desktop MegaMenu interaction
       const svcBtn = page.locator("#svcBtn");
       await svcBtn.hover();

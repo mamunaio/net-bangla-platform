@@ -1,88 +1,51 @@
 export const aboutContent = {
-  hero: {
-    badge: "Strategic BPO Partner",
-    titlePrefix: "A global foundation for",
-    titleHighlight: "scalable enterprise growth.",
-    description:
-      "Net Bangla Ltd connects international enterprise buyers with dedicated operational teams, high-capacity facilities, and rigorous data governance across Bangladesh, Denmark, and Canada.",
-    primaryCta: {
-      label: "Schedule a consultation ↗",
-      href: "/contact",
+  introduction: [
+    "Net Bangla Limited provides business and technology outsourcing services to clients in Bangladesh and around the world. Our services span business process outsourcing (BPO), finance and accounting, contact center operations, telemarketing, digital marketing, data analysis, and IT-enabled services.",
+    "We help organizations improve how they work across government, NGOs, finance, telecom, education, healthcare, pharmaceuticals, FMCG, tourism, e-commerce, and law enforcement.",
+  ],
+  achievements: [
+    { value: "352", label: "Projects completed" },
+    { value: "120+", label: "Customers served" },
+    { value: "12", label: "Awards received" },
+    { value: "15", label: "Years in service" },
+  ],
+  leadership: [
+    {
+      name: "Engr. Md Mamunur Rahman",
+      role: "Chief Executive Officer (CEO)",
+      portrait: "/brand/portrait-01.jpg",
+      bio: [
+        "Our mission is to empower businesses with BPO and IT solutions that drive growth, efficiency, and innovation. We specialize in outsourcing, IT-enabled services, software, digital marketing, data analytics, contact center operations, and AI solutions for organizations across government, NGOs, finance, telecom, and education.",
+        "At Net Bangla Limited, we build long-term partnerships based on trust, excellence, and measurable results. Our team turns challenges into opportunities and develops sustainable solutions that help businesses move forward.",
+      ],
     },
-    secondaryCta: {
-      label: "View technology partners",
-      href: "/technology-partners",
+    {
+      name: "MD Abu Sama",
+      role: "Chief Technology Officer (CTO)",
+      portrait: "/brand/portrait-02.png",
+      bio: [
+        "My background spans business development, digital strategy, and technology innovation. I’ve helped companies accelerate growth through data-driven decisions, strategic partnerships, and scalable digital solutions.",
+        "As a business development specialist, I identify market opportunities, build client relationships, and lead initiatives with measurable results. As CTO, I align technology strategy with business goals and oversee digital transformation and systems integration to improve efficiency and competitiveness.",
+      ],
     },
-  },
-  whoWeAre: {
-    badge: "Who We Are",
-    heading: "More than outsourcing. A strategic operating extension.",
-    paragraphs: [
-      "Founded with the vision to bridge international enterprise operations with world-class technical talent in Bangladesh, Net Bangla Ltd has expanded into a multi-continent organization serving telecommunications, banking, e-commerce, and multinational institutions.",
-      "We reject the legacy call-center model of transactional, low-retention staffing. Instead, we architect dedicated specialized pods equipped with enterprise-grade infrastructure, strict NDA confidentiality, and continuous supervisory feedback loops.",
-      "Headquartered in the commercial tech hub of Aftabnagar, Dhaka, and backed by European and North American liaisons, we provide seamless 24/7/365 coverage with zero operational friction.",
-    ],
-  },
-  scaleFloor: {
-    badge: "Dhaka HQ Facility",
-    heading: "400+ Workstations built for uninterrupted scale.",
-    caption:
-      "Our main delivery center in Aftabnagar, Dhaka features 400+ high-specification workstations, biometric access controls, isolated VLAN security, and triple-redundant power backups.",
-    metrics: [
-      { value: "400+", label: "Workstations on floor" },
-      { value: "99.98%", label: "Power & fiber uptime" },
-      { value: "24/7/365", label: "Active shift operations" },
-      { value: "0", label: "Data security breaches" },
-    ],
-  },
-  globalPresence: {
-    badge: "Global Operations",
-    heading: "Three hubs. One synchronized delivery system.",
-    description:
-      "Our multi-jurisdiction presence allows international clients to contract under familiar European and North American legal frameworks while tapping into the deep operational talent and cost efficiencies of Bangladesh.",
-    locations: [
-      {
-        city: "Dhaka",
-        country: "Bangladesh (HQ)",
-        role: "Primary 24/7 Operations Floor",
-        details: "Level # 02&03, House # 07, Road # 11, Block # L, Sector # 03, Aftabnagar, Dhaka-1212",
-        highlights: "400+ seats, dual fiber backbones, on-site network operations center (NOC).",
-      },
-      {
-        city: "Odense",
-        country: "Denmark (EU Liaison)",
-        role: "Client Success & EU Compliance",
-        details: "Thuresensgade 9 A, st th, 5000 Odense C",
-        highlights: "European account management, GDPR compliance oversight, time-zone synchronization.",
-      },
-      {
-        city: "Montreal",
-        country: "Canada (North America)",
-        role: "Strategic Advisory & Consulting",
-        details: "STYA Consulting Inc, Montreal, QC",
-        highlights: "North American enterprise partnerships, telecom consulting, technical integration advisory.",
-      },
-    ],
-  },
-  governance: {
-    badge: "Governance & Quality",
-    heading: "Enterprise trust earned through verifiable accountability.",
-    pillars: [
-      {
-        title: "Reliability & Uptime",
-        description:
-          "Triple-layer internet redundancy, automatic generator transfer, and high-availability cloud telephony ensure zero client downtime.",
-      },
-      {
-        title: "Continuous Innovation",
-        description:
-          "We embed automation, LLM triage, and workflow scripts into routine tasks, returning hours of productivity back to your core team.",
-      },
-      {
-        title: "Quality Governance",
-        description:
-          "BTRC licensed, BASIS and BACCO member. Dual-pass verification and random QA audits ensure deliverables routinely surpass 99.8% accuracy.",
-      },
-    ],
-  },
+  ],
+  mission:
+    "To build a technology company trusted for service excellence, care for our employees, and collaborate with local and global clients to deliver innovative BPO, contact center, IT-enabled services, and systems integration.",
+  vision: [
+    "Deliver innovative BPO, contact center, IT-enabled services, and systems integration that help clients improve performance and meet their business goals.",
+    "Offer a range of solutions for the needs of businesses and telecom operators.",
+    "Use information technology to make everyday work easier and more secure.",
+  ],
+  certificates: [
+    {
+      id: "basis" as const,
+      title: "BASIS 2025 membership certificate",
+      src: "/certificates/basis-certificate-2025.jpg",
+    },
+    {
+      id: "bacco" as const,
+      title: "BACCO 2025 membership certificate",
+      src: "/certificates/bacco-certificate-2025.jpg",
+    },
+  ],
 };

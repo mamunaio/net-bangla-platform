@@ -30,9 +30,9 @@ export function IndustriesMarquee() {
                   <div className="ic-img">
                     <Image
                       src={card.image}
-                      alt={card.title}
+                      alt=""
                       fill
-                      sizes="(max-width: 768px) 250px, 300px"
+                      sizes="320px"
                       className="object-cover"
                     />
                   </div>
@@ -55,9 +55,9 @@ export function IndustriesMarquee() {
                   <div className="ic-img">
                     <Image
                       src={card.image}
-                      alt={card.title}
+                      alt=""
                       fill
-                      sizes="(max-width: 768px) 250px, 300px"
+                      sizes="320px"
                       className="object-cover"
                     />
                   </div>

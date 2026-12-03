@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import { useId, useState } from "react";
 import { GlassCard } from "./GlassCard";
 
 export interface FaqItem {
@@ -19,6 +19,7 @@ export function FaqAccordion({
   accentColor = "#4d6bff",
   className = "",
 }: FaqAccordionProps) {
+  const accordionId = useId();
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   // FAQPage JSON-LD schema for rich search results
@@ -47,7 +48,7 @@ export function FaqAccordion({
       />
       {items.map((item, index) => {
         const isOpen = openIndex === index;
-        const id = `faq-${index}`;
+        const id = `${accordionId}-faq-${index}`;
 
         return (
           <GlassCard
@@ -59,9 +60,10 @@ export function FaqAccordion({
             <button
               type="button"
               onClick={() => toggle(index)}
+              id={`${id}-button`}
               aria-expanded={isOpen}
               aria-controls={id}
-              className="w-full text-left p-6 flex items-center justify-between gap-4 font-display font-bold text-lg md:text-xl text-[#f1f4ff] hover:text-white transition-colors"
+              className="w-full text-left p-6 flex items-center justify-between gap-4 faq-trigger display font-bold text-lg md:text-xl text-[#f1f4ff] hover:text-white transition-colors"
             >
               <span>{item.question}</span>
               <span
@@ -86,15 +88,20 @@ export function FaqAccordion({
               </span>
             </button>
 
-            {isOpen && (
-              <div
-                id={id}
-                role="region"
-                className="px-6 pb-6 pt-1 text-[var(--muted)] text-base md:text-lg leading-relaxed border-t border-[rgba(255,255,255,0.06)] mt-1 animate-fadeIn"
-              >
-                {item.answer}
+            <div
+              id={id}
+              role="region"
+              aria-labelledby={`${id}-button`}
+              aria-hidden={!isOpen}
+              inert={!isOpen}
+              className="faq-answer"
+            >
+              <div className="min-h-0 overflow-hidden">
+                <p className="mt-1 border-t border-white/[0.06] px-6 pb-6 pt-3 text-base leading-relaxed text-[#b5c0e2] md:text-lg">
+                  {item.answer}
+                </p>
               </div>
-            )}
+            </div>
           </GlassCard>
         );
       })}

@@ -27,32 +27,64 @@ export const legalPagesContent = {
   },
   privacy: {
     title: "Privacy Policy",
-    lastUpdated: "January 2026",
+    lastUpdated: "November 26, 2025",
     sections: [
       {
-        heading: "1. Overview & Commitment",
-        content:
-          "Net Bangla Ltd ('we', 'us', or 'our') is committed to protecting the privacy, confidentiality, and security of our website visitors, clients, and end-users whose information is processed through our business process outsourcing (BPO) and technology services. This policy outlines our data practices in adherence to applicable privacy legislation, including the Bangladesh Digital Security Act and the European Union General Data Protection Regulation (GDPR).",
+        id: "introduction",
+        heading: "Introduction",
+        content: "This policy explains how Net Bangla Limited collects, uses, shares, and safeguards information when you visit netbanglaltd.com or engage with our BPO, contact center, IT, data analytics, and digital marketing services.",
       },
       {
-        heading: "2. Information We Collect",
-        content:
-          "We collect information provided directly by you when submitting enquiries through our website (such as name, work email, phone number, and project descriptions). For clients utilizing our BPO services, data processed on behalf of clients is governed by the specific Data Processing Addendum (DPA) executed within the Master Services Agreement.",
+        id: "information-we-collect",
+        heading: "Information we collect",
+        content: "When you contact us or request a quotation, we may receive your name, role, organization, email address, phone number, location, and project requirements, depending on what you provide.",
+        details: [
+          "Website and server logs may include technical information such as IP address, browser type, requested pages, and referring URLs.",
+          "For BPO engagements, we may handle records such as customer, financial, or survey data on a client’s behalf under their instructions and the applicable service agreement.",
+        ],
       },
       {
-        heading: "3. How We Use Collected Data",
-        content:
-          "Website enquiry data is strictly utilized to respond to requests, provide business proposals, coordinate discovery meetings, and deliver requested whitepapers or business profiles. We never sell, rent, or trade your personal information to third parties.",
+        id: "how-we-use-information",
+        heading: "How we use information",
+        content: "We use information to deliver and support services, respond to enquiries, prepare proposals, arrange meetings, improve our website and services, and monitor for fraud or misuse.",
+        details: ["If you receive marketing updates from us, you can ask us to stop sending them."],
       },
       {
-        heading: "4. Data Security & Storage",
-        content:
-          "We implement technical and organizational measures to safeguard your information, including HTTPS encryption, restricted internal network access, biometric physical security at our delivery center in Aftabnagar, and strict access controls.",
+        id: "how-we-share-information",
+        heading: "How we share information",
+        content: "We do not sell personal information. We may share information with providers that help operate our website or deliver services, when required by law or legal process, or in connection with a business transfer.",
+        details: ["Website enquiries may be passed to our message delivery provider so our team can receive and respond to them."],
       },
       {
-        heading: "5. Contacting Our Data Protection Officer",
-        content:
-          "For inquiries or requests regarding data subject rights (access, rectification, deletion), please contact our privacy team at info@netbanglaltd.com or in writing to: Data Protection Officer, Net Bangla Ltd, Level # 02&03, House # 07, Road # 11, Block # L, Sector # 03, Aftabnagar, Dhaka-1212.",
+        id: "international-transfers",
+        heading: "International data transfers",
+        content: "We work with clients and partners across countries. Information may be processed outside the country where it was collected, with safeguards appropriate to the service and applicable requirements.",
+      },
+      {
+        id: "data-security",
+        heading: "Data security",
+        content: "We use technical and organizational safeguards to protect personal information, including secure transmission and access controls. No method of transmission over the internet can guarantee absolute security.",
+      },
+      {
+        id: "cookies-and-tracking",
+        heading: "Cookies and tracking technologies",
+        content: "Cookies and similar technologies may support website features. Embedded third-party content, such as Google Maps on the Contact page, is subject to the provider’s privacy practices and may use its own cookies.",
+        details: ["You can manage cookies in your browser. Blocking some cookies may affect website features."],
+      },
+      {
+        id: "your-data-rights",
+        heading: "Your data rights",
+        content: "Depending on your location and applicable law, you may be able to request access to, correction of, or deletion of your personal data. Use the contact details below to make a request.",
+      },
+      {
+        id: "third-party-websites",
+        heading: "Third-party websites",
+        content: "Our website may link to partner websites and other external services. Their content and privacy practices are governed by their own policies.",
+      },
+      {
+        id: "policy-updates",
+        heading: "Updates to this policy",
+        content: "We may update this policy to reflect changes to our services, data practices, or applicable requirements. The policy date appears at the top of this page.",
       },
     ],
   },
@@ -88,28 +120,37 @@ export const legalPagesContent = {
     ],
   },
   dataSecurity: {
-    title: "Data Security & Governance Architecture",
-    lastUpdated: "January 2026",
+    title: "Data Security",
     sections: [
       {
-        heading: "1. Physical Facility Security",
-        content:
-          "Our 400+ seat delivery center in Aftabnagar, Dhaka is secured by 24/7 CCTV surveillance, biometric fingerprint access doors, continuous on-site security guards, and isolated access zoning between client teams.",
+        id: "security-framework",
+        heading: "Information security framework",
+        content: "We plan safeguards in layers across the people, facilities, and systems involved in each engagement. The goals are to limit access to authorized people, protect data from unauthorized changes, and keep it available when needed.",
       },
       {
-        heading: "2. Clean Desk & Hardware Security",
-        content:
-          "All workstations assigned to enterprise client accounts are locked down with disabled USB storage ports, prohibited mobile phone policies on the operations floor, screen watermarking, and remote session monitoring.",
+        id: "technical-security",
+        heading: "Technical security measures",
+        content: "Technical controls can include encryption in transit and at rest, network filtering and monitoring, endpoint protection, and access controls for cloud environments. We agree on the controls and responsibilities that apply to each deployment.",
       },
       {
-        heading: "3. Network Architecture & VLAN Isolation",
-        content:
-          "Client data streams are segregated across isolated Virtual Local Area Networks (VLANs). Internet access is restricted via enterprise firewalls, secure IPSec VPN tunnels directly into client environments, and intrusion detection systems (IDS).",
+        id: "physical-security",
+        heading: "Physical and operational security",
+        content: "Operational safeguards can include restricted access to production areas, facility monitoring, clean-desk rules, and limits on removable storage, personal devices, and printed records for sensitive projects.",
       },
       {
-        heading: "4. Business Continuity & Disaster Recovery",
-        content:
-          "Triple-redundant fiber internet backbones from separate Tier-1 ISPs with automated BGP failover. Dual diesel generators with automatic transfer switches guarantee continuous 24/7 operations in all weather and utility conditions.",
+        id: "personnel-security",
+        heading: "Personnel security",
+        content: "Personnel safeguards include confidentiality obligations and security awareness training. Screening and training requirements can be agreed during project scoping.",
+      },
+      {
+        id: "privacy-and-compliance",
+        heading: "Data privacy and client requirements",
+        content: "We discuss applicable privacy and security requirements during scoping, including requirements for projects involving EU personal data or health information. Where the engagement requires it, we can plan access through client-managed VPN or remote desktop environments.",
+      },
+      {
+        id: "business-continuity",
+        heading: "Disaster recovery and business continuity",
+        content: "Continuity planning can include redundant connectivity, backup power, and data backups. We agree on recovery priorities and responsibilities based on the service and systems involved.",
       },
     ],
   },

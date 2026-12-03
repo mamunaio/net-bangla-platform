@@ -101,6 +101,9 @@ export function Footer() {
             <ul className="grid gap-2.5 text-[var(--muted)] list-none p-0 m-0">
               {footer.resources.map((link) => (
                 <li key={link.label}>
+                  {["/privacy-policy", "/data-security", "/company-business-profile"].includes(link.href) ? (
+                    <a href={link.href} className="hover:text-white transition-colors">{link.label}</a>
+                  ) : (
                   <Link
                     href={link.href}
                     prefetch={false}
@@ -108,6 +111,7 @@ export function Footer() {
                   >
                     {link.label}
                   </Link>
+                  )}
                 </li>
               ))}
             </ul>
@@ -135,7 +139,6 @@ export function Footer() {
         {/* Copyright row */}
         <div className="cp">
           <span>{footer.copyright}</span>
-          <span>{footer.legal}</span>
         </div>
       </div>
     </footer>

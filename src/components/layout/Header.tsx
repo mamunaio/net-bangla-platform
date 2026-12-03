@@ -2,11 +2,14 @@
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { siteConfig } from "@/content/site";
 import { MegaMenu } from "./MegaMenu";
-import { Button } from "@/components/ui/Button";
 
 export function Header() {
+  const pathname = usePathname();
+  const servicesActive = pathname === "/services" || pathname.startsWith("/services/");
+  const profileActive = pathname === "/company-business-profile";
   const [isMegaOpen, setIsMegaOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
@@ -17,7 +20,7 @@ export function Header() {
 
   const isDesktop = useCallback(() => {
     if (typeof window === "undefined") return true;
-    return window.matchMedia("(min-width: 961px)").matches;
+    return window.matchMedia("(min-width: 1180px)").matches;
   }, []);
 
   // Position the sliding indicator
@@ -89,9 +92,12 @@ export function Header() {
   // Close on Escape or click outside
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
+      if (e.key === "Escape" && isMegaOpen) {
         closeMega();
         svcBtnRef.current?.focus();
+      } else if (e.key === "Escape" && isMobileMenuOpen) {
+        setIsMobileMenuOpen(false);
+        headerRef.current?.querySelector<HTMLButtonElement>("#burger")?.focus();
       }
     };
 
@@ -110,7 +116,7 @@ export function Header() {
       document.removeEventListener("click", handleClickOutside);
       if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
     };
-  }, [closeMega]);
+  }, [closeMega, isMegaOpen, isMobileMenuOpen]);
 
   return (
     <>
@@ -129,7 +135,7 @@ export function Header() {
       >
         <nav className="bar" aria-label="Main Navigation">
           {/* Logo */}
-          <Link href="#home" className="logo display" aria-label="Net Bangla home">
+          <Link href="/" className="logo display" aria-label="Net Bangla home">
             <svg
               width="36"
               height="36"
@@ -159,7 +165,8 @@ export function Header() {
           <button
             className="burger"
             id="burger"
-            aria-label="Open menu"
+            aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-controls="links"
             aria-expanded={isMobileMenuOpen}
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
@@ -187,7 +194,8 @@ export function Header() {
             <span ref={indRef} className="ind" id="ind" aria-hidden="true" />
 
             <Link
-              href="#about"
+              href="/about"
+              aria-current={pathname === "/about" ? "page" : undefined}
               onMouseEnter={handleLinkMouseEnter}
               onClick={() => setIsMobileMenuOpen(false)}
             >
@@ -199,7 +207,8 @@ export function Header() {
               id="svcBtn"
               type="button"
               aria-expanded={isMegaOpen}
-              aria-controls="mega"
+              aria-controls={isMobileMenuOpen ? (isMegaOpen ? "mega-mobile" : undefined) : "mega"}
+              aria-current={servicesActive ? (pathname === "/services" ? "page" : "location") : undefined}
               onMouseEnter={() => {
                 if (isDesktop()) openMega();
               }}
@@ -236,15 +245,17 @@ export function Header() {
             )}
 
             <Link
-              href="#ai"
+              href="/ai-automation"
+              aria-current={pathname === "/ai-automation" ? "page" : undefined}
               onMouseEnter={handleLinkMouseEnter}
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              AI Automation <span className="new">New</span>
+              AI Automation
             </Link>
 
             <Link
-              href="#stories"
+              href="/success-stories"
+              aria-current={pathname === "/success-stories" ? "page" : undefined}
               onMouseEnter={handleLinkMouseEnter}
               onClick={() => setIsMobileMenuOpen(false)}
             >
@@ -252,7 +263,16 @@ export function Header() {
             </Link>
 
             <Link
-              href="#sales"
+              href="/#testimonials"
+              onMouseEnter={handleLinkMouseEnter}
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              Testimonials
+            </Link>
+
+            <Link
+              href="/sales-enquiry"
+              aria-current={pathname === "/sales-enquiry" ? "page" : undefined}
               onMouseEnter={handleLinkMouseEnter}
               onClick={() => setIsMobileMenuOpen(false)}
             >
@@ -260,7 +280,8 @@ export function Header() {
             </Link>
 
             <Link
-              href="#partners"
+              href="/technology-partners"
+              aria-current={pathname === "/technology-partners" ? "page" : undefined}
               onMouseEnter={handleLinkMouseEnter}
               onClick={() => setIsMobileMenuOpen(false)}
             >
@@ -268,22 +289,42 @@ export function Header() {
             </Link>
 
             <Link
-              href="#contact"
+              href="/our-certification"
+              aria-current={pathname === "/our-certification" ? "page" : undefined}
+              onMouseEnter={handleLinkMouseEnter}
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              Credentials
+            </Link>
+
+            <Link
+              href="/contact"
+              aria-current={pathname === "/contact" ? "page" : undefined}
               onMouseEnter={handleLinkMouseEnter}
               onClick={() => setIsMobileMenuOpen(false)}
             >
               Contact
             </Link>
+
+            <Link
+              href="/company-business-profile"
+              className="mobile-profile"
+              aria-current={profileActive ? "page" : undefined}
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              {siteConfig.header.cta.label}
+            </Link>
           </div>
 
           {/* Business Profile CTA */}
-          <Button
-            variant="cta"
-            href="#profile"
-            className="cta"
+          <Link
+            href="/company-business-profile"
+            className="cta profile-nav"
+            aria-current={profileActive ? "page" : undefined}
           >
+            <span className="cta-sweep" aria-hidden="true" />
             {siteConfig.header.cta.label}
-          </Button>
+          </Link>
         </nav>
 
         {/* Desktop Mega Menu */}

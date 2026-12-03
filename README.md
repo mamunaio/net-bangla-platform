@@ -32,3 +32,13 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## About enquiry delivery
+
+Set ABOUT_ENQUIRY_WEBHOOK_URL and ABOUT_ENQUIRY_WEBHOOK_TOKEN on the server.
+The endpoint sends a JSON POST with to, name, email, subject, and message and a
+Bearer token in the Authorization header. Configure the receiver to authenticate
+the token and return a 2xx status only after accepting the enquiry for delivery.
+Use the hosting provider's request size limits and rate limiting for the public
+/api/about-enquiry route. Without these environment variables the page displays
+the direct email fallback when the user attempts to submit.

@@ -81,7 +81,7 @@ export const siteConfig = {
     ] as NavItem[],
     cta: {
       label: "Business Profile",
-      href: "/business-profile",
+      href: "/documents/Business-Profile_Net-Bangla-Limited_2025_GENERAL.pdf",
     },
   },
   hero: {
@@ -90,12 +90,12 @@ export const siteConfig = {
     description:
       "Welcome to Net Bangla Ltd, where innovation meets excellence in BPO services. Transform your operations with a comprehensive suite of services and discover a strategic partnership that goes beyond outsourcing.",
     primaryCta: {
-      label: "Schedule a meeting with us ↗",
+      label: "Request a meeting ↗",
       href: "#contact",
     },
     secondaryCta: {
       label: "View business profile",
-      href: "#contact",
+      href: "/company-business-profile",
     },
     chips: [
       "BTRC licensed operator",
@@ -140,7 +140,7 @@ export const siteConfig = {
     subtitle: "Connected capabilities.",
     cta: {
       label: "Find your solution ↗",
-      href: "#contact",
+      href: "/services",
     },
   },
   scale: {
@@ -172,49 +172,49 @@ export const siteConfig = {
         title: "Telecom & Networks",
         tag: "TELECOM",
         subtitle: "24/7 Redundant operations",
-        image: "/industries/telecom.jpg",
+        image: "/industries/telecom.webp",
       },
       {
         title: "Banking & FinTech",
         tag: "FINTECH",
         subtitle: "Risk & settlement processing",
-        image: "/industries/fintech.jpg",
+        image: "/industries/fintech.webp",
       },
       {
         title: "Healthcare & Pharma",
         tag: "HEALTHCARE",
         subtitle: "Clinical & patient care",
-        image: "/industries/healthcare.jpg",
+        image: "/industries/healthcare.webp",
       },
       {
         title: "Government & Public",
         tag: "PUBLIC SECTOR",
         subtitle: "Citizen services & data security",
-        image: "/industries/government.jpg",
+        image: "/industries/government.webp",
       },
       {
         title: "E-commerce & FMCG",
         tag: "RETAIL & FMCG",
         subtitle: "Omnichannel customer care",
-        image: "/industries/ecommerce.jpg",
+        image: "/industries/ecommerce.webp",
       },
       {
         title: "Multinationals & Tech",
         tag: "ENTERPRISE TECH",
         subtitle: "Global cloud & IT support",
-        image: "/industries/tech.jpg",
+        image: "/industries/tech.webp",
       },
       {
         title: "Corporate Compliance",
         tag: "GOVERNANCE",
         subtitle: "Audit & regulatory workflow",
-        image: "/industries/compliance.jpg",
+        image: "/industries/compliance.webp",
       },
       {
         title: "Education & NGOs",
         tag: "EDUCATION & NGO",
         subtitle: "Donor outreach & programs",
-        image: "/industries/education.jpg",
+        image: "/industries/education.webp",
       },
     ] as IndustryCard[],
     row2: [
@@ -222,49 +222,49 @@ export const siteConfig = {
         title: "Multinationals & Tech",
         tag: "ENTERPRISE TECH",
         subtitle: "Global cloud & IT support",
-        image: "/industries/tech.jpg",
+        image: "/industries/tech.webp",
       },
       {
         title: "E-commerce & FMCG",
         tag: "RETAIL & FMCG",
         subtitle: "Omnichannel customer care",
-        image: "/industries/ecommerce.jpg",
+        image: "/industries/ecommerce.webp",
       },
       {
         title: "Corporate Compliance",
         tag: "GOVERNANCE",
         subtitle: "Audit & regulatory workflow",
-        image: "/industries/compliance.jpg",
+        image: "/industries/compliance.webp",
       },
       {
         title: "Education & NGOs",
         tag: "EDUCATION & NGO",
         subtitle: "Donor outreach & programs",
-        image: "/industries/education.jpg",
+        image: "/industries/education.webp",
       },
       {
         title: "Telecom & Networks",
         tag: "TELECOM",
         subtitle: "24/7 Redundant operations",
-        image: "/industries/telecom.jpg",
+        image: "/industries/telecom.webp",
       },
       {
         title: "Banking & FinTech",
         tag: "FINTECH",
         subtitle: "Risk & settlement processing",
-        image: "/industries/fintech.jpg",
+        image: "/industries/fintech.webp",
       },
       {
         title: "Healthcare & Pharma",
         tag: "HEALTHCARE",
         subtitle: "Clinical & patient care",
-        image: "/industries/healthcare.jpg",
+        image: "/industries/healthcare.webp",
       },
       {
         title: "Government & Public",
         tag: "PUBLIC SECTOR",
         subtitle: "Citizen services & data security",
-        image: "/industries/government.jpg",
+        image: "/industries/government.webp",
       },
     ] as IndustryCard[],
   },
@@ -352,7 +352,7 @@ export const siteConfig = {
       "SEO & Digital Marketing",
     ],
     submitButton: "Prepare my enquiry",
-    note: "Opens a ready-to-send draft in your email app.",
+    note: "Prepare a draft, then send it from your email app.",
   },
   footer: {
     brandDescription:
@@ -366,13 +366,13 @@ export const siteConfig = {
     ],
     resources: [
       { label: "About", href: "/about" },
-      { label: "Contact", href: "#contact" },
-      { label: "Business profile (PDF)", href: "#contact" },
-      { label: "Technology partners", href: "#trust" },
-      { label: "Privacy policy", href: "#contact" },
-      { label: "Terms of service", href: "#contact" },
-      { label: "Data security architecture", href: "#contact" },
-      { label: "Frequently asked questions", href: "#contact" },
+      { label: "Contact", href: "/contact" },
+      { label: "Company Business Profile", href: "/company-business-profile" },
+      { label: "Business profile (PDF)", href: "/documents/Business-Profile_Net-Bangla-Limited_2025_GENERAL.pdf" },
+      { label: "Industry memberships", href: "/about#about-memberships" },
+      { label: "Privacy Policy", href: "/privacy-policy" },
+      { label: "Data Security", href: "/data-security" },
+      { label: "FAQ", href: "/faq" },
     ],
     locations: [
       {
@@ -429,6 +429,5 @@ export const siteConfig = {
     ] as SocialLink[],
     bigWordmark: "Net Bangla Ltd",
     copyright: "© 2026 Net Bangla Ltd. All rights reserved.",
-    legal: "Privacy   Terms   Data security",
   },
 };

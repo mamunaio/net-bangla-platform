@@ -2,7 +2,7 @@
 
 import React, { useRef, useState, useCallback } from "react";
 import Link from "next/link";
-import { megaMenuData } from "@/content/services";
+import { getServicePagePath, megaMenuData } from "@/content/services";
 import { ContactWaves } from "@/components/viz/ContactWaves";
 import { LeadFunnel } from "@/components/viz/LeadFunnel";
 import { SeoGrowth } from "@/components/viz/SeoGrowth";
@@ -49,7 +49,10 @@ export function MegaMenu({ isOpen, onClose, isMobile = false }: MegaMenuProps) {
   if (isMobile) {
     if (!isOpen) return null;
     return (
-      <div className="mega-mobile mt-3 rounded-2xl bg-[#070d26] border border-[rgba(255,255,255,0.09)] p-4 text-[#f3f6ff]">
+      <div id="mega-mobile" className="mega-mobile mt-3 rounded-2xl bg-[#070d26] border border-[rgba(255,255,255,0.09)] p-4 text-[#f3f6ff]">
+        <Link href="/services" onClick={onClose} className="mb-3 inline-flex min-h-8 items-center font-semibold text-white hover:underline">
+          Explore all services ↗
+        </Link>
         <div className="flex flex-col gap-2">
           {megaMenuData.divisions.map((div, i) => (
             <div key={div.id} className="border-b border-[rgba(255,255,255,0.06)] pb-3">
@@ -59,6 +62,7 @@ export function MegaMenu({ isOpen, onClose, isMobile = false }: MegaMenuProps) {
                   setActiveDivisionIndex(activeDivisionIndex === i ? -1 : i)
                 }
                 className="w-full flex items-center justify-between py-2 text-left font-display font-semibold text-lg"
+                aria-expanded={activeDivisionIndex === i}
                 style={{ color: activeDivisionIndex === i ? div.color : "#cfd8f5" }}
               >
                 <span className="flex items-center gap-2">
@@ -75,16 +79,23 @@ export function MegaMenu({ isOpen, onClose, isMobile = false }: MegaMenuProps) {
               {activeDivisionIndex === i && (
                 <div className="pl-4 pt-2 pb-1 space-y-2">
                   <p className="text-xs text-[#8f9cc8] mb-2">{div.description}</p>
+                  <Link
+                    href={`/services/${div.id}`}
+                    onClick={onClose}
+                    className="inline-flex min-h-8 items-center text-sm font-semibold text-white hover:underline"
+                  >
+                    View {div.title} overview ↗
+                  </Link>
                   <ul className="space-y-1.5">
                     {div.services.map((svc) => (
-                      <li key={svc}>
+                      <li key={svc.slug}>
                         <Link
-                          href={`/services/${div.id}#${svc.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+                          href={getServicePagePath(div.id, svc.slug) ?? `/services/${div.id}#${svc.slug}`}
                           prefetch={false}
                           onClick={onClose}
                           className="text-sm text-[#dde4ff] hover:text-white flex items-center justify-between py-1"
                         >
-                          {svc}
+                          {svc.title}
                           <svg
                             className="w-3.5 h-3.5 opacity-60"
                             viewBox="0 0 24 24"
@@ -105,18 +116,11 @@ export function MegaMenu({ isOpen, onClose, isMobile = false }: MegaMenuProps) {
         </div>
         <div className="mt-4 pt-3 border-t border-[rgba(255,255,255,0.08)] text-xs text-[#8f9cc8]">
           <p className="mb-2">
-            <b className="text-white">AI Automation</b> – agents that take over repetitive support.
+            <Link href="/ai-automation" onClick={onClose} className="font-bold text-white hover:underline">AI Automation ↗</Link> for enterprise workflows and integrations.
           </p>
           <div className="flex gap-2">
             <Link
-              href="/#contact"
-              onClick={onClose}
-              className="px-3 py-1.5 rounded-full border border-[rgba(255,255,255,0.2)] text-white text-xs"
-            >
-              See how it works
-            </Link>
-            <Link
-              href="/#contact"
+              href="/about#about-enquiry"
               onClick={onClose}
               className="px-3 py-1.5 rounded-full bg-white text-[#070d26] font-semibold text-xs"
             >
@@ -149,17 +153,17 @@ export function MegaMenu({ isOpen, onClose, isMobile = false }: MegaMenuProps) {
                 className={`dv ${isActive ? "active" : ""}`}
                 style={{ "--c": division.color } as React.CSSProperties}
               >
-                <button
-                  type="button"
+                <Link
+                  href={`/services/${division.id}`}
+                  className="division-link"
                   onMouseEnter={() => setActiveDivisionIndex(i)}
                   onFocus={() => setActiveDivisionIndex(i)}
-                  onClick={() => setActiveDivisionIndex(i)}
-                  aria-expanded={isActive}
+                  onClick={onClose}
                 >
-                  <i />
+                  <i aria-hidden="true" />
                   <span>{division.title}</span>
-                  <small>{division.services.length}</small>
-                </button>
+                  <small aria-hidden="true">{division.services.length}</small>
+                </Link>
 
                 {/* Right Detail Pane */}
                 <div
@@ -183,15 +187,15 @@ export function MegaMenu({ isOpen, onClose, isMobile = false }: MegaMenuProps) {
                   <ul className="svc">
                     {division.services.map((service, j) => (
                       <li
-                        key={service}
+                        key={service.slug}
                         style={{ "--i": j } as React.CSSProperties}
                       >
                         <Link
-                          href={`/services/${division.id}#${service.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+                          href={getServicePagePath(division.id, service.slug) ?? `/services/${division.id}#${service.slug}`}
                           prefetch={false}
                           onClick={onClose}
                         >
-                          {service}
+                          {service.title}
                           <svg
                             viewBox="0 0 24 24"
                             fill="none"
@@ -218,13 +222,12 @@ export function MegaMenu({ isOpen, onClose, isMobile = false }: MegaMenuProps) {
       <div className="mfoot">
         <span className="new">New</span>
         <p>
-          <b>AI Automation</b> – agents that take over repetitive support and outreach,
-          trained on your playbook.
+          <Link href="/ai-automation" onClick={onClose} className="font-bold hover:underline">AI Automation ↗</Link> for enterprise workflows and integrations.
         </p>
-        <Link href="/#contact" onClick={onClose} className="btn ghost">
-          See how it works
+        <Link href="/services" onClick={onClose} className="btn ghost">
+          Explore all services ↗
         </Link>
-        <Link href="/#contact" onClick={onClose} className="btn">
+        <Link href="/about#about-enquiry" onClick={onClose} className="btn">
           Book a free consultation
         </Link>
       </div>
