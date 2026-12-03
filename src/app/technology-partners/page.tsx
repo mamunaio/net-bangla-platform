@@ -1,3 +1,6 @@
+import { Suspense } from "react";
+import { partnerCount, partnerLogos } from "@/content/admin-defaults";
+import { editedPartners } from "@/lib/public-content";
 import type { Metadata } from "next";
 import Image from "next/image";
 
@@ -18,22 +21,14 @@ export const metadata: Metadata = {
   openGraph: { title, description, url: path, siteName: siteConfig.name, type: "website" },
 };
 
-const partners = [
-  { name: "Absolute Reports", image: "absolute-reports.webp" },
-  { name: "Serimag", image: "serimag.webp" },
-  { name: "CMC", image: "cmc.png" },
-  { name: "Infobip", image: "infobip.webp" },
-  { name: "elitbuzz", image: "elitbuzz.webp" },
-  { name: "AllGoVision", image: "allgovision.webp" },
-  { name: "Techshino", image: "techshino.webp" },
-];
-
-const associations = [
-  { name: "Bangladesh Association of Software and Information Services (BASIS)", image: "basis.webp" },
-  { name: "Bangladesh Association of Contact Center and Outsourcing (BACCO)", image: "bacco.webp" },
-];
-
 export default function TechnologyPartnersPage() {
+  return <Suspense fallback={null}><TechnologyPartnersPageContent /></Suspense>;
+}
+
+async function TechnologyPartnersPageContent() {
+  const logos = await editedPartners(partnerLogos);
+  const partners = logos.slice(0, partnerCount);
+  const associations = logos.slice(partnerCount);
   return (
     <main id="technology-partners-page" className="services-division">
       <PageHero

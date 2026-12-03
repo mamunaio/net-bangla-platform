@@ -69,7 +69,7 @@ export function EnquiryForm({ email, projectServices, serviceInterest }: { email
       const response = await fetch("/api/about-enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: serviceInterest && !name ? (serviceInterest === "contact" ? "Website visitor" : "Sales enquiry") : name, email: fields.email, subject: projectServices || serviceInterest ? fields.subject : subject, message: projectServices || serviceInterest ? fields.message : message }),
+        body: JSON.stringify({ source: projectServices ? "quotation" : serviceInterest ?? "website", name: serviceInterest && !name ? (serviceInterest === "contact" ? "Website visitor" : "Sales enquiry") : name, email: fields.email, subject: projectServices || serviceInterest ? fields.subject : subject, message: projectServices || serviceInterest ? fields.message : message }),
       });
 
       if (response.status === 204) {

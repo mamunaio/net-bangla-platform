@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
@@ -121,7 +122,7 @@ export default function RootLayout({
           <i />
         </div>
 
-        <Header />
+        <Suspense fallback={null}><Header /></Suspense>
         {children}
         <Footer />
         <BackToTop />

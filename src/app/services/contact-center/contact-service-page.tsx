@@ -59,7 +59,7 @@ export function contactServiceMetadata(content: ContactServiceContent): Metadata
   };
 }
 
-export function ContactServicePage({ content, children }: { content: ContactServiceContent; children?: ReactNode }) {
+export function ContactServicePage({ content, children, hero }: { content: ContactServiceContent; children?: ReactNode; hero?: ReactNode }) {
   const { sectionPrefix, pageId, titlePrefix, titleHighlight, exploreLabel, enquiryTitle, name, description, photo, heroPosition, heroTransformOrigin, capabilitiesHeading, capabilities, operations, faqs, enquiryDescription } = content;
   const parentDivision = content.parentDivision ?? { label: "Contact Center", href: "/services/contact-center" };
   const overviewId = `${sectionPrefix}-capabilities`;
@@ -68,7 +68,7 @@ export function ContactServicePage({ content, children }: { content: ContactServ
 
   return (
     <main className="services-division" id={pageId}>
-      <PageHero
+      {hero ?? <PageHero
         titlePrefix={titlePrefix}
         titleHighlight={titleHighlight}
         description={description}
@@ -84,7 +84,7 @@ export function ContactServicePage({ content, children }: { content: ContactServ
             <Image src={photo.url} alt={photo.alt} fill preload sizes="(min-width: 528px) 480px, 92vw" className="object-cover" style={{ objectPosition: heroPosition, transformOrigin: heroTransformOrigin }} />
           </div>
         }
-      />
+      />}
 
       <LogoMarquee stationary />
 

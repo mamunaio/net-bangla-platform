@@ -1,0 +1,34 @@
+.editable-hero {
+  --hero-surface: #101a30;
+  --hero-accent: #adc2ff;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(5rem, 10vw, 9rem) 0 clamp(3rem, 7vw, 6rem);
+  color: #f5f7ff;
+  background: var(--hero-surface);
+}
+.editable-hero[data-theme="Indigo"] { --hero-surface: #20204c; --hero-accent: #c7bdff; }
+.editable-hero[data-theme="Teal"] { --hero-surface: #103334; --hero-accent: #9af1dc; }
+.editable-hero[data-spacing="Compact"] { padding-block: clamp(4.5rem, 8vw, 7rem) 2.5rem; }
+.editable-hero[data-spacing="Spacious"] { padding-block: clamp(6rem, 12vw, 11rem) clamp(4rem, 9vw, 8rem); }
+.editable-hero-inner { display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: clamp(1.5rem, 5vw, 4.5rem); width: min(100% - 2.5rem, 74rem); margin: auto; }
+.editable-hero-copy { overflow-wrap: anywhere; }
+.editable-hero h1 { font-size: clamp(2.3rem, 6vw, 5rem); line-height: 1.02; letter-spacing: -.05em; font-weight: 800; }
+.editable-hero h1 em { color: var(--hero-accent); font-style: normal; }
+.editable-hero p { margin: 1.25rem 0 1.5rem; max-width: 55ch; color: #e0e8f9; line-height: 1.65; }
+.editable-hero-media { position: relative; overflow: hidden; border-radius: 1.2rem; aspect-ratio: 3 / 2; }
+.editable-hero-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.editable-hero[data-layout="Image left"] .editable-hero-media { order: -1; }
+.editable-hero[data-layout="Background image"] .editable-hero-inner { grid-template-columns: minmax(0, 45rem); }
+.editable-hero[data-layout="Background image"] .editable-hero-media { position: absolute; inset: 0; z-index: -1; aspect-ratio: auto; border-radius: 0; }
+.editable-hero[data-layout="Background image"] .editable-hero-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--hero-surface) 2%, color-mix(in srgb, var(--hero-surface) 88%, transparent) 55%, color-mix(in srgb, var(--hero-surface) 60%, transparent)); }
+.editable-hero-preview-cta { display: inline-flex; align-items: center; min-height: 3rem; padding: .65rem 1.1rem; border-radius: 2rem; background: white; color: #17223b; font-weight: 650; }
+@media (max-width: 700px) {
+  .editable-hero-inner { grid-template-columns: minmax(0, 1fr); }
+  .editable-hero[data-layout="Image left"] .editable-hero-media { order: 0; }
+  .editable-hero[data-image-first="true"] .editable-hero-media { order: -1; }
+}
+
+.editable-hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.editable-hero-preview-secondary { color: #f5f7ff; background: transparent; border: 1px solid #96a4c0; }

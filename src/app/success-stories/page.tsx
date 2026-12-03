@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { editedReviews } from "@/lib/public-content";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Star } from "lucide-react";
@@ -8,7 +10,6 @@ import { Button } from "@/components/ui/Button";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { PageHero } from "@/components/ui/PageHero";
 import { siteConfig } from "@/content/site";
-import { successStories } from "@/content/success-stories";
 
 const path = "/success-stories";
 const title = "Success Stories | Net Bangla Ltd";
@@ -29,6 +30,11 @@ export const metadata: Metadata = {
 };
 
 export default function SuccessStoriesPage() {
+  return <Suspense fallback={null}><SuccessStoriesPageContent /></Suspense>;
+}
+
+async function SuccessStoriesPageContent() {
+  const successStories = await editedReviews();
   return (
     <main id="success-stories-page" className="services-division">
       <PageHero

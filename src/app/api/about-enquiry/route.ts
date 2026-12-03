@@ -1,5 +1,7 @@
 import { siteConfig } from "@/content/site";
 
+import { enquiryDirectory, recordEnquiry, sources } from "@/lib/enquiries";
+
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(request: Request) {
@@ -24,10 +26,21 @@ export async function POST(request: Request) {
     return new Response(null, { status: 400 });
   }
 
+  const source = typeof fields.source === "string" && Object.hasOwn(sources, fields.source)
+    ? fields.source as keyof typeof sources : "website";
+  const directory = enquiryDirectory();
+  if (directory) {
+    try {
+      await recordEnquiry(directory, { source, name, email, subject, message });
+    } catch {
+      return new Response(null, { status: 503 });
+    }
+  }
+
   const webhook = process.env.ABOUT_ENQUIRY_WEBHOOK_URL;
   const token = process.env.ABOUT_ENQUIRY_WEBHOOK_TOKEN;
   if (!webhook || !token) {
-    return new Response(null, { status: 503 });
+    return new Response(null, { status: directory ? 204 : 503 });
   }
 
   try {
@@ -41,8 +54,8 @@ export async function POST(request: Request) {
       redirect: "error",
       signal: AbortSignal.timeout(8000),
     });
-    return new Response(null, { status: delivery.ok ? 204 : 502 });
+    return new Response(null, { status: directory || delivery.ok ? 204 : 502 });
   } catch {
-    return new Response(null, { status: 502 });
+    return new Response(null, { status: directory ? 204 : 502 });
   }
 }

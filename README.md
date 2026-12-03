@@ -42,3 +42,10 @@ the token and return a 2xx status only after accepting the enquiry for delivery.
 Use the hosting provider's request size limits and rate limiting for the public
 /api/about-enquiry route. Without these environment variables the page displays
 the direct email fallback when the user attempts to submit.
+
+## Admin and enquiries
+
+- Set ADMIN_PASSWORD to a randomly generated password (at least 24 characters) and ADMIN_SESSION_SECRET to a separate random secret (at least 32 characters).
+- Set ENQUIRIES_DATA_DIR to an absolute path on a persistent, private volume outside the public web root. The Node process needs read and write access. Use one application instance or a volume shared by all instances.
+- Open /admin. The inbox shows new submissions through the shared enquiry form, including Contact, Sales Enquiry and AI Automation quotations.
+- When inbox storage is enabled, the form confirms receipt once the enquiry is stored. The existing webhook, if configured, still attempts email delivery. Without inbox storage, the endpoint retains its webhook-only behavior.

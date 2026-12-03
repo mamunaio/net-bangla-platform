@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import React from "react";
+import React, { Suspense } from "react";
+import { EditableHero } from "@/components/ui/EditableHero";
+import { readEditorPage } from "@/lib/page-editor";
 import { Hero } from "@/components/home/Hero";
 import { LogoMarquee } from "@/components/home/LogoMarquee";
 import { Stats } from "@/components/home/Stats";
@@ -26,10 +28,15 @@ const featuredReviews = successStories.filter(({ name }) => featuredNames.has(na
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
+async function HomeHero() {
+  const { published } = await readEditorPage("home");
+  return published ? <EditableHero page="home" hero={published} /> : <Hero />;
+}
+
 export default function HomePage() {
   return (
     <main id="home">
-      <Hero />
+      <Suspense fallback={null}><HomeHero /></Suspense>
       <LogoMarquee />
       <Stats />
       <Capabilities />

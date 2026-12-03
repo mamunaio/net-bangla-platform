@@ -1,10 +1,12 @@
+import { Suspense } from "react";
+import { publicFaqQuestions } from "@/content/admin-defaults";
+import { editedFaq } from "@/lib/public-content";
 import type { Metadata } from "next";
 
 import { Button } from "@/components/ui/Button";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { PageHero } from "@/components/ui/PageHero";
-import { servicesFaq } from "@/content/services-faq";
 import { siteConfig } from "@/content/site";
 
 const path = "/faq";
@@ -18,21 +20,12 @@ export const metadata: Metadata = {
   openGraph: { title, description, url: path, siteName: siteConfig.name, type: "website" },
 };
 
-const [services, contact, ...otherQuestions] = servicesFaq;
-
-const questions = [
-  {
-    ...services,
-    answer: "We provide contact center and CRM support, B2B and B2C lead generation, SEO, digital marketing, and back-office services such as finance and accounting BPO, data analytics, visualization, and business intelligence. We also help with IT outsourcing, website and e-commerce development, UI/UX, branding, and automation.",
-  },
-  {
-    ...contact,
-    answer: `Email us at ${siteConfig.email}, call ${siteConfig.phone}, or use the Contact page to send an enquiry and find our office details.`,
-  },
-  ...otherQuestions,
-];
-
 export default function FaqPage() {
+  return <Suspense fallback={null}><FaqPageContent /></Suspense>;
+}
+
+async function FaqPageContent() {
+  const questions = await editedFaq(publicFaqQuestions);
   return (
     <main id="faq-page" className="services-division">
       <PageHero
