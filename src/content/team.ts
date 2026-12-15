@@ -1,0 +1,212 @@
+export type TeamGroup = "leadership" | "management" | "operations";
+
+export interface TeamMember {
+  id: string;
+  name: string;
+  role: string;
+  credentials?: string;
+  department?: string;
+  group: TeamGroup;
+  phones: string[];
+  email: string;
+  sharedEmail: string;
+  teamsId: string;
+  portrait?: string;
+  initials: string;
+  accentColor: string;
+  avatarGradient: string;
+}
+
+export const teamContent = {
+  seo: {
+    title: "Our Team | Net Bangla Limited",
+    description:
+      "Meet the leadership, engineering, and operations team driving Net Bangla Limited and Net Bangla Solar from our Dhaka headquarters.",
+  },
+  hero: {
+    badge: "Leadership & Operations",
+    titlePrefix: "The people behind",
+    titleHighlight: "Net Bangla.",
+    description:
+      "Experienced engineers, executives, and operations specialists delivering reliable BPO, technology, and energy solutions from our Aftabnagar, Dhaka headquarters.",
+    primaryCta: {
+      label: "Contact our team ↗",
+      href: "/contact",
+    },
+    secondaryCta: {
+      label: "About Net Bangla",
+      href: "/about",
+    },
+  },
+  office: {
+    label: "Headquarters",
+    address:
+      "Level 02 & 03, House 07, Road 11, Sector 03, Block L, Aftabnagar, Dhaka 1212",
+    teamsId: "netbangla1",
+    divisionNote: "Net Bangla Limited & Net Bangla Solar",
+  },
+  groups: [
+    {
+      id: "leadership" as TeamGroup,
+      eyebrow: "Executive Board",
+      title: "Executive",
+      titleHighlight: "leadership.",
+      description:
+        "Guiding strategy, engineering standards, and global enterprise partnerships.",
+    },
+    {
+      id: "management" as TeamGroup,
+      eyebrow: "Technical & Operations Management",
+      title: "Management",
+      titleHighlight: "team.",
+      description:
+        "Leading technical execution, project delivery, and day-to-day operational excellence.",
+    },
+    {
+      id: "operations" as TeamGroup,
+      eyebrow: "Engineering & Coordination",
+      title: "Engineering &",
+      titleHighlight: "operations.",
+      description:
+        "Dedicated specialists managing engineering projects, client coordination, and office operations.",
+    },
+  ],
+  members: [
+    {
+      id: "mamunur-rahman",
+      name: "Engr. Md. Mamunur Rahman",
+      role: "CEO",
+      credentials: "B.Sc. Engg. EEE (KUET), CIS (BUP)",
+      group: "leadership",
+      phones: ["+88 01970 711 632", "+88 01730 711 632"],
+      email: "mamun@netbanglaltd.com",
+      sharedEmail: "solar@netbanglaltd.com",
+      teamsId: "netbangla1",
+      portrait: "/brand/portrait-01.jpg",
+      initials: "MR",
+      accentColor: "#5b7bff",
+      avatarGradient: "linear-gradient(135deg, #2b4bff, #5a3cff)",
+    },
+    {
+      id: "reza-islam",
+      name: "Engr. A B M Reza Islam",
+      role: "Managing Director",
+      credentials: "B.Sc.Engg.(EEE), MBA",
+      group: "leadership",
+      phones: ["+88 01942 000 749"],
+      email: "reza@netbanglaltd.com",
+      sharedEmail: "solar@netbanglaltd.com",
+      teamsId: "netbangla1",
+      initials: "RI",
+      accentColor: "#2ee6c5",
+      avatarGradient: "linear-gradient(135deg, #2b4bff, #12d6b8)",
+    },
+    {
+      id: "kazi-fazlul-haque",
+      name: "Kazi Fazlul Haque",
+      role: "Executive Director",
+      credentials: "B.Sc. Engg, MBA, CCNA",
+      group: "leadership",
+      phones: ["+880 1550 155024"],
+      email: "fazlul@netbanglaltd.com",
+      sharedEmail: "solar@netbanglaltd.com",
+      teamsId: "netbangla1",
+      initials: "FH",
+      accentColor: "#a58bff",
+      avatarGradient: "linear-gradient(135deg, #5a3cff, #a58bff)",
+    },
+    {
+      id: "ashik-mahmud",
+      name: "Md. Ashik Mahmud",
+      role: "GM (Technical)",
+      group: "management",
+      phones: ["+880 1711 054921"],
+      email: "ashik@netbanglaltd.com",
+      sharedEmail: "solar@netbanglaltd.com",
+      teamsId: "netbangla1",
+      initials: "AM",
+      accentColor: "#2ee6c5",
+      avatarGradient: "linear-gradient(135deg, #12c9b0, #2b4bff)",
+    },
+    {
+      id: "abu-sama-kias",
+      name: "Md Abu Sama Kias",
+      role: "DGM",
+      group: "management",
+      phones: ["+88 0131 985 5960", "+60 116 432 7651"],
+      email: "a.sama@netbanglaltd.com",
+      sharedEmail: "solar@netbanglaltd.com",
+      teamsId: "netbangla1",
+      portrait: "/brand/portrait-02.png",
+      initials: "AS",
+      accentColor: "#5b7bff",
+      avatarGradient: "linear-gradient(135deg, #2b4bff, #7b3cff)",
+    },
+    {
+      id: "ahmed-martuja-shovho",
+      name: "Ahmed Martuja Shovho",
+      role: "Assistant Manager",
+      group: "management",
+      phones: ["+88 01923 730 908"],
+      email: "martuja@netbanglaltd.com",
+      sharedEmail: "solar@netbanglaltd.com",
+      teamsId: "netbangla1",
+      initials: "MS",
+      accentColor: "#ffb54d",
+      avatarGradient: "linear-gradient(135deg, #ff8a3d, #ffb54d)",
+    },
+    {
+      id: "jakir-hossain-jewel",
+      name: "Md. Jakir Hossain Jewel",
+      role: "Sr. Engineer",
+      department: "Engineering Project & Management",
+      group: "operations",
+      phones: ["+880 1911 898976"],
+      email: "jakir@netbanglaltd.com",
+      sharedEmail: "solar@netbanglaltd.com",
+      teamsId: "netbangla1",
+      initials: "JH",
+      accentColor: "#2ee6c5",
+      avatarGradient: "linear-gradient(135deg, #2ee6c5, #2b4bff)",
+    },
+    {
+      id: "homaun-kabir",
+      name: "Md. Homaun Kabir",
+      role: "Sr. Executive",
+      group: "operations",
+      phones: ["+88 01718 774 512", "+88 01960 888 926"],
+      email: "kabir@netbanglaltd.com",
+      sharedEmail: "solar@netbanglaltd.com",
+      teamsId: "netbangla1",
+      initials: "HK",
+      accentColor: "#a58bff",
+      avatarGradient: "linear-gradient(135deg, #7b3cff, #ff6f9f)",
+    },
+    {
+      id: "masum-billah",
+      name: "Md. Masum Billah",
+      role: "Office Assistant",
+      group: "operations",
+      phones: ["+880 1828 538358"],
+      email: "masum@netbanglaltd.com",
+      sharedEmail: "solar@netbanglaltd.com",
+      teamsId: "netbangla1",
+      initials: "MB",
+      accentColor: "#ff6f9f",
+      avatarGradient: "linear-gradient(135deg, #ff6f9f, #5a3cff)",
+    },
+  ] as TeamMember[],
+  cta: {
+    title: "Work directly with our team.",
+    description:
+      "Reach out to our Dhaka headquarters to discuss BPO, technology, or solar engineering partnerships.",
+    primaryCta: {
+      label: "Start a conversation ↗",
+      href: "/contact",
+    },
+    secondaryCta: {
+      label: "View business profile",
+      href: "/company-business-profile",
+    },
+  },
+};

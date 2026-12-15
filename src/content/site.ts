@@ -72,6 +72,7 @@ export const siteConfig = {
   header: {
     nav: [
       { label: "About", href: "/about" },
+      { label: "Team", href: "/team" },
       { label: "Services", href: "/services", hasDropdown: true },
       { label: "AI Automation", href: "/ai-automation", badge: "New" },
       { label: "Success Story", href: "/success-stories" },
@@ -366,6 +367,7 @@ export const siteConfig = {
     ],
     resources: [
       { label: "About", href: "/about" },
+      { label: "Team", href: "/team" },
       { label: "Contact", href: "/contact" },
       { label: "Company Business Profile", href: "/company-business-profile" },
       { label: "Business profile (PDF)", href: "/documents/Business-Profile_Net-Bangla-Limited_2025_GENERAL.pdf" },
