@@ -2591,44 +2591,6 @@ footer.ft {
   opacity: 0;
 }
 
-/* Services index spacing overrides the shared home section rhythm. */
-:is(#services-page, .services-division) {
-  --services-space: clamp(3.5rem, 6vw, 5.5rem);
-  --services-heading-gap: clamp(1.25rem, 2vw, 2rem);
-}
-
-:is(#services-page, .services-division) .services-section {
-  padding-block: var(--services-space);
-}
-
-#services-page .services-enquiry {
-  padding-top: 0;
-}
-
-#services-page :is(#service-directory, #services-faq, .services-achievements) h2 {
-  margin-bottom: var(--services-heading-gap);
-  font-size: clamp(2.25rem, 4.4vw, 4.25rem);
-  text-wrap: balance;
-}
-
-#services-page .services-achievements {
-  padding-bottom: 0;
-}
-
-#services-page #stats {
-  padding-top: 0;
-}
-
-:is(#services-page, .services-division) h1 {
-  margin-bottom: 1.25rem;
-  font-size: clamp(2.6rem, calc(2rem + 2.4vw), 4.35rem);
-  text-wrap: balance;
-}
-
-:is(#services-page, .services-division) h1 span {
-  color: #a9b9f1;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .division-faq :is(.faq-answer, .faq-trigger > span:last-child) {
     transition: none;

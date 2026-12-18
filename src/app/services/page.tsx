@@ -10,7 +10,7 @@ import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { HeroPhoto } from "@/components/ui/HeroPhoto";
 import { PageHero } from "@/components/ui/PageHero";
 import { divisionsData } from "@/content/services";
-import { servicesFaq } from "@/content/services-faq";
+import { servicesHubFaq } from "@/content/service-page-faqs";
 import { siteConfig } from "@/content/site";
 
 const enquiryHref = "/about#about-enquiry";
@@ -115,7 +115,7 @@ export default function ServicesIndexPage() {
               <h2 id="services-faq-heading" className="cx-title">Frequently asked <em>questions.</em></h2>
             </div>
           </div>
-          <FaqAccordion items={servicesFaq} />
+          <FaqAccordion items={servicesHubFaq} />
         </div>
       </section>
 

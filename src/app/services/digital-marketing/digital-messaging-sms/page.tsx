@@ -1,7 +1,7 @@
 import { BellRing, ChartNoAxesCombined, MessageSquareText } from "lucide-react";
 
 import { ContactServicePage, contactServiceMetadata, type ContactServiceContent } from "../../contact-center/contact-service-page";
-import { servicesFaq } from "@/content/services-faq";
+import { servicePageFaqs } from "@/content/service-page-faqs";
 
 const content: ContactServiceContent = {
   sectionPrefix: "digital-messaging-sms",
@@ -50,7 +50,7 @@ const content: ContactServiceContent = {
     ],
     relatedLink: { href: "/services/digital-marketing/audience-research-segmentation", label: "Explore audience research and segmentation" },
   },
-  faqs: servicesFaq,
+  faqs: servicePageFaqs["digital-messaging-sms"],
   enquiryDescription: "Tell us what messages you need to send, who should receive them, and which systems you use today.",
 };
 

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ContactServicePage, contactServiceMetadata, type ContactServiceContent } from "../../contact-center/contact-service-page";
 import { divisionsData, getDivisionBySlug, getServicePagePath } from "@/content/services";
 import { servicesFaq } from "@/content/services-faq";
+import { servicePageFaqs } from "@/content/service-page-faqs";
 import { serviceCapabilities } from "./capabilities";
 
 type PageProps = { params: Promise<{ division: string; service: string }> };
@@ -84,7 +85,7 @@ function getContent({ division: divisionSlug, service: serviceSlug }: Awaited<Pa
       notes: service.deliverables,
       relatedLink: relatedPath && related ? { href: relatedPath, label: `Explore ${related.title}` } : undefined,
     },
-    faqs: servicesFaq,
+    faqs: servicePageFaqs[service.slug] ?? servicesFaq,
     enquiryDescription: "Tell us what you want to achieve and where you need support. We’ll use your requirements to discuss a scope for the work.",
   };
 }

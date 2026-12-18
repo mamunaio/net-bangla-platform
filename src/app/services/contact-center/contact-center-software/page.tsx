@@ -3,7 +3,7 @@ import { Stats } from "@/components/home/Stats";
 import { ClientQuotes } from "@/components/corporate/HomeSections";
 import { siteConfig } from "@/content/site";
 import { contactCenterSoftwarePath, liveChatEmailServicePath } from "@/content/services";
-import { servicesFaq } from "@/content/services-faq";
+import { servicePageFaqs } from "@/content/service-page-faqs";
 import { ContactServicePage, contactServiceMetadata, type ContactServiceContent } from "../contact-service-page";
 
 const content: ContactServiceContent = {
@@ -89,7 +89,7 @@ const content: ContactServiceContent = {
     },
     relatedLink: { href: liveChatEmailServicePath, label: "Explore live chat and email support" },
   },
-  faqs: servicesFaq,
+  faqs: servicePageFaqs["contact-center-software"],
   enquiryDescription: "Tell us about your current platform, the channels you support, and what you want to improve so we can discuss an implementation plan.",
 };
 

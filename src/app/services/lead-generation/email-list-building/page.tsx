@@ -2,7 +2,7 @@ import { ClipboardCheck, ListFilter, MailPlus } from "lucide-react";
 
 import { ContactServicePage, contactServiceMetadata, type ContactServiceContent } from "../../contact-center/contact-service-page";
 import { emailListBuildingServicePath, webResearchServicePath } from "@/content/services";
-import { servicesFaq } from "@/content/services-faq";
+import { servicePageFaqs } from "@/content/service-page-faqs";
 
 const content: ContactServiceContent = {
   sectionPrefix: "email-list-building",
@@ -56,7 +56,7 @@ const content: ContactServiceContent = {
     },
     relatedLink: { href: webResearchServicePath, label: "Explore web research" },
   },
-  faqs: servicesFaq,
+  faqs: servicePageFaqs["email-list-building"],
   enquiryDescription: "Tell us about your audience, your email platform, and whether you need help with new signups, list cleanup, or segmentation.",
 };
 

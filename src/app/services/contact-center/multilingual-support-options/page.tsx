@@ -1,6 +1,6 @@
 import { ClipboardCheck, Globe, Headset, Languages, Route, UsersRound } from "lucide-react";
 import { liveChatEmailServicePath, multilingualSupportServicePath } from "@/content/services";
-import { servicesFaq } from "@/content/services-faq";
+import { servicePageFaqs } from "@/content/service-page-faqs";
 import { ContactServicePage, contactServiceMetadata, type ContactServiceContent } from "../contact-service-page";
 
 const content: ContactServiceContent = {
@@ -69,7 +69,7 @@ const content: ContactServiceContent = {
     },
     relatedLink: { href: liveChatEmailServicePath, label: "Explore live chat and email support" },
   },
-  faqs: servicesFaq,
+  faqs: servicePageFaqs["multilingual-support-options"],
   enquiryDescription: "Tell us the languages, markets, channels, and hours you need to cover so we can discuss a support plan.",
 };
 

@@ -5,7 +5,7 @@ import { ChartNoAxesCombined, Database, GraduationCap, Search } from "lucide-rea
 
 import { ContactServicePage, contactServiceMetadata, type ContactServiceContent } from "../../contact-center/contact-service-page";
 import { webResearchServicePath } from "@/content/services";
-import { servicesFaq } from "@/content/services-faq";
+import { servicePageFaqs } from "@/content/service-page-faqs";
 
 const content: ContactServiceContent = {
   sectionPrefix: "web-research",
@@ -63,13 +63,7 @@ const content: ContactServiceContent = {
       alt: "Shipping cranes and a city skyline at a commercial port",
     },
   },
-  faqs: [
-    {
-      ...servicesFaq[0],
-      answer: "Net Bangla Ltd provides BPO, contact center and CRM support, finance and accounting BPO, IT outsourcing, data analytics and visualization, business intelligence, website development and UI/UX design, e-commerce solutions, B2B and B2C lead generation, digital marketing, graphic design, and branding.",
-    },
-    ...servicesFaq.slice(1),
-  ],
+  faqs: servicePageFaqs["web-research"],
   enquiryDescription: "Tell us what you need to research, which markets or companies to cover, and how you want the findings delivered.",
 };
 
