@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { ChevronRight } from "lucide-react";
 
 export interface BreadcrumbItem {
   label: string;
@@ -38,21 +39,19 @@ export function Breadcrumbs({ items, className = "" }: BreadcrumbsProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <nav aria-label="Breadcrumb" className={`flex items-center gap-2 text-sm text-[var(--muted)] ${className}`}>
-        <Link href="/" className="hover:text-white transition-colors">
-          Home
-        </Link>
+      <nav aria-label="Breadcrumb" className={`cx-crumbs ${className}`}>
+        <Link href="/">Home</Link>
         {items.map((item, index) => {
           const isLast = index === items.length - 1;
           return (
             <React.Fragment key={index}>
-              <span className="opacity-40" aria-hidden="true">/</span>
+              <ChevronRight aria-hidden="true" />
               {isLast || !item.href ? (
-                <span className="text-[#f1f4ff] font-medium" aria-current="page">
+                <span aria-current="page">
                   {item.label}
                 </span>
               ) : (
-                <Link href={item.href} className="hover:text-white transition-colors">
+                <Link href={item.href}>
                   {item.label}
                 </Link>
               )}

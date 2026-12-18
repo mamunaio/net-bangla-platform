@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  /** primary, white and cta are the filled button; ghost is the outlined one. */
   variant?: "primary" | "white" | "ghost" | "cta";
   href?: string;
   children: React.ReactNode;
@@ -15,72 +16,19 @@ export function Button({
   className = "",
   ...props
 }: ButtonProps) {
-  const baseClasses =
-    "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-200 cursor-pointer text-center select-none";
-
-  let variantClasses = "";
-  if (variant === "cta") {
-    // Header cta with light sweep
-    variantClasses =
-      "relative px-6 py-3 text-white overflow-hidden bg-gradient-to-r from-[#2457c5] to-[#2c4f99] shadow-[0_10px_30px_-10px_#2457c5] hover:shadow-[0_14px_35px_-8px_#2457c5]";
-  } else if (variant === "white") {
-    // White pill button (pbtn)
-    variantClasses =
-      "pbtn px-7 py-4 bg-white !text-[#060d28] hover:-translate-y-0.5 hover:shadow-[0_14px_40px_-10px_#5b8ad8]";
-  } else if (variant === "ghost") {
-    // Glass ghost button (gbtn)
-    variantClasses =
-      "gbtn px-7 py-4 text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.28)] bg-[rgba(255,255,255,0.04)] hover:bg-[rgba(255,255,255,0.1)] hover:-translate-y-0.5";
-  } else {
-    // Primary gradient
-    variantClasses =
-      "px-7 py-4 text-white bg-gradient-to-r from-[#2457c5] to-[#2c4f99] shadow-[0_10px_30px_-10px_#2457c5] hover:shadow-[0_14px_35px_-8px_#2457c5] hover:-translate-y-0.5";
-  }
-
-  const combinedClass = `${baseClasses} ${variantClasses} ${className}`;
+  const combinedClass = `cx-btn ${variant === "ghost" ? "cx-btn-outline" : "cx-btn-primary"} ${className}`;
 
   if (href) {
     const isInternal = href.startsWith("#") || href.startsWith("/");
     if (isInternal) {
-      return (
-        <Link href={href} className={combinedClass}>
-          {variant === "cta" && (
-            <span
-              className="cta-sweep"
-              aria-hidden="true"
-            />
-          )}
-          {children}
-        </Link>
-      );
+      return <Link href={href} className={combinedClass}>{children}</Link>;
     }
     return (
-      <a
-        href={href}
-        className={combinedClass}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        {variant === "cta" && (
-          <span
-            className="cta-sweep"
-            aria-hidden="true"
-          />
-        )}
+      <a href={href} className={combinedClass} target="_blank" rel="noopener noreferrer">
         {children}
       </a>
     );
   }
 
-  return (
-    <button className={combinedClass} {...props}>
-      {variant === "cta" && (
-        <span
-          className="cta-sweep"
-          aria-hidden="true"
-        />
-      )}
-      {children}
-    </button>
-  );
+  return <button className={combinedClass} {...props}>{children}</button>;
 }

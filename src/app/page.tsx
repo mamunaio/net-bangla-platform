@@ -1,29 +1,21 @@
 import type { Metadata } from "next";
-import React, { Suspense } from "react";
+import { Suspense } from "react";
 import { readEditorPage } from "@/lib/page-editor";
 import { Hero } from "@/components/home/Hero";
-import { LogoMarquee } from "@/components/home/LogoMarquee";
-import { Stats } from "@/components/home/Stats";
-import { Capabilities } from "@/components/home/Capabilities";
-import { WorkstationFloor } from "@/components/home/WorkstationFloor";
-import { IndustriesMarquee } from "@/components/home/IndustriesMarquee";
-import { Testimonials } from "@/components/home/Testimonials";
-import { Accountability } from "@/components/home/Accountability";
-import { ContactCta } from "@/components/home/ContactCta";
-
-import { successStories } from "@/content/success-stories";
-
-const featuredNames = new Set([
-  "Marc Zaragoza", "Dr. Duke Chowdhury", "Thuy Doan", "Mahfuz Chanchal",
-  "Prasad Siriwardena", "NESCO, Bogura", "BGMEA",
-  "Bangladesh Submarine Cable Company Limited (BSCCL)",
-]);
-
-const featuredReviews = successStories.filter(({ name }) => featuredNames.has(name)).map(({ name, role, quote, rating }) => ({
-  name, role, quote, rating,
-  initials: name.match(/[A-Z]/g)?.slice(0, 2).join("") ?? name.slice(0, 2),
-  verified: false,
-}));
+import {
+  ActionBand,
+  AiProcess,
+  AiSpotlight,
+  ClientLogos,
+  ClientQuotes,
+  Credentials,
+  Industries,
+  KeyFigures,
+  ServiceAreas,
+  WhyNetBangla,
+} from "@/components/corporate/HomeSections";
+import { ContactSection } from "@/components/corporate/ContactSection";
+import { siteConfig } from "@/content/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -35,16 +27,19 @@ async function HomeHero() {
 
 export default function HomePage() {
   return (
-    <main id="home">
+    <main id="home" className="cx-page">
       <Suspense fallback={<Hero />}><HomeHero /></Suspense>
-      <LogoMarquee />
-      <Stats />
-      <Capabilities />
-      <WorkstationFloor />
-      <IndustriesMarquee />
-      <Testimonials additionalItems={featuredReviews} autoplayDelay={2500} />
-      <Accountability />
-      <ContactCta />
+      <AiSpotlight />
+      <AiProcess />
+      <ClientLogos />
+      <KeyFigures />
+      <ServiceAreas />
+      <WhyNetBangla />
+      <Industries />
+      <ClientQuotes reviews={siteConfig.testimonials.items} />
+      <Credentials />
+      <ActionBand />
+      <ContactSection />
     </main>
   );
 }

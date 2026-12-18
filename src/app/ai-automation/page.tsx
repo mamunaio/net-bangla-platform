@@ -3,10 +3,10 @@ import Image from "next/image";
 import { Cable, ChartNoAxesCombined, Code2, Database, Layers3, ShieldCheck, Smartphone, Sun, Workflow } from "lucide-react";
 
 import { EnquiryForm } from "@/app/about/enquiry-form";
-import { LogoMarquee } from "@/components/home/LogoMarquee";
+import { ClientLogos } from "@/components/corporate/HomeSections";
 import { Button } from "@/components/ui/Button";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
-import { GlassCard } from "@/components/ui/GlassCard";
+import { HeroPhoto } from "@/components/ui/HeroPhoto";
 import { PageHero } from "@/components/ui/PageHero";
 import { siteConfig } from "@/content/site";
 
@@ -59,7 +59,7 @@ const flow = [
 
 export default function AiAutomationPage() {
   return (
-    <main className="services-division" id="ai-automation-page">
+    <main className="cx-page" id="ai-automation-page">
       <PageHero
         titlePrefix="Enterprise ERP &"
         titleHighlight="AI Automation"
@@ -68,81 +68,99 @@ export default function AiAutomationPage() {
         primaryCta={{ label: "Explore solutions", href: "#automation-solutions" }}
         secondaryCta={{ label: "Request a quotation", href: "#automation-enquiry" }}
         visual={
-          <GlassCard className="w-full max-w-[30rem] p-5 sm:p-7">
-            <h2 className="display mb-4 text-xl font-bold">How your systems connect</h2>
-            <ol className="grid gap-3">
-              {flow.map(({ label, description, icon: Icon }) => (
-                <li key={label} className="flex items-center gap-3 rounded-2xl border border-[var(--line)] bg-[#080f27] p-3 sm:p-4">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#3a6fd826] text-[#b5c6ff]"><Icon size={20} aria-hidden="true" /></span>
+          <>
+            <HeroPhoto src={photo.url} alt={photo.alt} width={photo.width} height={photo.height} />
+            <div className="cx-hero-flow">
+              <h2>How your systems connect</h2>
+              <ol>
+                {flow.map(({ label, description, icon: Icon }) => (
+                  <li key={label}>
+                    <span className="cx-hero-flow-icon"><Icon aria-hidden="true" /></span>
+                    <div>
+                      <strong>{label}</strong>
+                      <p>{description}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </>
+        }
+      />
+
+      <ClientLogos />
+
+      <section id="automation-solutions" aria-labelledby="automation-solutions-heading" className="cx-section">
+        <div className="cx-wrap">
+          <div className="cx-head">
+            <div>
+              <span className="cx-eyebrow">Solutions</span>
+              <h2 id="automation-solutions-heading" className="cx-title">Enterprise <em>solutions.</em></h2>
+            </div>
+          </div>
+          <ul className="cx-caps" data-count={services.length}>
+            {services.map(({ name, description, icon: Icon }) => (
+              <li key={name}>
+                <div className="cx-card cx-cap">
+                  <span className="cx-card-icon"><Icon aria-hidden="true" /></span>
+                  <h3>{name}</h3>
+                  <p>{description}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="cx-section cx-section-alt" aria-labelledby="automation-delivery-heading">
+        <div className="cx-wrap cx-split">
+          <div className="cx-split-media">
+            <Image src="/home/meeting-main.jpg" alt="Team members discussing a project plan in a meeting" width={2000} height={1333} sizes="(max-width: 980px) 100vw, 560px" />
+          </div>
+          <div>
+            <span className="cx-eyebrow">Delivery</span>
+            <h2 id="automation-delivery-heading" className="cx-title">From workflow to <em>rollout.</em></h2>
+            <ol className="cx-vsteps">
+              {stages.map(({ title, description }, index) => (
+                <li key={title}>
+                  <span className="cx-vstep-num" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
                   <div>
-                    <strong className="text-white">{label}</strong>
-                    <p className="mt-1 text-sm text-[#b5c0e2]">{description}</p>
+                    <h3>{title}</h3>
+                    <p>{description}</p>
                   </div>
                 </li>
               ))}
             </ol>
-          </GlassCard>
-        }
-      />
-
-      <LogoMarquee />
-
-      <section id="automation-solutions" aria-labelledby="automation-solutions-heading" className="w services-section scroll-mt-24">
-        <div className="division-heading">
-          <h2 id="automation-solutions-heading" className="t2 display">Enterprise <span>solutions.</span></h2>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map(({ name, description, icon: Icon }, index) => (
-            <GlassCard key={name} className={`hover-panel min-w-0 p-5 sm:p-7 ${index === services.length - 1 ? "sm:col-span-2 lg:col-span-3" : ""}`}>
-              <span className="mb-4 grid size-11 place-items-center rounded-xl border border-[#7a96c940] bg-[#7a96c914] text-[#b5c6ff]">
-                <Icon size={22} aria-hidden="true" />
-              </span>
-              <h3 className="display text-xl font-bold text-white">{name}</h3>
-              <p className="mt-2 max-w-3xl leading-relaxed text-[#b5c0e2]">{description}</p>
-            </GlassCard>
-          ))}
-        </div>
-      </section>
-
-      <section className="services-section border-y border-[var(--line)]" aria-labelledby="automation-delivery-heading">
-        <div className="w grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
-          <div className="hover-media relative aspect-[4/3] overflow-hidden rounded-[30px] border border-[var(--line)]">
-            <Image src={photo.url} alt={photo.alt} fill sizes="(min-width: 1024px) 50vw, 92vw" className="object-cover object-[70%_center]" />
-          </div>
-          <div className="min-w-0">
-            <h2 id="automation-delivery-heading" className="t2 display">From workflow to <span>rollout.</span></h2>
-            <ol className="mt-6 space-y-4">
-              {stages.map(({ title, description }) => (
-                <li key={title} className="border-l-2 border-[#7a96c980] pl-4">
-                  <h3 className="display text-lg font-bold text-white">{title}</h3>
-                  <p className="mt-1 leading-relaxed text-[#b5c0e2]">{description}</p>
-                </li>
-              ))}
-            </ol>
           </div>
         </div>
       </section>
 
-      <section className="services-section division-faq" aria-labelledby="automation-faq-heading">
-        <div className="w">
-          <div className="division-heading">
-            <h2 id="automation-faq-heading" className="t2 display">Frequently asked <span>questions.</span></h2>
+      <section className="cx-section" aria-labelledby="automation-faq-heading">
+        <div className="cx-wrap cx-narrow">
+          <div className="cx-head">
+            <div>
+              <span className="cx-eyebrow">FAQ</span>
+              <h2 id="automation-faq-heading" className="cx-title">Frequently asked <em>questions.</em></h2>
+            </div>
           </div>
           <FaqAccordion items={faqs} />
         </div>
       </section>
 
-      <section id="automation-enquiry" className="w services-section scroll-mt-24" aria-labelledby="automation-enquiry-heading">
-        <div className="grid gap-7 rounded-[30px] border border-[#7a96c94d] bg-gradient-to-br from-[#1e2f4d] to-[#122239] p-5 sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-12">
-          <div className="min-w-0">
-            <h2 id="automation-enquiry-heading" className="t2 display">Get an <span>automation proposal.</span></h2>
-            <p className="mt-4 max-w-md leading-relaxed text-[#dce4ff]">Share the workflow, systems, and timeline you have in mind so we can discuss the scope and prepare a quotation.</p>
-            <div className="mt-6 flex flex-wrap gap-3">
+      <section id="automation-enquiry" className="cx-section cx-section-alt" aria-labelledby="automation-enquiry-heading">
+        <div className="cx-wrap cx-contact">
+          <div>
+            <span className="cx-eyebrow">Quotation</span>
+            <h2 id="automation-enquiry-heading" className="cx-title">Get an <em>automation proposal.</em></h2>
+            <p className="cx-lead">Share the workflow, systems, and timeline you have in mind so we can discuss the scope and prepare a quotation.</p>
+            <div className="cx-btn-row">
               <Button href="tel:+8801970711632" variant="white">Call us</Button>
               <Button href="https://wa.me/8801970711632" variant="ghost">WhatsApp</Button>
             </div>
           </div>
-          <EnquiryForm email={siteConfig.email} projectServices={services.map(({ name }) => name)} />
+          <div className="cx-form-card">
+            <EnquiryForm email={siteConfig.email} projectServices={services.map(({ name }) => name)} />
+          </div>
         </div>
       </section>
     </main>

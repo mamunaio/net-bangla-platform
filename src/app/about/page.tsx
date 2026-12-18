@@ -1,17 +1,15 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowDown, ArrowUpRight, Phone } from "lucide-react";
-import { Accountability } from "@/components/home/Accountability";
-import { LogoMarquee } from "@/components/home/LogoMarquee";
-import { Button } from "@/components/ui/Button";
-import { GlassCard } from "@/components/ui/GlassCard";
+import { Compass, Target } from "lucide-react";
+import { PageHero } from "@/components/corporate/PageHero";
+import { ClientLogos, Credentials } from "@/components/corporate/HomeSections";
+import { ContactSection } from "@/components/corporate/ContactSection";
+import { CountUp } from "@/components/ui/CountUp";
 import { aboutContent } from "@/content/about";
-import { siteConfig } from "@/content/site";
-import { EnquiryForm } from "./enquiry-form";
 
 const aboutTitle = "About Net Bangla Limited | Technology, Business Services & Infrastructure";
 const aboutDescription = "Meet the leadership of Net Bangla Limited and learn about our technology, business services and infrastructure solutions, vision, mission and industry memberships.";
-const aboutImage = { url: "/assets/operations.jpg", width: 550, height: 245, alt: "Teams working across an open operations floor" };
+const aboutImage = { url: "/why-choose-us/fauxels.jpg", width: 2400, height: 1600, alt: "Two Net Bangla colleagues celebrating a project milestone" };
 
 export const metadata: Metadata = {
   title: aboutTitle,
@@ -34,75 +32,90 @@ export const metadata: Metadata = {
   },
 };
 
+/** "120+" → 120 and "+", so the figure can count up. */
+function splitFigure(value: string) {
+  const match = value.match(/^(\d+)(.*)$/);
+  return match ? { end: Number(match[1]), suffix: match[2] } : null;
+}
+
 export default function AboutPage() {
-  const { introduction, achievements, leadership, mission, vision, certificates } = aboutContent;
-  const { email, phone } = siteConfig;
-  const phoneHref = `tel:${phone.replace(/[^\d+]/g, "").replace(/^\+8800/, "+880")}`;
+  const { introduction, achievements, leadership, mission, vision } = aboutContent;
+  const [lead, ...story] = introduction;
 
   return (
-    <main id="about-page" className="relative">
-      <section className="relative isolate overflow-hidden pb-14 pt-16 md:pb-20 md:pt-24">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_80%_35%,#293da45c,transparent_60%)]"
-        />
-        <div className="w grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
-          <div>
-            <h1 className="display text-[clamp(2.8rem,6vw,5.25rem)] font-extrabold leading-[0.98] tracking-[-0.055em]">
-              About <span className="bg-gradient-to-r from-[#86a6d6] to-[#ad98ff] bg-clip-text text-transparent">Net Bangla</span> Limited
-            </h1>
-            <div className="mt-6 max-w-xl space-y-3 text-base leading-relaxed text-[#b5c0e2] md:text-lg">
-              {introduction.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-            </div>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button href="#about-enquiry" variant="white">Get a proposal <ArrowUpRight size={17} aria-hidden="true" /></Button>
-              <Button href="#leadership" variant="ghost">Meet our leadership <ArrowDown size={17} aria-hidden="true" /></Button>
-            </div>
+    <main id="about-page" className="cx-page">
+      <PageHero
+        id="about-title"
+        crumb="About"
+        eyebrow="About us"
+        title="About"
+        highlight="Net Bangla Limited"
+        lead={lead}
+        primary={{ label: "Get a proposal", href: "#about-enquiry" }}
+        secondary={{ label: "Meet our leadership", href: "#leadership" }}
+        image={{ src: aboutImage.url, alt: aboutImage.alt, width: aboutImage.width, height: aboutImage.height }}
+      />
+
+      <section className="cx-section" aria-labelledby="who-title">
+        <div className="cx-wrap cx-split">
+          <div className="cx-split-media">
+            <Image src="/home/meeting-main.jpg" alt="Net Bangla team in a planning meeting" width={2000} height={1333} sizes="(max-width: 980px) 100vw, 560px" />
           </div>
-          <div className="hover-media relative aspect-[4/3] overflow-hidden rounded-[30px] border border-[var(--line)] shadow-[0_25px_65px_#020511]">
-            <Image
-              src="/assets/operations.jpg"
-              alt="Teams working across an open operations floor"
-              fill
-              sizes="(min-width: 1024px) 50vw, 92vw"
-              className="object-cover"
-              preload
-            />
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0e1a2e6b] to-transparent" />
+          <div>
+            <span className="cx-eyebrow">Who we are</span>
+            <h2 id="who-title" className="cx-title">A long-term partner for organizations that depend on us</h2>
+            <div className="cx-prose">
+              {story.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </div>
           </div>
         </div>
       </section>
 
-      <LogoMarquee />
+      <ClientLogos />
 
-      <section className="w py-16 md:py-24" aria-labelledby="about-achievements">
-        <h2 id="about-achievements" className="t2 display mb-7">Our achievements</h2>
-        <dl className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
-          {achievements.map(({ value, label }) => (
-            <div key={label} className="about-stat flex min-w-0 flex-col-reverse gap-2 rounded-[24px] border border-[var(--line)] bg-white/[0.04] p-4 md:p-6">
-              <dt className="text-sm leading-snug text-[#b5c0e2] md:text-base">{label}</dt>
-              <dd className="display text-3xl font-extrabold tracking-tight text-[#9bb4d9] sm:text-4xl lg:text-5xl">{value}</dd>
+      <section className="cx-section cx-section-alt" aria-labelledby="about-achievements">
+        <div className="cx-wrap">
+          <div className="cx-head">
+            <div>
+              <span className="cx-eyebrow">Track record</span>
+              <h2 id="about-achievements" className="cx-title">Our achievements</h2>
             </div>
-          ))}
-        </dl>
+          </div>
+          <dl className="cx-stats">
+            {achievements.map(({ value, label }) => {
+              const figure = splitFigure(value);
+              return (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{figure ? <CountUp end={figure.end} suffix={figure.suffix} /> : value}</dd>
+                </div>
+              );
+            })}
+          </dl>
+        </div>
       </section>
 
-      <section id="leadership" className="scroll-mt-24 border-t border-[var(--line)] py-16 md:py-24">
-        <div className="w">
-          <h2 className="t2 display mb-8">Meet our <span>leadership.</span></h2>
-          <div className="grid gap-5 lg:grid-cols-2">
+      <section id="leadership" className="cx-section" aria-labelledby="leadership-title">
+        <div className="cx-wrap">
+          <div className="cx-head">
+            <div>
+              <span className="cx-eyebrow">Leadership</span>
+              <h2 id="leadership-title" className="cx-title">Meet our leadership</h2>
+            </div>
+          </div>
+          <div className="cx-leaders">
             {leadership.map(({ name, role, portrait, bio }) => (
-              <article key={name} className="hover-panel hover-media flex flex-col rounded-[30px] border border-[var(--line)] bg-white/[0.04] p-5 sm:p-8">
-                <div className="flex items-center gap-4 sm:gap-6">
-                  <div className="relative size-24 shrink-0 overflow-hidden rounded-[22px] bg-[#131d46] sm:size-32">
-                    <Image src={portrait} alt="" fill sizes="128px" className="object-cover object-top" />
+              <article key={name} className="cx-leader">
+                <header>
+                  <div className="cx-leader-photo">
+                    <Image src={portrait} alt={`Portrait of ${name}`} fill sizes="112px" />
                   </div>
                   <div>
-                    <h3 className="display text-xl font-bold leading-tight sm:text-2xl">{name}</h3>
-                    <p className="mt-2 text-sm text-[#9bb4d9]">{role}</p>
+                    <h3>{name}</h3>
+                    <span>{role}</span>
                   </div>
-                </div>
-                <div className="mt-6 space-y-3 text-base leading-relaxed text-[#b5c0e2]">
+                </header>
+                <div className="cx-prose">
                   {bio.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                 </div>
               </article>
@@ -111,39 +124,32 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="w grid gap-5 pb-16 md:grid-cols-2 md:pb-24" aria-label="Vision and mission">
-        <div className="hover-panel flex flex-col justify-center rounded-[30px] border border-[#7a96c94d] bg-gradient-to-br from-[#1d2e4b] to-[#132238] p-6 md:p-9">
-          <h2 className="display mb-4 text-3xl font-bold">Our Vision</h2>
-          <p className="text-lg leading-relaxed text-[#dce4ff] md:text-xl">{vision}</p>
-        </div>
-        <GlassCard className="hover-panel p-6 md:p-9">
-          <h2 className="display mb-4 text-3xl font-bold">Our Mission</h2>
-          <p className="text-base leading-relaxed text-[#b5c0e2]">{mission}</p>
-        </GlassCard>
-      </section>
-
-      <div className="border-t border-[var(--line)] py-16 md:py-24">
-        <Accountability id="about-memberships" contactHref="#about-enquiry" certificates={certificates} />
-      </div>
-
-      <section id="about-enquiry" className="w scroll-mt-24 pb-16 md:pb-24">
-        <div className="grid gap-8 rounded-[30px] border border-[#7a96c94d] bg-gradient-to-br from-[#1e2f4d] to-[#122239] p-5 sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-12">
-          <div>
-            <h2 className="t2 display">Ready to grow? <span>Get your proposal.</span></h2>
-            <p className="my-5 max-w-md text-base leading-relaxed text-[#dce4ff]">
-              Tell us what you’re looking to improve. We’ll work with you to put together a proposal for your operations, technology, or growth needs.
-            </p>
-            <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-[#dce4ff]">
-              <a href={phoneHref} className="inline-flex items-center gap-2 hover:underline"><Phone size={16} aria-hidden="true" /> {phone}</a>
-              <a href={`mailto:${email}`} className="hover:underline">{email}</a>
-            </div>
+      <section className="cx-section cx-section-alt" aria-label="Vision and mission">
+        <div className="cx-wrap cx-purpose">
+          <div className="cx-purpose-vision">
+            <span className="cx-purpose-icon"><Compass aria-hidden="true" /></span>
+            <h2>Our Vision</h2>
+            <p>{vision}</p>
           </div>
-          <div>
-            <h3 className="display mb-4 text-xl font-bold">Tell us about your project</h3>
-            <EnquiryForm email={email} />
+          <div className="cx-purpose-mission">
+            <span className="cx-purpose-icon"><Target aria-hidden="true" /></span>
+            <h2>Our Mission</h2>
+            <p>{mission}</p>
           </div>
         </div>
       </section>
+
+      <Credentials />
+
+      <ContactSection
+        id="about-enquiry"
+        source="website"
+        copy={{
+          eyebrow: "Work with us",
+          title: "Ready to grow? Get your proposal.",
+          lead: "Tell us what you’re looking to improve. We’ll work with you to put together a proposal for your operations, technology, or growth needs.",
+        }}
+      />
     </main>
   );
 }

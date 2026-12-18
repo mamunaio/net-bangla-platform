@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { ArrowUpRight, Download, FileText } from "lucide-react";
+import { divisionIcon } from "@/components/corporate/divisionIcons";
 import { Stats } from "@/components/home/Stats";
 import { Button } from "@/components/ui/Button";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
-import { GlassCard } from "@/components/ui/GlassCard";
 import { PageHero } from "@/components/ui/PageHero";
 import { divisionsData } from "@/content/services";
 import { siteConfig } from "@/content/site";
@@ -29,7 +30,7 @@ const profileQuestions = [
 
 export default function CompanyBusinessProfilePage() {
   return (
-    <main id="business-profile-page" className="services-division">
+    <main id="business-profile-page" className="cx-page">
       <PageHero
         titlePrefix="Company"
         titleHighlight="Business Profile"
@@ -39,54 +40,79 @@ export default function CompanyBusinessProfilePage() {
         secondaryCta={{ label: "Discuss your project", href: "/sales-enquiry" }}
       />
 
-      <section id="profile-document" className="w services-section scroll-mt-28" aria-labelledby="profile-document-title">
-        <GlassCard className="overflow-hidden p-4 sm:p-7">
-          <div className="mb-5 flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <h2 id="profile-document-title" className="display text-2xl font-bold text-white">2025 Company Profile</h2>
-              <p className="mt-2 text-sm text-[#b5c0e2]">PDF · 3 MB</p>
+      <section id="profile-document" className="cx-section cx-section-alt" aria-labelledby="profile-document-title">
+        <div className="cx-wrap">
+          <div className="cx-doc">
+            <div className="cx-doc-head">
+              <div className="cx-doc-name">
+                <span className="cx-card-icon"><FileText aria-hidden="true" /></span>
+                <div>
+                  <h2 id="profile-document-title">2025 Company Profile</h2>
+                  <p>PDF · 3 MB</p>
+                </div>
+              </div>
+              <div className="cx-btn-row cx-doc-actions">
+                <a href={pdf} target="_blank" rel="noopener noreferrer" className="cx-btn cx-btn-outline">Open PDF <ArrowUpRight aria-hidden="true" /></a>
+                <a href={pdf} download className="cx-btn cx-btn-primary">Download PDF <Download aria-hidden="true" /></a>
+              </div>
             </div>
-            <div className="flex flex-wrap gap-2">
-              <a href={pdf} target="_blank" rel="noopener noreferrer" className="gbtn inline-flex min-h-11 items-center rounded-full border border-[var(--line)] px-4 py-2 text-sm font-semibold hover:bg-white/10">Open PDF ↗</a>
-              <a href={pdf} download className="pbtn inline-flex min-h-11 items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#060d28] hover:shadow-lg">Download PDF</a>
-            </div>
+            <iframe title="Net Bangla Limited 2025 Company Profile PDF" src={pdf} loading="lazy" />
           </div>
-          <iframe title="Net Bangla Limited 2025 Company Profile PDF" src={pdf} loading="lazy" className="block h-[65vh] min-h-[300px] w-full rounded-xl border border-[var(--line)] bg-[#0e1a2e] sm:h-[75vh]" />
-        </GlassCard>
+        </div>
       </section>
 
-      <section className="w services-section" aria-labelledby="profile-services-title">
-        <h2 id="profile-services-title" className="division-heading t2 display">Explore our <span>services.</span></h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {divisionsData.map(({ slug, title, description }) => (
-            <Link key={slug} href={`/services/${slug}`} className="hover-panel rounded-2xl border border-[var(--line)] bg-white/[0.04] p-5">
-              <h3 className="display text-lg font-bold text-white">{title} ↗</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#b5c0e2]">{description}</p>
-            </Link>
-          ))}
+      <section className="cx-section" aria-labelledby="profile-services-title">
+        <div className="cx-wrap">
+          <div className="cx-head">
+            <div>
+              <span className="cx-eyebrow">Services</span>
+              <h2 id="profile-services-title" className="cx-title">Explore our <em>services.</em></h2>
+            </div>
+          </div>
+          <ul className="cx-cards">
+            {divisionsData.map(({ slug, title, description }) => {
+              const Icon = divisionIcon(slug);
+              return (
+                <li key={slug}>
+                  <Link href={`/services/${slug}`} className="cx-card cx-cap">
+                    <span className="cx-card-icon"><Icon aria-hidden="true" /></span>
+                    <h3>{title} <ArrowUpRight aria-hidden="true" className="cx-inline-arrow" /></h3>
+                    <p>{description}</p>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </section>
 
       <Stats heading="Our achievements" />
 
-      <section className="w services-section" aria-labelledby="profile-credentials-title">
-        <GlassCard className="flex flex-wrap items-center justify-between gap-5 p-5 sm:p-8">
-          <div>
-            <h2 id="profile-credentials-title" className="display text-2xl font-bold text-white">Registration and memberships</h2>
-            <p className="mt-2 max-w-xl leading-relaxed text-[#b5c0e2]">View our BTRC call center and BPO registration and our BASIS and BACCO membership documents.</p>
+      <section className="cx-section" aria-labelledby="profile-credentials-title">
+        <div className="cx-wrap">
+          <div className="cx-help-card">
+            <div>
+              <h2 id="profile-credentials-title">Registration and memberships</h2>
+              <p>View our BTRC call center and BPO registration and our BASIS and BACCO membership documents.</p>
+            </div>
+            <Button href="/our-certification" variant="ghost">View credentials</Button>
           </div>
-          <Button href="/our-certification" variant="ghost">View credentials</Button>
-        </GlassCard>
+        </div>
       </section>
 
-      <section className="services-section division-faq" aria-labelledby="profile-faq-title">
-        <div className="w">
-          <h2 id="profile-faq-title" className="division-heading t2 display">Frequently asked <span>questions.</span></h2>
+      <section className="cx-section cx-section-alt" aria-labelledby="profile-faq-title">
+        <div className="cx-wrap cx-narrow">
+          <div className="cx-head">
+            <div>
+              <span className="cx-eyebrow">FAQ</span>
+              <h2 id="profile-faq-title" className="cx-title">Frequently asked <em>questions.</em></h2>
+            </div>
+          </div>
           <FaqAccordion items={profileQuestions} />
-          <GlassCard className="mt-6 flex flex-wrap items-center justify-between gap-4 p-5 sm:p-7">
-            <p className="text-[#dce4ff]">Need more information about our company or services?</p>
+          <div className="cx-help-card">
+            <p>Need more information about our company or services?</p>
             <Button href="/contact" variant="white">Contact us</Button>
-          </GlassCard>
+          </div>
         </div>
       </section>
     </main>

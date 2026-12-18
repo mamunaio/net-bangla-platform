@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Phone, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, Check, Mail, Phone, type LucideIcon } from "lucide-react";
 import { EnquiryForm } from "@/app/about/enquiry-form";
-import { LogoMarquee } from "@/components/home/LogoMarquee";
+import { ClientLogos } from "@/components/corporate/HomeSections";
 import { FaqAccordion, type FaqItem } from "@/components/ui/FaqAccordion";
-import { GlassCard } from "@/components/ui/GlassCard";
 import { PageHero } from "@/components/ui/PageHero";
 import { siteConfig } from "@/content/site";
 
@@ -67,7 +66,7 @@ export function ContactServicePage({ content, children, hero }: { content: Conta
   const phoneHref = "tel:" + siteConfig.phone.replace(/[^\d+]/g, "").replace(/^\+8800/, "+880");
 
   return (
-    <main className="services-division" id={pageId}>
+    <main className="cx-page" id={pageId}>
       {hero ?? <PageHero
         titlePrefix={titlePrefix}
         titleHighlight={titleHighlight}
@@ -80,52 +79,59 @@ export function ContactServicePage({ content, children, hero }: { content: Conta
         primaryCta={{ label: exploreLabel, href: `#${overviewId}` }}
         secondaryCta={{ label: "Discuss your requirements", href: `#${enquiryId}` }}
         visual={
-          <div className="division-visual division-photo hover-media relative aspect-[4/3] overflow-hidden rounded-[30px] border border-[#7f9ccf40] bg-[#0f1b2f]">
-            <Image src={photo.url} alt={photo.alt} fill preload sizes="(min-width: 528px) 480px, 92vw" className="object-cover" style={{ objectPosition: heroPosition, transformOrigin: heroTransformOrigin }} />
+          <div className="cx-hero-photo">
+            <Image src={photo.url} alt={photo.alt} width={photo.width} height={photo.height} priority sizes="(max-width: 980px) 100vw, 560px" style={{ objectPosition: heroPosition, transformOrigin: heroTransformOrigin }} />
           </div>
         }
       />}
 
-      <LogoMarquee stationary />
+      <ClientLogos />
 
-      <section id={overviewId} aria-labelledby={`${overviewId}-heading`} className="w services-section scroll-mt-24">
-        <div className="division-heading">
-          <h2 id={`${overviewId}-heading`} className="t2 display">{capabilitiesHeading ?? <>What we <span>handle.</span></>}</h2>
-        </div>
-        <div className={`grid items-stretch gap-4 sm:grid-cols-2 ${capabilities.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-6"}`}>
-          {capabilities.map(({ title, description, icon: Icon }, index) => (
-            <GlassCard key={title} className={`hover-panel p-5 sm:p-7 ${capabilities.length === 4 ? "" : capabilities.length === 5 && index >= 3 ? "lg:col-span-3" : "lg:col-span-2"} ${capabilities.length % 2 === 1 && index === capabilities.length - 1 ? "sm:max-lg:col-span-2" : ""}`}>
-              <span className="mb-4 inline-grid size-11 place-items-center rounded-xl border border-[#7a96c940] bg-[#7a96c914] text-[#b5c6ff]">
-                <Icon size={21} aria-hidden="true" />
-              </span>
-              <h3 className="display text-xl font-extrabold sm:text-2xl">{title}</h3>
-              <p className="mt-2 text-base leading-relaxed text-[#b5c0e2]">{description}</p>
-            </GlassCard>
-          ))}
+      <section id={overviewId} aria-labelledby={`${overviewId}-heading`} className="cx-section">
+        <div className="cx-wrap">
+          <div className="cx-head">
+            <div>
+              <span className="cx-eyebrow">{name}</span>
+              <h2 id={`${overviewId}-heading`} className="cx-title">{capabilitiesHeading ?? <>What we <em>handle.</em></>}</h2>
+            </div>
+          </div>
+          <ul className="cx-caps" data-count={capabilities.length}>
+            {capabilities.map(({ title, description, icon: Icon }) => (
+              <li key={title}>
+                <div className="cx-card cx-cap">
+                  <span className="cx-card-icon"><Icon aria-hidden="true" /></span>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <section aria-labelledby={`${sectionPrefix}-operations-heading`} className="services-section border-y border-[var(--line)]">
-        <div className={`w grid items-center gap-8 ${operations.image ? "lg:grid-cols-2 lg:gap-14" : ""}`}>
-          {operations.image && <div className="hover-media relative aspect-[4/3] overflow-hidden rounded-[30px] border border-[var(--line)]">
-            <Image src={operations.image.url} alt={operations.image.alt} fill sizes="(min-width: 1024px) 50vw, 92vw" className="object-cover" style={{ objectPosition: operations.image.position }} />
-          </div>}
-          <div className={!operations.image ? "max-w-3xl" : undefined}>
-            <h2 id={`${sectionPrefix}-operations-heading`} className="t2 display">{operations.heading} <span>{operations.highlight}</span></h2>
-            <p className="mt-4 text-base leading-relaxed text-[#b5c0e2]">
-              {operations.description}
-            </p>
-            <ul className="mt-5 list-disc space-y-2 pl-5 text-base leading-relaxed text-[#dce4ff]">
-              {operations.notes.map((note) => <li key={note}>{note}</li>)}
+      <section aria-labelledby={`${sectionPrefix}-operations-heading`} className="cx-section cx-section-alt">
+        <div className={`cx-wrap ${operations.image ? "cx-split" : "cx-narrow-left"}`}>
+          {operations.image && (
+            <div className="cx-split-media">
+              <Image src={operations.image.url} alt={operations.image.alt} width={1600} height={1200} sizes="(max-width: 980px) 100vw, 560px" style={{ objectPosition: operations.image.position }} />
+            </div>
+          )}
+          <div>
+            <h2 id={`${sectionPrefix}-operations-heading`} className="cx-title">{operations.heading} <em>{operations.highlight}</em></h2>
+            <p className="cx-lead">{operations.description}</p>
+            <ul className="cx-ticks">
+              {operations.notes.map((note) => <li key={note}><Check aria-hidden="true" />{note}</li>)}
             </ul>
-            <Link href={parentDivision.href} className="mt-5 inline-flex items-center gap-2 py-2 font-semibold text-[#bbcbff] underline">
-              Explore all {parentDivision.label.toLowerCase()} services <ArrowUpRight size={16} aria-hidden="true" />
-            </Link>
-            {operations.relatedLink && (
-              <Link href={operations.relatedLink.href} className="block w-fit py-2 font-semibold text-[#bbcbff] underline">
-                {operations.relatedLink.label} ↗
+            <div className="cx-link-stack">
+              <Link href={parentDivision.href} className="cx-service-link">
+                Explore all {parentDivision.label.toLowerCase()} services <ArrowUpRight aria-hidden="true" />
               </Link>
-            )}
+              {operations.relatedLink && (
+                <Link href={operations.relatedLink.href} className="cx-service-link">
+                  {operations.relatedLink.label} <ArrowUpRight aria-hidden="true" />
+                </Link>
+              )}
+            </div>
           </div>
         </div>
       </section>
@@ -133,29 +139,33 @@ export function ContactServicePage({ content, children, hero }: { content: Conta
       {children}
 
       {faqs && (
-        <section className="services-section division-faq" aria-labelledby="contact-service-faq-heading">
-          <div className="w">
-            <div className="division-heading">
-              <h2 id="contact-service-faq-heading" className="t2 display">Frequently asked <span>questions.</span></h2>
+        <section className="cx-section" aria-labelledby="contact-service-faq-heading">
+          <div className="cx-wrap cx-narrow">
+            <div className="cx-head">
+              <div>
+                <span className="cx-eyebrow">FAQ</span>
+                <h2 id="contact-service-faq-heading" className="cx-title">Frequently asked <em>questions.</em></h2>
+              </div>
             </div>
             <FaqAccordion items={faqs} />
           </div>
         </section>
       )}
 
-      <section id={enquiryId} aria-labelledby={`${enquiryId}-heading`} className="w services-section scroll-mt-24">
-        <div className="grid gap-7 rounded-[30px] border border-[#7a96c94d] bg-gradient-to-br from-[#1e2f4d] to-[#122239] p-5 sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-12">
+      <section id={enquiryId} aria-labelledby={`${enquiryId}-heading`} className={`cx-section${faqs || children ? " cx-section-alt" : ""}`}>
+        <div className="cx-wrap cx-contact">
           <div>
-            <h2 id={`${enquiryId}-heading`} className="t2 display">Get your <span>{enquiryTitle}.</span></h2>
-            <p className="mt-4 max-w-md text-base leading-relaxed text-[#dce4ff]">
-              {enquiryDescription}
-            </p>
-            <a href={phoneHref} className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-[#dce4ff] hover:underline">
-              <Phone size={16} aria-hidden="true" /> Call {siteConfig.phone}
-            </a>
-            <a href={`mailto:${siteConfig.email}`} className="block w-fit max-w-full break-all py-2 text-[#dce4ff] underline">{siteConfig.email}</a>
+            <span className="cx-eyebrow">Get started</span>
+            <h2 id={`${enquiryId}-heading`} className="cx-title">Get your <em>{enquiryTitle}.</em></h2>
+            <p className="cx-lead">{enquiryDescription}</p>
+            <ul className="cx-contact-list">
+              <li><Phone aria-hidden="true" /><div><strong>Phone</strong><a href={phoneHref}>Call {siteConfig.phone}</a></div></li>
+              <li><Mail aria-hidden="true" /><div><strong>Email</strong><a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></div></li>
+            </ul>
           </div>
-          <EnquiryForm email={siteConfig.email} />
+          <div className="cx-form-card">
+            <EnquiryForm email={siteConfig.email} />
+          </div>
         </div>
       </section>
     </main>

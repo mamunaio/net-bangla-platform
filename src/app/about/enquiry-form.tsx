@@ -4,11 +4,9 @@ import { Check } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
 
-const fieldClass =
-  "w-full rounded-xl border border-[var(--line)] bg-[#0e1a2e] px-4 py-3 text-[var(--ink)]";
+const fieldClass = "cx-field";
 
-const salesOptionClass =
-  "flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border border-[#a9b9f133] bg-[#0e1a2e]/60 px-3 py-2 text-sm text-[#dce4ff] transition-colors hover:border-[#a9b9f180] hover:bg-[#151f48] has-checked:border-[#9cb2ff] has-checked:bg-[#273b79] has-checked:text-white has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#b5c6ff] has-disabled:cursor-not-allowed has-disabled:opacity-65 motion-reduce:transition-none";
+const salesOptionClass = "cx-option";
 
 const deliveryError = "Online delivery is unavailable. Please email us directly or try again.";
 
@@ -88,7 +86,7 @@ export function EnquiryForm({ email, projectServices, serviceInterest }: { email
   }
 
   return (
-    <form onSubmit={sendEnquiry}>
+    <form onSubmit={sendEnquiry} className="cx-eform">
       <fieldset disabled={pending} className="grid min-w-0 gap-4">
         <legend className="sr-only">Project enquiry</legend>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -109,7 +107,7 @@ export function EnquiryForm({ email, projectServices, serviceInterest }: { email
                 {salesDepartments.map((department) => (
                   <label key={department} className={salesOptionClass}>
                     <input type="checkbox" name="department" value={department} className="peer sr-only" />
-                    <span aria-hidden="true" className="grid size-5 shrink-0 place-items-center rounded-md border border-[#a9b9f180] bg-[#0e1a2e] text-transparent peer-checked:border-[#c6d4ff] peer-checked:bg-[#c6d4ff] peer-checked:text-[#101a3f]">
+                    <span aria-hidden="true" className="cx-option-box">
                       <Check size={14} strokeWidth={3} />
                     </span>
                     {department}
@@ -167,7 +165,7 @@ export function EnquiryForm({ email, projectServices, serviceInterest }: { email
               {salesServices.map((service) => (
                 <label key={service} className={salesOptionClass}>
                   <input type="radio" name="service" value={service} className="peer sr-only" required />
-                  <span aria-hidden="true" className="size-5 shrink-0 rounded-full border border-[#a9b9f180] bg-[#0e1a2e] peer-checked:border-[#c6d4ff] peer-checked:bg-[#c6d4ff] peer-checked:shadow-[inset_0_0_0_4px_#111b40]" />
+                  <span aria-hidden="true" className="cx-option-radio" />
                   {service}
                 </label>
               ))}
@@ -182,9 +180,9 @@ export function EnquiryForm({ email, projectServices, serviceInterest }: { email
           {pending ? "Sending…" : projectServices ? "Request a quotation" : "Send enquiry"}
         </Button>
       </fieldset>
-      {sent && <p role="status" className="mt-4">Your enquiry was sent.</p>}
+      {sent && <p role="status" className="cx-form-status" data-tone="ok">Your enquiry was sent.</p>}
       {error && (
-        <p role="alert" className="mt-4">
+        <p role="alert" className="cx-form-status" data-tone="error">
           {error}
           {error === deliveryError && <> <a href={`mailto:${email}`} className="underline">{email}</a></>}
         </p>

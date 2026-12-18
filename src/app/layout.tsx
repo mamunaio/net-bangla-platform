@@ -2,8 +2,10 @@ import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { IBM_Plex_Sans, Inter } from "next/font/google";
 import "./globals.css";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
+import "./corporate.css";
+import { HeaderBar, SiteHeader } from "@/components/corporate/SiteHeader";
+import { SiteFooter } from "@/components/corporate/SiteFooter";
+import { SmoothScroll } from "@/components/corporate/SmoothScroll";
 import { BackToTop } from "@/components/ui/BackToTop";
 
 const display = IBM_Plex_Sans({
@@ -116,18 +118,12 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${display.variable} ${body.variable} antialiased selection:bg-[#3a6fd8] selection:text-white`}
+        className={`${display.variable} ${body.variable} antialiased selection:bg-[#4a46a8] selection:text-white`}
       >
-        {/* Backdrop aurora blobs and grid */}
-        <div className="bg" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-        </div>
-
-        <Suspense fallback={null}><Header /></Suspense>
+        <Suspense fallback={<HeaderBar />}><SiteHeader /></Suspense>
         {children}
-        <Footer />
+        <SiteFooter />
+        <SmoothScroll />
         <BackToTop />
       </body>
     </html>

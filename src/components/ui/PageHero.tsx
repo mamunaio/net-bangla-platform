@@ -1,31 +1,28 @@
 import React from "react";
+import { ArrowRight } from "lucide-react";
 import { Breadcrumbs, BreadcrumbItem } from "./Breadcrumbs";
 import { Button } from "./Button";
-import { Reveal } from "./Reveal";
 
 interface PageHeroProps {
   badge?: string;
+  /** Kept for older callers; the corporate design uses one accent colour. */
   badgeColor?: string;
   titlePrefix: string;
   titleHighlight?: string;
   titleSuffix?: string;
   description: string;
   breadcrumbs?: BreadcrumbItem[];
-  primaryCta?: {
-    label: string;
-    href: string;
-  };
-  secondaryCta?: {
-    label: string;
-    href: string;
-  };
+  primaryCta?: { label: string; href: string };
+  secondaryCta?: { label: string; href: string };
+  /** The right-hand column, usually a <HeroPhoto />. */
   visual?: React.ReactNode;
+  /** Kept for older callers; ignored. */
   accentColor?: string;
 }
 
+/** Opening section of an inner page in the corporate design. */
 export function PageHero({
   badge,
-  badgeColor = "#7fb2d9",
   titlePrefix,
   titleHighlight,
   titleSuffix,
@@ -34,80 +31,32 @@ export function PageHero({
   primaryCta,
   secondaryCta,
   visual,
-  accentColor = "#3a6fd8",
 }: PageHeroProps) {
   return (
-    <section className="relative pt-[140px] pb-16 md:pt-[160px] md:pb-24 overflow-hidden">
-      <div className="w">
-        {breadcrumbs && (
-          <div className="mb-8">
-            <Breadcrumbs items={breadcrumbs} />
-          </div>
-        )}
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-14 items-center">
-          <Reveal>
-            <div>
-              {badge && (
-                <div
-                  className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-[var(--line)] bg-[rgba(255,255,255,0.04)] text-xs font-semibold tracking-wide uppercase text-[#cfd8f5] mb-6"
-                >
-                  <i
-                    className="w-2 h-2 rounded-full inline-block animate-pulse"
-                    style={{
-                      backgroundColor: badgeColor,
-                      boxShadow: `0 0 10px ${badgeColor}`,
-                    }}
-                    aria-hidden="true"
-                  />
-                  {badge}
-                </div>
+    <section className="cx-hero cx-page-hero">
+      <div className={`cx-wrap cx-hero-grid${visual ? "" : " cx-hero-grid-single"}`}>
+        <div>
+          {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
+          {badge && <span className="cx-hero-eyebrow">{badge}</span>}
+          <h1>
+            {titlePrefix}
+            {titleHighlight && <> <em>{titleHighlight}</em></>}
+            {titleSuffix && <> {titleSuffix}</>}
+          </h1>
+          <p className="cx-hero-lead">{description}</p>
+          {(primaryCta || secondaryCta) && (
+            <div className="cx-hero-actions">
+              {primaryCta && (
+                <Button variant="white" href={primaryCta.href}>
+                  {primaryCta.label}
+                  {!primaryCta.label.endsWith("↗") && <ArrowRight aria-hidden="true" />}
+                </Button>
               )}
-
-              <h1 className="t2 display text-white text-[clamp(40px,5.8vw,88px)] leading-[0.98] tracking-[-0.05em] font-extrabold mb-6">
-                {titlePrefix}{" "}
-                {titleHighlight && (
-                  <span
-                    className="text-transparent bg-clip-text"
-                    style={{
-                      backgroundImage: `linear-gradient(95deg, #fff, ${accentColor} 50%, #7fb2d9 95%)`,
-                    }}
-                  >
-                    {titleHighlight}
-                  </span>
-                )}{" "}
-                {titleSuffix}
-              </h1>
-
-              <p className="text-[var(--muted)] text-lg md:text-xl max-w-[52ch] leading-relaxed mb-8">
-                {description}
-              </p>
-
-              {(primaryCta || secondaryCta) && (
-                <div className="flex flex-wrap gap-3">
-                  {primaryCta && (
-                    <Button variant="white" href={primaryCta.href}>
-                      {primaryCta.label}
-                    </Button>
-                  )}
-                  {secondaryCta && (
-                    <Button variant="ghost" href={secondaryCta.href}>
-                      {secondaryCta.label}
-                    </Button>
-                  )}
-                </div>
-              )}
+              {secondaryCta && <Button variant="ghost" href={secondaryCta.href}>{secondaryCta.label}</Button>}
             </div>
-          </Reveal>
-
-          {visual && (
-            <Reveal>
-              <div className="flex justify-center items-center relative min-h-[300px]">
-                {visual}
-              </div>
-            </Reveal>
           )}
         </div>
+        {visual && <div className="cx-hero-media">{visual}</div>}
       </div>
     </section>
   );

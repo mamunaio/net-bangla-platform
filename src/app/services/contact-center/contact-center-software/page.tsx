@@ -1,6 +1,7 @@
 import { ChartNoAxesCombined, Headset, Layers, MonitorCog, Network, Phone, ShieldCheck, SlidersHorizontal, UsersRound } from "lucide-react";
 import { Stats } from "@/components/home/Stats";
-import { Testimonials } from "@/components/home/Testimonials";
+import { ClientQuotes } from "@/components/corporate/HomeSections";
+import { siteConfig } from "@/content/site";
 import { contactCenterSoftwarePath, liveChatEmailServicePath } from "@/content/services";
 import { servicesFaq } from "@/content/services-faq";
 import { ContactServicePage, contactServiceMetadata, type ContactServiceContent } from "../contact-service-page";
@@ -98,7 +99,7 @@ export default function ContactCenterSoftwarePage() {
   return (
     <ContactServicePage content={content}>
       <Stats heading="Our achievements" />
-      <Testimonials showReviewsLink={false} />
+      <ClientQuotes reviews={siteConfig.testimonials.items} />
     </ContactServicePage>
   );
 }

@@ -31,7 +31,7 @@ export function ServiceDetailsSection({ children }: { children: ReactNode }) {
     <section
       ref={section}
       id="division-services"
-      className="services-section scroll-mt-24 border-t border-[var(--line)]"
+      className="cx-section"
     >
       {children}
     </section>

@@ -86,22 +86,23 @@ export const siteConfig = {
     },
   },
   hero: {
-    titlePrefix: "Empowering Businesses With",
-    titleEmphasis: "Technology, Innovation & Infrastructure",
+    eyebrow: "AI & Automation for the public and private sector",
+    titlePrefix: "AI & Automation for",
+    titleEmphasis: "Government and Enterprise",
     description:
-      "Welcome to Net Bangla Limited — a diversified technology and infrastructure solutions company delivering innovative services across IT, Telecom, Business Process Outsourcing (BPO), AI & Automation, Cyber Security, Power and Renewable Energy.\n\nWe combine industry expertise, advanced technologies and a commitment to excellence to help businesses and institutions improve efficiency, accelerate growth and achieve sustainable success. More than a service provider, we are your trusted strategic partner in building a smarter, more connected and sustainable future.",
+      "Net Bangla Limited designs, builds and runs AI and automation solutions that help government institutions and enterprises serve people faster, handle information accurately and work more efficiently.\n\nAlongside AI, we deliver IT, telecom, BPO and contact center, cyber security, and power and renewable energy solutions — one accountable partner from planning to everyday operations.",
     primaryCta: {
-      label: "Request a meeting",
+      label: "Discuss an AI project",
       href: "#contact",
     },
     secondaryCta: {
-      label: "View business profile",
-      href: "/company-business-profile",
+      label: "Explore AI & Automation",
+      href: "/ai-automation",
     },
     chips: [
+      "Human-supervised AI",
+      "Security and access control built in",
       "BTRC licensed operator",
-      "24/7 redundant operations",
-      "Global enterprise delivery",
     ],
     orbitNodes: [
       { label: "IT & Telecom", x: "2%", y: "18%", color: "#4776d4" },

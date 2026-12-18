@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useState } from "react";
-import { GlassCard } from "./GlassCard";
 
 export interface FaqItem {
   question: string;
@@ -10,15 +9,12 @@ export interface FaqItem {
 
 interface FaqAccordionProps {
   items: FaqItem[];
+  /** Kept for older callers; ignored. */
   accentColor?: string;
   className?: string;
 }
 
-export function FaqAccordion({
-  items,
-  accentColor = "#3a6fd8",
-  className = "",
-}: FaqAccordionProps) {
+export function FaqAccordion({ items, className = "" }: FaqAccordionProps) {
   const accordionId = useId();
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
@@ -41,7 +37,7 @@ export function FaqAccordion({
   };
 
   return (
-    <div className={`space-y-3.5 ${className}`}>
+    <div className={`cx-faq ${className}`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -51,28 +47,17 @@ export function FaqAccordion({
         const id = `${accordionId}-faq-${index}`;
 
         return (
-          <GlassCard
-            key={index}
-            className={`transition-all duration-300 overflow-hidden ${
-              isOpen ? "border-[rgba(255,255,255,0.2)] shadow-lg" : ""
-            }`}
-          >
+          <div key={index} className="cx-faq-item" data-open={isOpen || undefined}>
             <button
               type="button"
               onClick={() => toggle(index)}
               id={`${id}-button`}
               aria-expanded={isOpen}
               aria-controls={id}
-              className="w-full text-left p-6 flex items-center justify-between gap-4 faq-trigger display font-bold text-lg md:text-xl text-[#f1f4ff] hover:text-white transition-colors"
+              className="cx-faq-q"
             >
               <span>{item.question}</span>
-              <span
-                className="w-8 h-8 rounded-full flex items-center justify-center flex-none bg-[rgba(255,255,255,0.06)] transition-transform duration-300"
-                style={{
-                  transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
-                  color: isOpen ? accentColor : "inherit",
-                }}
-              >
+              <span className="cx-faq-icon" aria-hidden="true">
                 <svg
                   width="16"
                   height="16"
@@ -97,12 +82,12 @@ export function FaqAccordion({
               className="faq-answer"
             >
               <div className="min-h-0 overflow-hidden">
-                <p className="mt-1 border-t border-white/[0.06] px-6 pb-6 pt-3 text-base leading-relaxed text-[#b5c0e2] md:text-lg">
+                <p className="cx-faq-a">
                   {item.answer}
                 </p>
               </div>
             </div>
-          </GlassCard>
+          </div>
         );
       })}
     </div>

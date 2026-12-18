@@ -1,6 +1,7 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, CircleCheck } from "lucide-react";
 import { siteConfig } from "@/content/site";
-import { Button } from "@/components/ui/Button";
-import { HeroOrbit } from "./HeroOrbit";
 
 /** The text of the home hero that the page editor can change. */
 export type HeroText = {
@@ -11,7 +12,7 @@ export type HeroText = {
   ctaHref: string;
 };
 
-const { hero } = siteConfig;
+const { hero, scale } = siteConfig;
 
 export const defaultHeroText: HeroText = {
   title: hero.titlePrefix,
@@ -30,37 +31,50 @@ export function Hero({ content = defaultHeroText }: { content?: HeroText }) {
     .filter(Boolean);
 
   return (
-    <section className="hx" id="home-hero" aria-labelledby="home-hero-title">
-      <div>
-        <h1 id="home-hero-title" className="display">
-          {content.title}
-          {content.highlight && <> <em>{content.highlight}</em></>}
-        </h1>
-        {lead && <p className="hx-lead">{lead}</p>}
-        <div className="ctas">
-          <Button variant="white" href={content.ctaHref}>
-            {content.ctaLabel}
-          </Button>
-          <Button variant="ghost" href={hero.secondaryCta.href}>
-            {hero.secondaryCta.label}
-          </Button>
-        </div>
-        {more.map((paragraph, index) => (
-          <p key={index} className="hx-more">
-            {paragraph}
-          </p>
-        ))}
-        <ul className="chips">
-          {hero.chips.map((chip) => (
-            <li key={chip}>
-              <i aria-hidden="true" />
-              {chip}
-            </li>
+    <section className="cx-hero" id="home-hero" aria-labelledby="home-hero-title">
+      <div className="cx-wrap cx-hero-grid">
+        <div>
+          <span className="cx-hero-eyebrow">{hero.eyebrow}</span>
+          <h1 id="home-hero-title">
+            {content.title}
+            {content.highlight && <> <em>{content.highlight}</em></>}
+          </h1>
+          {lead && <p className="cx-hero-lead">{lead}</p>}
+          <div className="cx-hero-actions">
+            <Link href={content.ctaHref} className="cx-btn cx-btn-primary">
+              {content.ctaLabel}<ArrowRight aria-hidden="true" />
+            </Link>
+            <Link href={hero.secondaryCta.href} className="cx-btn cx-btn-outline">
+              {hero.secondaryCta.label}
+            </Link>
+          </div>
+          {more.map((paragraph, index) => (
+            <p key={index} className="cx-hero-more">{paragraph}</p>
           ))}
-        </ul>
-      </div>
+          <ul className="cx-hero-trust">
+            {hero.chips.map((chip) => (
+              <li key={chip}><CircleCheck aria-hidden="true" />{chip}</li>
+            ))}
+          </ul>
+        </div>
 
-      <HeroOrbit />
+        <div className="cx-hero-media">
+          <div className="cx-hero-photo">
+          <Image
+            src="/partner-success/cx-workspace.jpg"
+            alt="Net Bangla engineers reviewing an automation workflow on screen"
+            width={2000}
+            height={1333}
+            sizes="(max-width: 980px) 100vw, 560px"
+            priority
+          />
+          </div>
+          <div className="cx-hero-badge">
+            <b>{scale.workstations}</b>
+            <span>workstations in Aftabnagar, Dhaka</span>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

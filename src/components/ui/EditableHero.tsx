@@ -21,8 +21,8 @@ export function EditableHero({ hero, preview = false }: { hero: HeroDraft; page:
               <span className="editable-hero-preview-cta">{hero.ctaLabel}</span>
               <span className="editable-hero-preview-cta editable-hero-preview-secondary">{secondary.label}</span>
             </> : <>
-              <Button variant="white" href={hero.ctaHref}>{hero.ctaLabel}</Button>
-              <Button variant="ghost" href={secondary.href}>{secondary.label}</Button>
+              <Button variant="white" href={hero.ctaHref} className="cx-btn-light">{hero.ctaLabel}</Button>
+              <Button variant="ghost" href={secondary.href} className="cx-btn-ghost-light">{secondary.label}</Button>
             </>}
           </div>
         </div>

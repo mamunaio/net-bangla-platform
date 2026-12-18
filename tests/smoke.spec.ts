@@ -23,12 +23,12 @@ test.describe("Net Bangla Homepage Smoke Test", () => {
     // Assert main landmarks
     await expect(page.locator("header#hd")).toBeVisible();
     await expect(page.locator("main#home")).toBeVisible();
-    await expect(page.locator("footer.ft")).toBeVisible();
+    await expect(page.locator("footer.cx-footer")).toBeVisible();
 
     // Assert key section headings & elements
-    await expect(page.locator("h1")).toContainText("Empowering Businesses With");
-    await expect(page.locator("#orb")).toBeVisible();
-    await expect(page.locator("#st")).toBeVisible();
+    await expect(page.locator("h1")).toContainText("AI & Automation for");
+    await expect(page.locator("#ai-automation")).toBeVisible();
+    await expect(page.locator("#stats")).toBeVisible();
     await expect(page.locator("#expertise")).toBeVisible();
     await expect(page.locator("#about")).toBeVisible();
     await expect(page.locator("#industries")).toBeVisible();
@@ -66,27 +66,25 @@ test.describe("Net Bangla Homepage Smoke Test", () => {
     await page.goto("/", { waitUntil: "networkidle" });
     const width = page.viewportSize()?.width || 1440;
 
-    if (width >= 1180) {
-      // Desktop MegaMenu interaction
-      const svcBtn = page.locator("#svcBtn");
-      await svcBtn.hover();
-      const mega = page.locator("#mega");
-      await expect(mega).toHaveClass(/open/);
+    if (width > 1180) {
+      // Desktop Services dropdown
+      const svcBtn = page.locator(".cx-menu button[aria-controls='cx-services-menu']");
+      await svcBtn.click();
+      await expect(page.locator("#cx-services-menu")).toBeVisible();
+      await expect(svcBtn).toHaveAttribute("aria-expanded", "true");
 
-      // Verify active division pane is visible
-      await expect(page.locator(".dv.active .pane")).toBeVisible();
-
-      // Test Escape closes mega menu
+      // Escape closes it
       await page.keyboard.press("Escape");
-      await expect(mega).not.toHaveClass(/open/);
+      await expect(page.locator("#cx-services-menu")).toBeHidden();
     } else {
-      // Mobile hamburger interaction
-      const burger = page.locator("#burger");
-      await expect(burger).toBeVisible();
+      // Mobile menu toggle
+      const burger = page.locator(".cx-burger");
       await burger.click();
-      await expect(page.locator("#links")).toHaveClass(/show/);
+      await expect(page.locator("#cx-mobile-menu")).toBeVisible();
+      await expect(burger).toHaveAttribute("aria-expanded", "true");
+
       await burger.click();
-      await expect(page.locator("#links")).not.toHaveClass(/show/);
+      await expect(page.locator("#cx-mobile-menu")).toBeHidden();
     }
   });
 });

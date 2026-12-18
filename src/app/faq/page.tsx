@@ -5,7 +5,6 @@ import type { Metadata } from "next";
 
 import { Button } from "@/components/ui/Button";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
-import { GlassCard } from "@/components/ui/GlassCard";
 import { PageHero } from "@/components/ui/PageHero";
 import { siteConfig } from "@/content/site";
 
@@ -27,7 +26,7 @@ export default function FaqPage() {
 async function FaqPageContent() {
   const questions = await editedFaq(publicFaqQuestions);
   return (
-    <main id="faq-page" className="services-division">
+    <main id="faq-page" className="cx-page">
       <PageHero
         titlePrefix="Frequently asked"
         titleHighlight="questions"
@@ -36,16 +35,16 @@ async function FaqPageContent() {
         primaryCta={{ label: "Browse questions", href: "#faq-questions" }}
       />
 
-      <section id="faq-questions" className="services-section division-faq scroll-mt-28" aria-label="Questions and answers">
-        <div className="w">
+      <section id="faq-questions" className="cx-section cx-section-alt" aria-label="Questions and answers">
+        <div className="cx-wrap cx-narrow">
           <FaqAccordion items={questions} />
-          <GlassCard className="mt-8 flex flex-wrap items-center justify-between gap-5 p-5 sm:p-7">
+          <div className="cx-help-card">
             <div>
-              <h2 className="display text-xl font-bold text-white">Still have a question?</h2>
-              <p className="mt-2 leading-relaxed text-[#b5c0e2]">Contact our team to discuss what your business needs.</p>
+              <h2>Still have a question?</h2>
+              <p>Contact our team to discuss what your business needs.</p>
             </div>
             <Button href="/contact" variant="white">Contact us</Button>
-          </GlassCard>
+          </div>
         </div>
       </section>
     </main>
