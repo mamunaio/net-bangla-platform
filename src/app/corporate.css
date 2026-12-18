@@ -342,46 +342,6 @@ header.cx-header {
   transform: rotate(180deg);
 }
 
-.cx-dropdown {
-  position: absolute;
-  top: calc(100% + 8px);
-  left: -12px;
-  width: 320px;
-  padding: 10px;
-  background: var(--cx-white);
-  border: 1px solid var(--cx-line);
-  border-radius: var(--cx-radius);
-  box-shadow: var(--cx-shadow-hover);
-  list-style: none;
-  margin: 0;
-}
-
-.cx-dropdown a {
-  display: block;
-  padding: 10px 12px;
-  border-radius: 8px;
-  color: var(--cx-text);
-}
-
-.cx-dropdown a:hover {
-  background: var(--cx-surface);
-  color: var(--cx-primary);
-}
-
-.cx-dropdown strong {
-  display: block;
-  font-weight: 600;
-  font-size: 15px;
-  color: inherit;
-}
-
-.cx-dropdown span {
-  display: block;
-  font-size: 13px;
-  color: var(--cx-muted);
-  margin-top: 2px;
-}
-
 .cx-nav-actions {
   display: flex;
   align-items: center;
@@ -2538,13 +2498,6 @@ a.cx-card:hover .cx-link svg {
 }
 
 /* Panel (was GlassCard) */
-.cx-panel {
-  background: var(--cx-white);
-  border: 1px solid var(--cx-line);
-  border-radius: var(--cx-radius-lg);
-  color: var(--cx-text);
-  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
-}
 
 /* FAQ accordion */
 .cx-faq {
