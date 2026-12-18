@@ -95,7 +95,7 @@ export function CredentialCards({
               Close
             </button>
           </div>
-          <div className="relative h-[min(62dvh,680px)] rounded-xl bg-[#040817]">
+          <div className="relative h-[min(62dvh,680px)] rounded-xl bg-[#0a1322]">
             <Image
               key={certificate.src}
               src={certificate.src}

@@ -91,7 +91,7 @@ export const siteConfig = {
     description:
       "Welcome to Net Bangla Limited — a diversified technology and infrastructure solutions company delivering innovative services across IT, Telecom, Business Process Outsourcing (BPO), AI & Automation, Cyber Security, Power and Renewable Energy.\n\nWe combine industry expertise, advanced technologies and a commitment to excellence to help businesses and institutions improve efficiency, accelerate growth and achieve sustainable success. More than a service provider, we are your trusted strategic partner in building a smarter, more connected and sustainable future.",
     primaryCta: {
-      label: "Request a meeting ↗",
+      label: "Request a meeting",
       href: "#contact",
     },
     secondaryCta: {
@@ -104,10 +104,10 @@ export const siteConfig = {
       "Global enterprise delivery",
     ],
     orbitNodes: [
-      { label: "Contact Center & CX", x: "2%", y: "18%", color: "#5b7bff", delay: "0s" },
-      { label: "Finance & Accounting", x: "58%", y: "6%", color: "#ff6f9f", delay: "-1.5s" },
-      { label: "AI & Data Intelligence", x: "60%", y: "80%", color: "#2ee6c5", delay: "-3s" },
-      { label: "Software & Cloud", x: "0%", y: "72%", color: "#ffb54d", delay: "-4s" },
+      { label: "IT & Telecom", x: "2%", y: "18%", color: "#4776d4" },
+      { label: "BPO & Contact Center", x: "56%", y: "6%", color: "#d99a5b" },
+      { label: "AI & Cyber Security", x: "58%", y: "80%", color: "#7fb2d9" },
+      { label: "Power & Renewable Energy", x: "0%", y: "72%", color: "#ffb54d" },
     ],
   },
   marqueePartners: [
@@ -290,7 +290,7 @@ export const siteConfig = {
         name: "Asia Telecom",
         role: "Data analysis & intelligence",
         initials: "AT",
-        avatarGradient: "linear-gradient(135deg,#2b4bff,#12d6b8)",
+        avatarGradient: "linear-gradient(135deg,#2457c5,#5e9ccb)",
         verified: true,
         rating: 5,
       },

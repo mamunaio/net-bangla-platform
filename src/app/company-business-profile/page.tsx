@@ -51,7 +51,7 @@ export default function CompanyBusinessProfilePage() {
               <a href={pdf} download className="pbtn inline-flex min-h-11 items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#060d28] hover:shadow-lg">Download PDF</a>
             </div>
           </div>
-          <iframe title="Net Bangla Limited 2025 Company Profile PDF" src={pdf} loading="lazy" className="block h-[65vh] min-h-[300px] w-full rounded-xl border border-[var(--line)] bg-[#070d26] sm:h-[75vh]" />
+          <iframe title="Net Bangla Limited 2025 Company Profile PDF" src={pdf} loading="lazy" className="block h-[65vh] min-h-[300px] w-full rounded-xl border border-[var(--line)] bg-[#0e1a2e] sm:h-[75vh]" />
         </GlassCard>
       </section>
 

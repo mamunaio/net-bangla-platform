@@ -20,6 +20,7 @@ async function Editor({ params, searchParams }: Props) {
   const { draft, published, versions } = await readEditorPage(page);
   const editor = "/admin/pages/" + page;
   const configured = Boolean(enquiryDirectory());
+  const fixedDesign = page === "home";
   const messages = { draft: "Draft saved. The public page is unchanged.", published: "Hero published.", restored: "Published hero restored." };
   return (
     <div className="admin-overview admin-page-editor">
@@ -35,21 +36,34 @@ async function Editor({ params, searchParams }: Props) {
         <h2>Content</h2>
         <label>Headline<input name="title" defaultValue={draft.title} maxLength={140} required /></label>
         <label>Highlighted text<input name="highlight" defaultValue={draft.highlight} maxLength={100} /></label>
-        <label>Description<textarea name="description" rows={4} defaultValue={draft.description} maxLength={600} required /></label>
-        <label>Image path<input name="image" defaultValue={draft.image} maxLength={180} required /></label>
-        <label>Upload replacement image<input name="upload" type="file" accept="image/png,image/jpeg,image/webp" /><small>PNG, JPG or WebP · up to 750 KB</small></label>
-        <label>Image alt text<input name="alt" defaultValue={draft.alt} maxLength={200} /></label>
+        <label>Description<textarea name="description" rows={6} defaultValue={draft.description} maxLength={600} required />{fixedDesign && <small>Separate paragraphs with a blank line. The first paragraph appears above the buttons.</small>}</label>
+        {fixedDesign ? <>
+          <input type="hidden" name="image" value={draft.image} />
+          <input type="hidden" name="alt" value={draft.alt} />
+        </> : <>
+          <label>Image path<input name="image" defaultValue={draft.image} maxLength={180} required /></label>
+          <label>Upload replacement image<input name="upload" type="file" accept="image/png,image/jpeg,image/webp" /><small>PNG, JPG or WebP · up to 750 KB</small></label>
+          <label>Image alt text<input name="alt" defaultValue={draft.alt} maxLength={200} /></label>
+        </>}
         <div className="admin-editor-fields">
           <label>Button text<input name="ctaLabel" defaultValue={draft.ctaLabel} maxLength={50} required /></label>
           <label>Button link<input name="ctaHref" defaultValue={draft.ctaHref} maxLength={200} required /></label>
         </div>
-        <h2>Design</h2>
-        <div className="admin-editor-fields">
-          <label>Layout<select name="layout" defaultValue={draft.layout}>{layouts.map((value) => <option key={value}>{value}</option>)}</select></label>
-          <label>Theme<select name="theme" defaultValue={draft.theme}>{themes.map((value) => <option key={value}>{value}</option>)}</select></label>
-          <label>Spacing<select name="spacing" defaultValue={draft.spacing}>{spacingOptions.map((value) => <option key={value}>{value}</option>)}</select></label>
-        </div>
-        <label className="admin-editor-checkbox"><input type="checkbox" name="mobileImageFirst" defaultChecked={draft.mobileImageFirst} /> Show image first on mobile</label>
+        {fixedDesign ? <>
+          <p>The home hero keeps the standard site design. Only its text and button can be changed.</p>
+          <input type="hidden" name="layout" value={draft.layout} />
+          <input type="hidden" name="theme" value={draft.theme} />
+          <input type="hidden" name="spacing" value={draft.spacing} />
+          {draft.mobileImageFirst && <input type="hidden" name="mobileImageFirst" value="on" />}
+        </> : <>
+          <h2>Design</h2>
+          <div className="admin-editor-fields">
+            <label>Layout<select name="layout" defaultValue={draft.layout}>{layouts.map((value) => <option key={value}>{value}</option>)}</select></label>
+            <label>Theme<select name="theme" defaultValue={draft.theme}>{themes.map((value) => <option key={value}>{value}</option>)}</select></label>
+            <label>Spacing<select name="spacing" defaultValue={draft.spacing}>{spacingOptions.map((value) => <option key={value}>{value}</option>)}</select></label>
+          </div>
+          <label className="admin-editor-checkbox"><input type="checkbox" name="mobileImageFirst" defaultChecked={draft.mobileImageFirst} /> Show image first on mobile</label>
+        </>}
         <button type="submit" disabled={!configured}>Save draft</button>
       </form>
       <section>

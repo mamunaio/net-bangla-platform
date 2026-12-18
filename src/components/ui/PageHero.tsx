@@ -25,7 +25,7 @@ interface PageHeroProps {
 
 export function PageHero({
   badge,
-  badgeColor = "#2ee6c5",
+  badgeColor = "#7fb2d9",
   titlePrefix,
   titleHighlight,
   titleSuffix,
@@ -34,7 +34,7 @@ export function PageHero({
   primaryCta,
   secondaryCta,
   visual,
-  accentColor = "#4d6bff",
+  accentColor = "#3a6fd8",
 }: PageHeroProps) {
   return (
     <section className="relative pt-[140px] pb-16 md:pt-[160px] md:pb-24 overflow-hidden">
@@ -70,7 +70,7 @@ export function PageHero({
                   <span
                     className="text-transparent bg-clip-text"
                     style={{
-                      backgroundImage: `linear-gradient(95deg, #fff, ${accentColor} 50%, #2ee6c5 95%)`,
+                      backgroundImage: `linear-gradient(95deg, #fff, ${accentColor} 50%, #7fb2d9 95%)`,
                     }}
                   >
                     {titleHighlight}

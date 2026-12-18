@@ -61,7 +61,7 @@ export default function ContactPage() {
       </section>
 
       <section id="contact-enquiry" className="w services-section scroll-mt-28" aria-labelledby="contact-enquiry-title">
-        <div className="grid gap-7 rounded-[30px] border border-[#8199ff4d] bg-gradient-to-br from-[#202c68] to-[#0c1437] p-5 sm:p-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12 lg:p-12">
+        <div className="grid gap-7 rounded-[30px] border border-[#7a96c94d] bg-gradient-to-br from-[#1e2f4d] to-[#122239] p-5 sm:p-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12 lg:p-12">
           <div className="min-w-0">
             <h2 id="contact-enquiry-title" className="t2 display">Send us <span>a message.</span></h2>
             <p className="mt-4 max-w-md leading-relaxed text-[#dce4ff]">Choose the service you’re interested in and tell us how we can help. If you’d like a meeting, let us know when you’re available.</p>
@@ -71,7 +71,7 @@ export default function ContactPage() {
         </div>
       </section>
       <section className="w pb-14 sm:pb-20" aria-label="Dhaka office map">
-        <div className="overflow-hidden rounded-[24px] border border-[var(--line)] bg-[#0b1028]">
+        <div className="overflow-hidden rounded-[24px] border border-[var(--line)] bg-[#0f1b2f]">
           <iframe
             title="Google Maps location of Net Bangla Limited in Dhaka"
             src={dhakaMap}

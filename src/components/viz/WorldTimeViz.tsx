@@ -19,7 +19,7 @@ const OFFICES: OfficeTime[] = [
     timeZone: "Asia/Dhaka",
     flag: "🇧🇩",
     status: "24/7 Active Operations Floor",
-    color: "#2ee6c5",
+    color: "#7fb2d9",
   },
   {
     city: "Odense",
@@ -27,7 +27,7 @@ const OFFICES: OfficeTime[] = [
     timeZone: "Europe/Copenhagen",
     flag: "🇩🇰",
     status: "Client Success & EU Compliance",
-    color: "#4d6bff",
+    color: "#3a6fd8",
   },
   {
     city: "Montreal",

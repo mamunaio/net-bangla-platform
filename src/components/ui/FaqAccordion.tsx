@@ -16,7 +16,7 @@ interface FaqAccordionProps {
 
 export function FaqAccordion({
   items,
-  accentColor = "#4d6bff",
+  accentColor = "#3a6fd8",
   className = "",
 }: FaqAccordionProps) {
   const accordionId = useId();

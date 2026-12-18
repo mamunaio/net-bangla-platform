@@ -52,7 +52,7 @@ export default function SalesEnquiryPage() {
       />
 
       <section id="sales-enquiry-form" className="w services-section scroll-mt-24" aria-labelledby="sales-enquiry-heading">
-        <div className="grid gap-7 rounded-[30px] border border-[#8199ff4d] bg-gradient-to-br from-[#202c68] to-[#0c1437] p-5 sm:p-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12 lg:p-12">
+        <div className="grid gap-7 rounded-[30px] border border-[#7a96c94d] bg-gradient-to-br from-[#1e2f4d] to-[#122239] p-5 sm:p-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12 lg:p-12">
           <div className="min-w-0">
             <h2 id="sales-enquiry-heading" className="t2 display">How can we <span>help?</span></h2>
             <p className="mt-4 max-w-md leading-relaxed text-[#dce4ff]">Choose a service and share any questions about your requirements. Our team will follow up by email.</p>

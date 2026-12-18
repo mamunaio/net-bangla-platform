@@ -80,7 +80,7 @@ export function ContactServicePage({ content, children, hero }: { content: Conta
         primaryCta={{ label: exploreLabel, href: `#${overviewId}` }}
         secondaryCta={{ label: "Discuss your requirements", href: `#${enquiryId}` }}
         visual={
-          <div className="division-visual division-photo hover-media relative aspect-[4/3] overflow-hidden rounded-[30px] border border-[#8a9cff40] bg-[#0b1028]">
+          <div className="division-visual division-photo hover-media relative aspect-[4/3] overflow-hidden rounded-[30px] border border-[#7f9ccf40] bg-[#0f1b2f]">
             <Image src={photo.url} alt={photo.alt} fill preload sizes="(min-width: 528px) 480px, 92vw" className="object-cover" style={{ objectPosition: heroPosition, transformOrigin: heroTransformOrigin }} />
           </div>
         }
@@ -95,7 +95,7 @@ export function ContactServicePage({ content, children, hero }: { content: Conta
         <div className={`grid items-stretch gap-4 sm:grid-cols-2 ${capabilities.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-6"}`}>
           {capabilities.map(({ title, description, icon: Icon }, index) => (
             <GlassCard key={title} className={`hover-panel p-5 sm:p-7 ${capabilities.length === 4 ? "" : capabilities.length === 5 && index >= 3 ? "lg:col-span-3" : "lg:col-span-2"} ${capabilities.length % 2 === 1 && index === capabilities.length - 1 ? "sm:max-lg:col-span-2" : ""}`}>
-              <span className="mb-4 inline-grid size-11 place-items-center rounded-xl border border-[#8199ff40] bg-[#8199ff14] text-[#b5c6ff]">
+              <span className="mb-4 inline-grid size-11 place-items-center rounded-xl border border-[#7a96c940] bg-[#7a96c914] text-[#b5c6ff]">
                 <Icon size={21} aria-hidden="true" />
               </span>
               <h3 className="display text-xl font-extrabold sm:text-2xl">{title}</h3>
@@ -144,7 +144,7 @@ export function ContactServicePage({ content, children, hero }: { content: Conta
       )}
 
       <section id={enquiryId} aria-labelledby={`${enquiryId}-heading`} className="w services-section scroll-mt-24">
-        <div className="grid gap-7 rounded-[30px] border border-[#8199ff4d] bg-gradient-to-br from-[#202c68] to-[#0c1437] p-5 sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-12">
+        <div className="grid gap-7 rounded-[30px] border border-[#7a96c94d] bg-gradient-to-br from-[#1e2f4d] to-[#122239] p-5 sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-12">
           <div>
             <h2 id={`${enquiryId}-heading`} className="t2 display">Get your <span>{enquiryTitle}.</span></h2>
             <p className="mt-4 max-w-md text-base leading-relaxed text-[#dce4ff]">

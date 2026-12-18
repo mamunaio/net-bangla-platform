@@ -46,7 +46,7 @@ export default function OurCertificationPage() {
       </section>
 
       <section id="credential-enquiry" className="w services-section scroll-mt-28" aria-labelledby="credential-enquiry-heading">
-        <div className="grid gap-7 rounded-[30px] border border-[#8199ff4d] bg-gradient-to-br from-[#202c68] to-[#0c1437] p-5 sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-12">
+        <div className="grid gap-7 rounded-[30px] border border-[#7a96c94d] bg-gradient-to-br from-[#1e2f4d] to-[#122239] p-5 sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-12">
           <div className="min-w-0">
             <h2 id="credential-enquiry-heading" className="t2 display">Request <span>documentation.</span></h2>
             <p className="mt-4 max-w-md leading-relaxed text-[#dce4ff]">Tell us which credential you need and what information your team would like to verify.</p>

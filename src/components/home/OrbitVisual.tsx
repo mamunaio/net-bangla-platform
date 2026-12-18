@@ -24,7 +24,7 @@ export const OrbitVisual = forwardRef<HTMLDivElement, OrbitVisualProps>(
         <div className="sweep" />
 
         {/* Orbit paths & rotating dots */}
-        <svg viewBox="0 0 520 520" aria-hidden="true" className="w-full h-full text-[#6d94ff]">
+        <svg viewBox="0 0 520 520" aria-hidden="true" className="w-full h-full text-[#5b8ad8]">
           <circle className="orbit" cx="260" cy="260" r="110" />
           <circle className="orbit" cx="260" cy="260" r="170" />
           <circle className="orbit" cx="260" cy="260" r="236" />
@@ -54,7 +54,7 @@ export const OrbitVisual = forwardRef<HTMLDivElement, OrbitVisualProps>(
               } as React.CSSProperties
             }
           >
-            <circle cx="90" cy="260" r="5" fill="#2ee6c5" />
+            <circle cx="90" cy="260" r="5" fill="#7fb2d9" />
           </g>
 
           {/* Dot 3: Orbit 236 (260 + 236 = 496) */}
@@ -68,7 +68,7 @@ export const OrbitVisual = forwardRef<HTMLDivElement, OrbitVisualProps>(
               } as React.CSSProperties
             }
           >
-            <circle cx="496" cy="260" r="7" fill="#b79bff" />
+            <circle cx="496" cy="260" r="7" fill="#9fb6da" />
           </g>
         </svg>
 
@@ -95,7 +95,6 @@ export const OrbitVisual = forwardRef<HTMLDivElement, OrbitVisualProps>(
                 "--x": node.x,
                 "--y": node.y,
                 "--c": node.color,
-                animationDelay: node.delay,
               } as React.CSSProperties
             }
           >

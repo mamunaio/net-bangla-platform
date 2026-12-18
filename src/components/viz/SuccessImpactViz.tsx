@@ -2,17 +2,17 @@ import React from "react";
 
 export function SuccessImpactViz({ className = "" }: { className?: string }) {
   const metrics = [
-    { label: "Telecom SLA Attainment", value: "99.98%", change: "+4.2%", color: "#2ee6c5" },
-    { label: "Data Quality Assurance", value: "99.85%", change: "+6.1%", color: "#4d6bff" },
-    { label: "Operational Friction", value: "0%", change: "-100%", color: "#a58bff" },
+    { label: "Telecom SLA Attainment", value: "99.98%", change: "+4.2%", color: "#7fb2d9" },
+    { label: "Data Quality Assurance", value: "99.85%", change: "+6.1%", color: "#3a6fd8" },
+    { label: "Operational Friction", value: "0%", change: "-100%", color: "#8ea7d1" },
     { label: "Support Coverage", value: "24/7/365", change: "Full Redundancy", color: "#ffb54d" },
   ];
 
   return (
-    <div className={`relative w-full max-w-[500px] aspect-[500/300] rounded-[30px] border border-[var(--line)] bg-[#070d26]/85 p-6 backdrop-blur-[12px] flex flex-col justify-between overflow-hidden ${className}`}>
+    <div className={`relative w-full max-w-[500px] aspect-[500/300] rounded-[30px] border border-[var(--line)] bg-[#0e1a2e]/85 p-6 backdrop-blur-[12px] flex flex-col justify-between overflow-hidden ${className}`}>
       {/* Background glow */}
       <div
-        className="absolute -right-20 -bottom-20 w-52 h-52 rounded-full bg-[#2ee6c5]/15 blur-3xl pointer-events-none"
+        className="absolute -right-20 -bottom-20 w-52 h-52 rounded-full bg-[#7fb2d9]/15 blur-3xl pointer-events-none"
         aria-hidden="true"
       />
 
@@ -21,7 +21,7 @@ export function SuccessImpactViz({ className = "" }: { className?: string }) {
           <span className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
             Verified Partner Telemetry
           </span>
-          <span className="text-xs font-semibold text-[#2ee6c5] bg-[#2ee6c5]/10 px-2.5 py-1 rounded-full">
+          <span className="text-xs font-semibold text-[#7fb2d9] bg-[#7fb2d9]/10 px-2.5 py-1 rounded-full">
             Live Delivery
           </span>
         </div>

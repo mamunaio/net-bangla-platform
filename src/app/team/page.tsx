@@ -38,7 +38,7 @@ function TeamNetworkVisual() {
         className="pointer-events-none absolute inset-6 rounded-full blur-3xl opacity-40 animate-pulse"
         style={{
           background:
-            "radial-gradient(circle at 40% 40%, #4d6bff, #7b3cff 55%, #2ee6c5 100%)",
+            "radial-gradient(circle at 40% 40%, #3a6fd8, #34589f 55%, #7fb2d9 100%)",
           animationDuration: "6s",
         }}
       />
@@ -50,14 +50,14 @@ function TeamNetworkVisual() {
       >
         <defs>
           <linearGradient id="team-ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#4d6bff" stopOpacity="0.75" />
-            <stop offset="50%" stopColor="#a58bff" stopOpacity="0.55" />
-            <stop offset="100%" stopColor="#2ee6c5" stopOpacity="0.75" />
+            <stop offset="0%" stopColor="#3a6fd8" stopOpacity="0.75" />
+            <stop offset="50%" stopColor="#8ea7d1" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#7fb2d9" stopOpacity="0.75" />
           </linearGradient>
           <linearGradient id="team-core-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#2b4bff" />
+            <stop offset="0%" stopColor="#2457c5" />
             <stop offset="60%" stopColor="#6a3cff" />
-            <stop offset="100%" stopColor="#12c9b0" />
+            <stop offset="100%" stopColor="#5e9ccb" />
           </linearGradient>
           <style>{`
             .team-orbit-cw {
@@ -138,12 +138,12 @@ function TeamNetworkVisual() {
           </g>
 
           {/* Outer nodes */}
-          <circle cx="200" cy="42" r="14" fill="#070d26" stroke="#5b7bff" strokeWidth="2.5" className="team-node-glow" />
-          <circle cx="337" cy="121" r="14" fill="#070d26" stroke="#2ee6c5" strokeWidth="2.5" className="team-node-glow" />
-          <circle cx="337" cy="279" r="14" fill="#070d26" stroke="#a58bff" strokeWidth="2.5" className="team-node-glow" />
-          <circle cx="200" cy="358" r="14" fill="#070d26" stroke="#ffb54d" strokeWidth="2.5" className="team-node-glow" />
-          <circle cx="63" cy="279" r="14" fill="#070d26" stroke="#ff6f9f" strokeWidth="2.5" className="team-node-glow" />
-          <circle cx="63" cy="121" r="14" fill="#070d26" stroke="#5b7bff" strokeWidth="2.5" className="team-node-glow" />
+          <circle cx="200" cy="42" r="14" fill="#0e1a2e" stroke="#4776d4" strokeWidth="2.5" className="team-node-glow" />
+          <circle cx="337" cy="121" r="14" fill="#0e1a2e" stroke="#7fb2d9" strokeWidth="2.5" className="team-node-glow" />
+          <circle cx="337" cy="279" r="14" fill="#0e1a2e" stroke="#8ea7d1" strokeWidth="2.5" className="team-node-glow" />
+          <circle cx="200" cy="358" r="14" fill="#0e1a2e" stroke="#ffb54d" strokeWidth="2.5" className="team-node-glow" />
+          <circle cx="63" cy="279" r="14" fill="#0e1a2e" stroke="#d99a5b" strokeWidth="2.5" className="team-node-glow" />
+          <circle cx="63" cy="121" r="14" fill="#0e1a2e" stroke="#4776d4" strokeWidth="2.5" className="team-node-glow" />
         </g>
 
         {/* Inner counter-rotating orbit with 3 executive nodes */}
@@ -156,9 +156,9 @@ function TeamNetworkVisual() {
             stroke="rgba(255,255,255,0.16)"
             strokeWidth="1.1"
           />
-          <circle cx="200" cy="94" r="8" fill="#5b7bff" />
-          <circle cx="292" cy="253" r="8" fill="#2ee6c5" />
-          <circle cx="108" cy="253" r="8" fill="#a58bff" />
+          <circle cx="200" cy="94" r="8" fill="#4776d4" />
+          <circle cx="292" cy="253" r="8" fill="#7fb2d9" />
+          <circle cx="108" cy="253" r="8" fill="#8ea7d1" />
         </g>
 
         {/* Pulsing halo behind center hub */}
@@ -244,7 +244,7 @@ function MemberCard({ member }: { member: TeamMember }) {
               </p>
             )}
             {member.department && (
-              <p className="mt-1 text-xs font-medium text-[#9bb7ff]">
+              <p className="mt-1 text-xs font-medium text-[#9bb4d9]">
                 {member.department}
               </p>
             )}
@@ -259,7 +259,7 @@ function MemberCard({ member }: { member: TeamMember }) {
             href={formatTelHref(phone)}
             className="flex items-center gap-2.5 transition-colors hover:text-white"
           >
-            <Phone size={15} className="shrink-0 text-[#87aaff]" aria-hidden="true" />
+            <Phone size={15} className="shrink-0 text-[#86a6d6]" aria-hidden="true" />
             <span>{phone}</span>
           </a>
         ))}
@@ -268,7 +268,7 @@ function MemberCard({ member }: { member: TeamMember }) {
           href={`mailto:${member.email}`}
           className="flex items-center gap-2.5 break-all transition-colors hover:text-white"
         >
-          <Mail size={15} className="shrink-0 text-[#2ee6c5]" aria-hidden="true" />
+          <Mail size={15} className="shrink-0 text-[#7fb2d9]" aria-hidden="true" />
           <span>{member.email}</span>
         </a>
       </div>
@@ -296,7 +296,7 @@ export default function TeamPage() {
         <Reveal>
           <GlassCard className="grid gap-6 p-6 md:grid-cols-3 md:items-center md:p-8">
             <div className="flex items-start gap-3.5 md:col-span-2">
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-[rgba(77,107,255,0.16)] text-[#87aaff]">
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-[rgba(77,107,255,0.16)] text-[#86a6d6]">
                 <MapPin size={18} aria-hidden="true" />
               </div>
               <div>
@@ -309,7 +309,7 @@ export default function TeamPage() {
               </div>
             </div>
             <div className="flex items-center gap-3.5 md:justify-end">
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-[rgba(46,230,197,0.14)] text-[#2ee6c5]">
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-[rgba(46,230,197,0.14)] text-[#7fb2d9]">
                 <MessageSquare size={18} aria-hidden="true" />
               </div>
               <div>
@@ -336,7 +336,7 @@ export default function TeamPage() {
           >
             <Reveal>
               <div className="mb-10 max-w-2xl">
-                <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#87aaff]">
+                <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#86a6d6]">
                   {group.eyebrow}
                 </p>
                 <h2 id={`team-group-${group.id}`} className="t2 display">

@@ -22,11 +22,11 @@ export function Button({
   if (variant === "cta") {
     // Header cta with light sweep
     variantClasses =
-      "relative px-6 py-3 text-white overflow-hidden bg-gradient-to-r from-[#2b4bff] to-[#5a3cff] shadow-[0_10px_30px_-10px_#2b4bff] hover:shadow-[0_14px_35px_-8px_#2b4bff]";
+      "relative px-6 py-3 text-white overflow-hidden bg-gradient-to-r from-[#2457c5] to-[#2c4f99] shadow-[0_10px_30px_-10px_#2457c5] hover:shadow-[0_14px_35px_-8px_#2457c5]";
   } else if (variant === "white") {
     // White pill button (pbtn)
     variantClasses =
-      "pbtn px-7 py-4 bg-white !text-[#060d28] hover:-translate-y-0.5 hover:shadow-[0_14px_40px_-10px_#6d94ff]";
+      "pbtn px-7 py-4 bg-white !text-[#060d28] hover:-translate-y-0.5 hover:shadow-[0_14px_40px_-10px_#5b8ad8]";
   } else if (variant === "ghost") {
     // Glass ghost button (gbtn)
     variantClasses =
@@ -34,7 +34,7 @@ export function Button({
   } else {
     // Primary gradient
     variantClasses =
-      "px-7 py-4 text-white bg-gradient-to-r from-[#2b4bff] to-[#5a3cff] shadow-[0_10px_30px_-10px_#2b4bff] hover:shadow-[0_14px_35px_-8px_#2b4bff] hover:-translate-y-0.5";
+      "px-7 py-4 text-white bg-gradient-to-r from-[#2457c5] to-[#2c4f99] shadow-[0_10px_30px_-10px_#2457c5] hover:shadow-[0_14px_35px_-8px_#2457c5] hover:-translate-y-0.5";
   }
 
   const combinedClass = `${baseClasses} ${variantClasses} ${className}`;

@@ -11,7 +11,7 @@ export const servicesFaq = [
   },
   {
     question: "What industries does Net Bangla Limited serve?",
-    answer: "We serve government, NGOs, finance, telecom, education, healthcare, pharmaceuticals, FMCG, tourism, e-commerce, and law enforcement, among other sectors.",
+    answer: "We partner with organizations across government, public and private sectors, NGOs, financial institutions, telecommunications, education, healthcare, pharmaceuticals, FMCG, tourism, e-commerce and other industries.",
   },
   {
     question: "How does Net Bangla Limited approach data security?",

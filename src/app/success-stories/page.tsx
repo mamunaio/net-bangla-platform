@@ -45,7 +45,7 @@ async function SuccessStoriesPageContent() {
         primaryCta={{ label: "Read client stories", href: "#client-stories" }}
         secondaryCta={{ label: "Discuss your project", href: "#story-enquiry" }}
         visual={
-          <div className="division-visual division-photo hover-media relative aspect-[4/3] overflow-hidden rounded-[30px] border border-[#8a9cff40]">
+          <div className="division-visual division-photo hover-media relative aspect-[4/3] overflow-hidden rounded-[30px] border border-[#7f9ccf40]">
             <Image src={photo.url} alt={photo.alt} fill preload sizes="(min-width: 528px) 480px, 92vw" className="object-cover" />
           </div>
         }
@@ -84,7 +84,7 @@ async function SuccessStoriesPageContent() {
       <Stats heading="Our achievements" />
 
       <section id="story-enquiry" className="w services-section scroll-mt-24" aria-labelledby="story-enquiry-title">
-        <div className="grid gap-7 rounded-[30px] border border-[#8199ff4d] bg-gradient-to-br from-[#202c68] to-[#0c1437] p-5 sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-12">
+        <div className="grid gap-7 rounded-[30px] border border-[#7a96c94d] bg-gradient-to-br from-[#1e2f4d] to-[#122239] p-5 sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-12">
           <div className="min-w-0">
             <h2 id="story-enquiry-title" className="t2 display">Discuss <span>your project.</span></h2>
             <p className="mt-4 max-w-md leading-relaxed text-[#dce4ff]">Tell us what you want to improve and what support your team needs.</p>

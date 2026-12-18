@@ -14,7 +14,7 @@ export function ServicesMatrixViz() {
   return (
     <nav
       aria-label="Service divisions"
-      className="relative isolate w-full max-w-[500px] overflow-hidden rounded-[30px] border border-[#8a9cff40] bg-[#0b1028] p-4 shadow-[0_24px_64px_-20px_#030515] sm:p-6"
+      className="relative isolate w-full max-w-[500px] overflow-hidden rounded-[30px] border border-[#7f9ccf40] bg-[#0f1b2f] p-4 shadow-[0_24px_64px_-20px_#030515] sm:p-6"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,#3441a066,transparent_68%),linear-gradient(140deg,#18234f,transparent_55%)]" />
       <div className="mb-4 flex items-center gap-3 px-1">

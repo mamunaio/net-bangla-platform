@@ -46,12 +46,12 @@ export function ImageSlot({
           />
           {/* Blue duotone overlay for brand cohesion */}
           <div
-            className="absolute inset-0 bg-gradient-to-t from-[#040817]/80 via-[#2b4bff]/20 to-transparent pointer-events-none"
+            className="absolute inset-0 bg-gradient-to-t from-[#0a1322]/80 via-[#2457c5]/20 to-transparent pointer-events-none"
             aria-hidden="true"
           />
         </div>
         {caption && (
-          <figcaption className="p-3 text-xs text-[var(--muted)] bg-[#070d26]/80 text-center">
+          <figcaption className="p-3 text-xs text-[var(--muted)] bg-[#0e1a2e]/80 text-center">
             {caption}
           </figcaption>
         )}
@@ -77,12 +77,12 @@ export function ImageSlot({
 
       {/* Aurora glow blob */}
       <div
-        className="absolute w-44 h-44 rounded-full bg-[#4d6bff]/20 blur-3xl pointer-events-none"
+        className="absolute w-44 h-44 rounded-full bg-[#3a6fd8]/20 blur-3xl pointer-events-none"
         aria-hidden="true"
       />
 
       <div className="relative z-10 flex flex-col items-center max-w-sm">
-        <div className="w-12 h-12 rounded-2xl bg-[rgba(77,107,255,0.15)] border border-[rgba(77,107,255,0.3)] flex items-center justify-center text-[#4d6bff] mb-3">
+        <div className="w-12 h-12 rounded-2xl bg-[rgba(77,107,255,0.15)] border border-[rgba(77,107,255,0.3)] flex items-center justify-center text-[#3a6fd8] mb-3">
           <svg
             width="24"
             height="24"

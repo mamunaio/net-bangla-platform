@@ -1,30 +1,29 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
-import { Bricolage_Grotesque, Figtree } from "next/font/google";
+import { IBM_Plex_Sans, Inter } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { BackToTop } from "@/components/ui/BackToTop";
 
-const bricolage = Bricolage_Grotesque({
+const display = IBM_Plex_Sans({
   subsets: ["latin"],
-  variable: "--font-bricolage",
+  variable: "--font-display",
   display: "swap",
-  weight: ["600", "800"],
+  weight: ["500", "600", "700"],
 });
 
-const figtree = Figtree({
+const body = Inter({
   subsets: ["latin"],
-  variable: "--font-figtree",
+  variable: "--font-body",
   display: "swap",
-  weight: ["400", "500", "600"],
 });
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#040817",
+  themeColor: "#0a1322",
 };
 
 export const metadata: Metadata = {
@@ -117,7 +116,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${bricolage.variable} ${figtree.variable} antialiased selection:bg-[#4d6bff] selection:text-white`}
+        className={`${display.variable} ${body.variable} antialiased selection:bg-[#3a6fd8] selection:text-white`}
       >
         {/* Backdrop aurora blobs and grid */}
         <div className="bg" aria-hidden="true">

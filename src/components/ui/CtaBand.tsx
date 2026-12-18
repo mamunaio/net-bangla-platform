@@ -27,7 +27,7 @@ export function CtaBand({
     label: "Download business profile",
     href: "/business-profile",
   },
-  accentGradient = "linear-gradient(120deg, #2b4bff, #6a3cff 55%, #12c9b0)",
+  accentGradient = "linear-gradient(120deg, #2457c5, #6a3cff 55%, #5e9ccb)",
 }: CtaBandProps) {
   return (
     <section className="py-20 md:py-28">

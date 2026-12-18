@@ -143,16 +143,16 @@ export function Header() {
               fill="none"
               aria-hidden="true"
             >
-              <circle cx="20" cy="20" r="6" stroke="#4d6bff" strokeWidth="4" />
+              <circle cx="20" cy="20" r="6" stroke="#3a6fd8" strokeWidth="4" />
               <path
                 d="M8 20a12 12 0 0 1 12-12"
-                stroke="#2ee6c5"
+                stroke="#7fb2d9"
                 strokeWidth="3"
                 strokeLinecap="round"
               />
               <path
                 d="M32 20a12 12 0 0 1-12 12"
-                stroke="#4d6bff"
+                stroke="#3a6fd8"
                 strokeWidth="3"
                 strokeLinecap="round"
                 opacity="0.6"

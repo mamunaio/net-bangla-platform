@@ -64,7 +64,7 @@ export const divisionsData: ServiceDivisionFull[] = [
     slug: "contact-center",
     title: "Contact center",
     tagline: "Voice, chat and email teams that answer in your customer’s language, around the clock.",
-    color: "#5b7bff",
+    color: "#4776d4",
     heroHighlight: "omnichannel customer care",
     description:
       "Support customers across phone, live chat, and email with a contact center team built around your workflows, language needs, and operating hours.",
@@ -178,7 +178,7 @@ export const divisionsData: ServiceDivisionFull[] = [
     slug: "lead-generation",
     title: "Lead generation",
     tagline: "Researched, verified prospects and campaigns that turn into booked conversations.",
-    color: "#2ee6c5",
+    color: "#7fb2d9",
     heroHighlight: "data-driven pipeline growth",
     description:
       "Reach business buyers and consumers with audience research, verified contact lists, and targeted outreach. We tailor the campaign and CRM handoff to your goals.",
@@ -307,7 +307,7 @@ export const divisionsData: ServiceDivisionFull[] = [
     slug: "seo",
     title: "SEO",
     tagline: "Technical clarity and content depth that earn rankings, and answers in AI search.",
-    color: "#a58bff",
+    color: "#8ea7d1",
     heroHighlight: "organic search authority",
     description:
       "Improve how people find your site through technical SEO, keyword research, on-page improvements, and better visibility in search, video, and AI answers.",
@@ -574,7 +574,7 @@ export const divisionsData: ServiceDivisionFull[] = [
     slug: "data-back-office",
     title: "Data & back office",
     tagline: "Clean data, dashboards and back-office hands so decisions stop waiting on spreadsheets.",
-    color: "#ff6f9f",
+    color: "#d99a5b",
     heroHighlight: "operational excellence",
     description:
       "Keep back-office work moving with data entry and processing, reporting and dashboards, and finance and accounting support.",
@@ -755,7 +755,7 @@ export const bentoCapabilities: BentoCardItem[] = [
     description: "Omnichannel customer care, inbound and outbound support.",
     tags: ["Voice", "Chat", "CRM"],
     vizType: "waves",
-    color: "#5b7bff",
+    color: "#4776d4",
     span: "s4",
   },
   {
@@ -765,7 +765,7 @@ export const bentoCapabilities: BentoCardItem[] = [
     description: "Accurate back-office support for everyday financial operations.",
     tags: ["Accounts", "Payroll", "Reconciliation"],
     vizType: "grid",
-    color: "#ff6f9f",
+    color: "#d99a5b",
     span: "s2",
   },
   {
@@ -786,7 +786,7 @@ export const bentoCapabilities: BentoCardItem[] = [
     description: "Digital platforms and infrastructure built around your operations.",
     tags: ["Applications", "Cloud", "Integrations"],
     vizType: "growth",
-    color: "#2ee6c5",
+    color: "#7fb2d9",
     span: "s4",
   },
 ];

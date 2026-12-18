@@ -34,7 +34,7 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
         className="t-spotlight pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 group-hover:opacity-100 transition-opacity duration-400 z-0"
         style={{
           background:
-            "radial-gradient(550px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(77, 107, 255, 0.18), rgba(46, 230, 197, 0.08) 35%, transparent 70%)",
+            "radial-gradient(550px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(58, 111, 216, 0.18), rgba(127, 178, 217, 0.08) 35%, transparent 70%)",
         }}
       />
 
@@ -43,7 +43,7 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
         className="t-border-glow pointer-events-none absolute -inset-[1px] rounded-[31px] p-[1px] opacity-0 group-hover:opacity-100 transition-opacity duration-400 z-10"
         style={{
           background:
-            "radial-gradient(380px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(120, 150, 255, 0.8), rgba(46, 230, 197, 0.45) 30%, transparent 65%)",
+            "radial-gradient(380px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(130, 160, 210, 0.8), rgba(127, 178, 217, 0.45) 30%, transparent 65%)",
           WebkitMask:
             "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
           WebkitMaskComposite: "xor",
@@ -55,7 +55,7 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
       <div className="relative z-1">
         {/* Top Row: Quotation Marks & Rating Badge */}
         <div className="flex items-center justify-between mb-6">
-          <div className="q-ico w-10 h-8 flex items-center text-[#4d6bff] transition-all duration-400 group-hover:scale-110 group-hover:drop-shadow-[0_0_14px_rgba(46,230,197,0.7)] group-hover:drop-shadow-[0_0_6px_rgba(77,107,255,0.8)]">
+          <div className="q-ico w-10 h-8 flex items-center text-[#3a6fd8] transition-all duration-400 group-hover:scale-110 group-hover:drop-shadow-[0_0_14px_rgba(46,230,197,0.7)] group-hover:drop-shadow-[0_0_6px_rgba(77,107,255,0.8)]">
             <svg
               width="36"
               height="28"
@@ -77,14 +77,14 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
                   y2="32"
                   gradientUnits="userSpaceOnUse"
                 >
-                  <stop stopColor="#4d6bff" />
-                  <stop offset="1" stopColor="#2ee6c5" />
+                  <stop stopColor="#3a6fd8" />
+                  <stop offset="1" stopColor="#7fb2d9" />
                 </linearGradient>
               </defs>
             </svg>
           </div>
           <div
-            className="q-rate flex items-center gap-1.5 px-3 py-1 rounded-full bg-[rgba(77,107,255,0.12)] border border-[rgba(77,107,255,0.25)] text-[#a58bff] text-xs font-semibold transition-all duration-300 group-hover:bg-[rgba(77,107,255,0.24)] group-hover:border-[rgba(120,150,255,0.55)] group-hover:shadow-[0_0_14px_rgba(77,107,255,0.35)]"
+            className="q-rate flex items-center gap-1.5 px-3 py-1 rounded-full bg-[rgba(77,107,255,0.12)] border border-[rgba(77,107,255,0.25)] text-[#8ea7d1] text-xs font-semibold transition-all duration-300 group-hover:bg-[rgba(77,107,255,0.24)] group-hover:border-[rgba(120,150,255,0.55)] group-hover:shadow-[0_0_14px_rgba(77,107,255,0.35)]"
             aria-label={rating + " out of 5 stars"}
           >
             <span className="text-[#e2e8ff] font-bold">{rating.toFixed(1)}</span>
@@ -106,7 +106,7 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
           className="av w-12 h-12 rounded-[14px] flex items-center justify-center font-extrabold text-white text-base shadow-[0_4px_16px_rgba(0,0,0,0.3)] shrink-0 transition-transform duration-300 group-hover:scale-105 group-hover:shadow-[0_6px_20px_rgba(0,0,0,0.4),0_0_16px_rgba(77,107,255,0.4)]"
           style={{
             background:
-              item.avatarGradient || "linear-gradient(135deg,#2b4bff,#12d6b8)",
+              item.avatarGradient || "linear-gradient(135deg,#2457c5,#5e9ccb)",
           }}
         >
           {item.initials}
@@ -121,7 +121,7 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
         </div>
         {item.verified && (
           <span className="ver shrink-0 flex items-center gap-1.5 text-xs transition-all duration-300 group-hover:bg-[rgba(46,230,197,0.2)] group-hover:border group-hover:border-[rgba(46,230,197,0.4)]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#2ee6c5] animate-pulse group-hover:shadow-[0_0_8px_#2ee6c5]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#7fb2d9] animate-pulse group-hover:shadow-[0_0_8px_#7fb2d9]" />
             <span className="hidden sm:inline">Verified partner</span>
             <span className="sm:hidden">Verified</span>
           </span>
@@ -267,7 +267,7 @@ export function Testimonials({
               </span>
               <h2 className="t2 display text-left">
                 {testimonials.title}{" "}
-                <span className="bg-gradient-to-r from-[#4d6bff] via-[#2ee6c5] to-[#a58bff] bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#3a6fd8] via-[#7fb2d9] to-[#8ea7d1] bg-clip-text text-transparent">
                   {testimonials.titleHighlight}
                 </span>
               </h2>
@@ -278,10 +278,10 @@ export function Testimonials({
               {showReviewsLink && (
                 <Link
                   href="/success-stories"
-                  className="gbtn text-sm py-3 px-6 max-sm:!hidden sm:inline-flex items-center gap-2 hover:border-[#4d6bff] transition-all"
+                  className="gbtn text-sm py-3 px-6 max-sm:!hidden sm:inline-flex items-center gap-2 hover:border-[#3a6fd8] transition-all"
                 >
                   <span>View all reviews</span>
-                  <span className="text-[#2ee6c5]">↗</span>
+                  <span className="text-[#7fb2d9]">↗</span>
                 </Link>
               )}
               <div className="flex items-center gap-2">
@@ -289,7 +289,7 @@ export function Testimonials({
                   type="button"
                   onClick={handlePrev}
                   aria-label="Previous testimonial"
-                  className="w-12 h-12 rounded-full border border-[var(--line)] bg-[var(--glass)] backdrop-blur-md text-[var(--ink)] flex items-center justify-center transition-all duration-300 hover:border-[#4d6bff] hover:text-white hover:shadow-[0_0_20px_rgba(77,107,255,0.3)] active:scale-95 cursor-pointer"
+                  className="w-12 h-12 rounded-full border border-[var(--line)] bg-[var(--glass)] backdrop-blur-md text-[var(--ink)] flex items-center justify-center transition-all duration-300 hover:border-[#3a6fd8] hover:text-white hover:shadow-[0_0_20px_rgba(77,107,255,0.3)] active:scale-95 cursor-pointer"
                 >
                   <ChevronLeft className="w-5 h-5" />
                 </button>
@@ -297,7 +297,7 @@ export function Testimonials({
                   type="button"
                   onClick={handleNext}
                   aria-label="Next testimonial"
-                  className="w-12 h-12 rounded-full border border-[var(--line)] bg-[var(--glass)] backdrop-blur-md text-[var(--ink)] flex items-center justify-center transition-all duration-300 hover:border-[#4d6bff] hover:text-white hover:shadow-[0_0_20px_rgba(77,107,255,0.3)] active:scale-95 cursor-pointer"
+                  className="w-12 h-12 rounded-full border border-[var(--line)] bg-[var(--glass)] backdrop-blur-md text-[var(--ink)] flex items-center justify-center transition-all duration-300 hover:border-[#3a6fd8] hover:text-white hover:shadow-[0_0_20px_rgba(77,107,255,0.3)] active:scale-95 cursor-pointer"
                 >
                   <ChevronRight className="w-5 h-5" />
                 </button>
@@ -389,7 +389,7 @@ export function Testimonials({
                 className="gbtn text-sm py-2.5 px-6 inline-flex items-center gap-2"
               >
                 <span>View all reviews</span>
-                <span className="text-[#2ee6c5]">↗</span>
+                <span className="text-[#7fb2d9]">↗</span>
               </Link>
             </div>
           )}

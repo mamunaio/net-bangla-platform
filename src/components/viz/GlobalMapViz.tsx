@@ -7,7 +7,7 @@ export function GlobalMapViz({ className = "" }: { className?: string }) {
   // Dhaka: x=465, y=170
 
   return (
-    <div className={`relative w-full max-w-[560px] aspect-[600/320] rounded-[30px] border border-[var(--line)] bg-[#070d26]/80 p-4 backdrop-blur-[12px] flex items-center justify-center overflow-hidden ${className}`}>
+    <div className={`relative w-full max-w-[560px] aspect-[600/320] rounded-[30px] border border-[var(--line)] bg-[#0e1a2e]/80 p-4 backdrop-blur-[12px] flex items-center justify-center overflow-hidden ${className}`}>
       {/* Background coordinate grid */}
       <div
         className="absolute inset-0 opacity-15 pointer-events-none"
@@ -22,19 +22,19 @@ export function GlobalMapViz({ className = "" }: { className?: string }) {
       <svg
         viewBox="0 0 600 320"
         fill="none"
-        className="w-full h-full text-[#4d6bff]"
+        className="w-full h-full text-[#3a6fd8]"
         aria-label="Global Presence Map connecting Dhaka, Odense, and Montreal"
       >
         <defs>
           <linearGradient id="curveGradient1" x1="140" y1="110" x2="325" y2="95" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#4d6bff" stopOpacity="0.4" />
-            <stop offset="50%" stopColor="#2ee6c5" />
-            <stop offset="100%" stopColor="#4d6bff" stopOpacity="0.4" />
+            <stop stopColor="#3a6fd8" stopOpacity="0.4" />
+            <stop offset="50%" stopColor="#7fb2d9" />
+            <stop offset="100%" stopColor="#3a6fd8" stopOpacity="0.4" />
           </linearGradient>
           <linearGradient id="curveGradient2" x1="325" y1="95" x2="465" y2="170" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#2ee6c5" stopOpacity="0.4" />
-            <stop offset="50%" stopColor="#4d6bff" />
-            <stop offset="100%" stopColor="#2ee6c5" stopOpacity="0.4" />
+            <stop stopColor="#7fb2d9" stopOpacity="0.4" />
+            <stop offset="50%" stopColor="#3a6fd8" />
+            <stop offset="100%" stopColor="#7fb2d9" stopOpacity="0.4" />
           </linearGradient>
         </defs>
 
@@ -66,8 +66,8 @@ export function GlobalMapViz({ className = "" }: { className?: string }) {
 
         {/* Montreal Node */}
         <g transform="translate(140, 110)">
-          <circle r="16" fill="#4d6bff" opacity="0.15" className="animate-ping" />
-          <circle r="7" fill="#4d6bff" stroke="#fff" strokeWidth="2" />
+          <circle r="16" fill="#3a6fd8" opacity="0.15" className="animate-ping" />
+          <circle r="7" fill="#3a6fd8" stroke="#fff" strokeWidth="2" />
           <text x="-10" y="-14" fill="#cfd8f5" fontSize="11" fontWeight="600" textAnchor="end" className="display">
             Montreal, CA
           </text>
@@ -75,8 +75,8 @@ export function GlobalMapViz({ className = "" }: { className?: string }) {
 
         {/* Odense Node */}
         <g transform="translate(325, 95)">
-          <circle r="16" fill="#2ee6c5" opacity="0.15" className="animate-ping" />
-          <circle r="7" fill="#2ee6c5" stroke="#fff" strokeWidth="2" />
+          <circle r="16" fill="#7fb2d9" opacity="0.15" className="animate-ping" />
+          <circle r="7" fill="#7fb2d9" stroke="#fff" strokeWidth="2" />
           <text x="0" y="-14" fill="#cfd8f5" fontSize="11" fontWeight="600" textAnchor="middle" className="display">
             Odense, DK
           </text>
@@ -84,13 +84,13 @@ export function GlobalMapViz({ className = "" }: { className?: string }) {
 
         {/* Dhaka HQ Node (Featured Larger) */}
         <g transform="translate(465, 170)">
-          <circle r="22" fill="#4d6bff" opacity="0.2" className="animate-pulse" />
-          <circle r="10" fill="#2b4bff" stroke="#2ee6c5" strokeWidth="2.5" />
+          <circle r="22" fill="#3a6fd8" opacity="0.2" className="animate-pulse" />
+          <circle r="10" fill="#2457c5" stroke="#7fb2d9" strokeWidth="2.5" />
           <circle r="4" fill="#fff" />
           <text x="14" y="5" fill="#fff" fontSize="13" fontWeight="800" className="display">
             Dhaka HQ (400+ Seats)
           </text>
-          <text x="14" y="20" fill="#2ee6c5" fontSize="10" fontWeight="600">
+          <text x="14" y="20" fill="#7fb2d9" fontSize="10" fontWeight="600">
             24/7 Redundant Hub
           </text>
         </g>

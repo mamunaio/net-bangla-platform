@@ -49,7 +49,7 @@ export function MegaMenu({ isOpen, onClose, isMobile = false }: MegaMenuProps) {
   if (isMobile) {
     if (!isOpen) return null;
     return (
-      <div id="mega-mobile" className="mega-mobile mt-3 rounded-2xl bg-[#070d26] border border-[rgba(255,255,255,0.09)] p-4 text-[#f3f6ff]">
+      <div id="mega-mobile" className="mega-mobile mt-3 rounded-2xl bg-[#0e1a2e] border border-[rgba(255,255,255,0.09)] p-4 text-[#f3f6ff]">
         <Link href="/services" onClick={onClose} className="mb-3 inline-flex min-h-8 items-center font-semibold text-white hover:underline">
           Explore all services ↗
         </Link>
@@ -122,7 +122,7 @@ export function MegaMenu({ isOpen, onClose, isMobile = false }: MegaMenuProps) {
             <Link
               href="/about#about-enquiry"
               onClick={onClose}
-              className="px-3 py-1.5 rounded-full bg-white text-[#070d26] font-semibold text-xs"
+              className="px-3 py-1.5 rounded-full bg-white text-[#0e1a2e] font-semibold text-xs"
             >
               Consultation
             </Link>

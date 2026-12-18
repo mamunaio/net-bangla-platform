@@ -170,7 +170,7 @@ export default async function DivisionPage({ params }: PageProps) {
         primaryCta={{ label: "Explore services", href: "#division-services" }}
         secondaryCta={{ label: "Discuss your requirements", href: isContactCenter ? "/about#about-enquiry" : `#${enquiryId}` }}
         visual={hasHeroPhoto ? (
-          <div className="division-visual division-photo hover-media relative aspect-[4/3] overflow-hidden rounded-[30px] border border-[#8a9cff40] bg-[#0b1028]">
+          <div className="division-visual division-photo hover-media relative aspect-[4/3] overflow-hidden rounded-[30px] border border-[#7f9ccf40] bg-[#0f1b2f]">
             <Image
               src={isLeadGeneration ? leadPhoto.url : contactCenterPhoto}
               alt={isLeadGeneration ? leadPhoto.alt : contactCenterPhotoAlt}
@@ -182,7 +182,7 @@ export default async function DivisionPage({ params }: PageProps) {
           </div>
         ) : (
           <div
-            className="division-visual rounded-[30px] border border-[#8a9cff40] bg-gradient-to-br from-[#18234f] to-[#0b1028]" aria-hidden="true"
+            className="division-visual rounded-[30px] border border-[#7f9ccf40] bg-gradient-to-br from-[#18234f] to-[#0f1b2f]" aria-hidden="true"
             style={{ color: division.color }}
           >
             {renderHeroViz(division.vizType)}
@@ -210,7 +210,7 @@ export default async function DivisionPage({ params }: PageProps) {
               return (
                 <Reveal key={service.slug}>
                   <details id={service.slug} className="division-service hover-panel scroll-mt-28 rounded-[22px] border border-[var(--line)] bg-white/[0.04]">
-                    <summary className="division-summary cursor-pointer rounded-[20px] px-4 py-4 text-lg font-bold text-white marker:text-[#9bb7ff] hover:text-[#c5d2ff] sm:px-6 sm:text-xl">
+                    <summary className="division-summary cursor-pointer rounded-[20px] px-4 py-4 text-lg font-bold text-white marker:text-[#9bb4d9] hover:text-[#c5d2ff] sm:px-6 sm:text-xl">
                       <span>{service.title}</span>
                       <span className="mt-1 block text-sm font-normal leading-relaxed text-[#b5c0e2]">
                         {service.tagline}
@@ -385,7 +385,7 @@ export default async function DivisionPage({ params }: PageProps) {
         </section>
       ) : (
         <section className="w services-section" aria-labelledby="division-enquiry">
-          <div className="rounded-[30px] border border-[#8199ff4d] bg-gradient-to-br from-[#202c68] to-[#0c1437] p-6 sm:p-9 lg:p-12">
+          <div className="rounded-[30px] border border-[#7a96c94d] bg-gradient-to-br from-[#1e2f4d] to-[#122239] p-6 sm:p-9 lg:p-12">
             <h2 id="division-enquiry" className="t2 display">Tell us <span>what you need.</span></h2>
             <p className="mb-6 mt-4 text-base text-[#dce4ff]">Share your requirements so we can put together a proposal.</p>
             <div className="flex flex-wrap gap-3">

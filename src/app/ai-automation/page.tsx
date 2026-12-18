@@ -73,7 +73,7 @@ export default function AiAutomationPage() {
             <ol className="grid gap-3">
               {flow.map(({ label, description, icon: Icon }) => (
                 <li key={label} className="flex items-center gap-3 rounded-2xl border border-[var(--line)] bg-[#080f27] p-3 sm:p-4">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#4d6bff26] text-[#b5c6ff]"><Icon size={20} aria-hidden="true" /></span>
+                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#3a6fd826] text-[#b5c6ff]"><Icon size={20} aria-hidden="true" /></span>
                   <div>
                     <strong className="text-white">{label}</strong>
                     <p className="mt-1 text-sm text-[#b5c0e2]">{description}</p>
@@ -94,7 +94,7 @@ export default function AiAutomationPage() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {services.map(({ name, description, icon: Icon }, index) => (
             <GlassCard key={name} className={`hover-panel min-w-0 p-5 sm:p-7 ${index === services.length - 1 ? "sm:col-span-2 lg:col-span-3" : ""}`}>
-              <span className="mb-4 grid size-11 place-items-center rounded-xl border border-[#8199ff40] bg-[#8199ff14] text-[#b5c6ff]">
+              <span className="mb-4 grid size-11 place-items-center rounded-xl border border-[#7a96c940] bg-[#7a96c914] text-[#b5c6ff]">
                 <Icon size={22} aria-hidden="true" />
               </span>
               <h3 className="display text-xl font-bold text-white">{name}</h3>
@@ -113,7 +113,7 @@ export default function AiAutomationPage() {
             <h2 id="automation-delivery-heading" className="t2 display">From workflow to <span>rollout.</span></h2>
             <ol className="mt-6 space-y-4">
               {stages.map(({ title, description }) => (
-                <li key={title} className="border-l-2 border-[#8199ff80] pl-4">
+                <li key={title} className="border-l-2 border-[#7a96c980] pl-4">
                   <h3 className="display text-lg font-bold text-white">{title}</h3>
                   <p className="mt-1 leading-relaxed text-[#b5c0e2]">{description}</p>
                 </li>
@@ -133,7 +133,7 @@ export default function AiAutomationPage() {
       </section>
 
       <section id="automation-enquiry" className="w services-section scroll-mt-24" aria-labelledby="automation-enquiry-heading">
-        <div className="grid gap-7 rounded-[30px] border border-[#8199ff4d] bg-gradient-to-br from-[#202c68] to-[#0c1437] p-5 sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-12">
+        <div className="grid gap-7 rounded-[30px] border border-[#7a96c94d] bg-gradient-to-br from-[#1e2f4d] to-[#122239] p-5 sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-12">
           <div className="min-w-0">
             <h2 id="automation-enquiry-heading" className="t2 display">Get an <span>automation proposal.</span></h2>
             <p className="mt-4 max-w-md leading-relaxed text-[#dce4ff]">Share the workflow, systems, and timeline you have in mind so we can discuss the scope and prepare a quotation.</p>

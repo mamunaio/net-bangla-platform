@@ -108,7 +108,7 @@ export default function ServicesIndexPage() {
       </section>
 
       <section aria-labelledby="services-enquiry-heading" className="w services-section services-enquiry">
-        <div className="rounded-[30px] border border-[#8199ff4d] bg-gradient-to-br from-[#202c68] to-[#0c1437] p-6 sm:p-9 lg:p-12">
+        <div className="rounded-[30px] border border-[#7a96c94d] bg-gradient-to-br from-[#1e2f4d] to-[#122239] p-6 sm:p-9 lg:p-12">
           <h2 id="services-enquiry-heading" className="t2 display">Tell us <span>what you need.</span></h2>
           <p className="mb-6 mt-4 text-base text-[#dce4ff]">Share your goals and requirements so we can put together a proposal.</p>
           <Button href={enquiryHref} variant="white">Discuss your requirements <ArrowUpRight size={17} aria-hidden="true" /></Button>

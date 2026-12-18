@@ -49,7 +49,7 @@ export default function AboutPage() {
         <div className="w grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
           <div>
             <h1 className="display text-[clamp(2.8rem,6vw,5.25rem)] font-extrabold leading-[0.98] tracking-[-0.055em]">
-              About <span className="bg-gradient-to-r from-[#87aaff] to-[#ad98ff] bg-clip-text text-transparent">Net Bangla</span> Limited
+              About <span className="bg-gradient-to-r from-[#86a6d6] to-[#ad98ff] bg-clip-text text-transparent">Net Bangla</span> Limited
             </h1>
             <div className="mt-6 max-w-xl space-y-3 text-base leading-relaxed text-[#b5c0e2] md:text-lg">
               {introduction.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
@@ -68,7 +68,7 @@ export default function AboutPage() {
               className="object-cover"
               preload
             />
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070d266b] to-transparent" />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0e1a2e6b] to-transparent" />
           </div>
         </div>
       </section>
@@ -81,7 +81,7 @@ export default function AboutPage() {
           {achievements.map(({ value, label }) => (
             <div key={label} className="about-stat flex min-w-0 flex-col-reverse gap-2 rounded-[24px] border border-[var(--line)] bg-white/[0.04] p-4 md:p-6">
               <dt className="text-sm leading-snug text-[#b5c0e2] md:text-base">{label}</dt>
-              <dd className="display text-3xl font-extrabold tracking-tight text-[#9bb7ff] sm:text-4xl lg:text-5xl">{value}</dd>
+              <dd className="display text-3xl font-extrabold tracking-tight text-[#9bb4d9] sm:text-4xl lg:text-5xl">{value}</dd>
             </div>
           ))}
         </dl>
@@ -99,7 +99,7 @@ export default function AboutPage() {
                   </div>
                   <div>
                     <h3 className="display text-xl font-bold leading-tight sm:text-2xl">{name}</h3>
-                    <p className="mt-2 text-sm text-[#9bb7ff]">{role}</p>
+                    <p className="mt-2 text-sm text-[#9bb4d9]">{role}</p>
                   </div>
                 </div>
                 <div className="mt-6 space-y-3 text-base leading-relaxed text-[#b5c0e2]">
@@ -112,7 +112,7 @@ export default function AboutPage() {
       </section>
 
       <section className="w grid gap-5 pb-16 md:grid-cols-2 md:pb-24" aria-label="Vision and mission">
-        <div className="hover-panel flex flex-col justify-center rounded-[30px] border border-[#8199ff4d] bg-gradient-to-br from-[#232e67] to-[#151c43] p-6 md:p-9">
+        <div className="hover-panel flex flex-col justify-center rounded-[30px] border border-[#7a96c94d] bg-gradient-to-br from-[#1d2e4b] to-[#132238] p-6 md:p-9">
           <h2 className="display mb-4 text-3xl font-bold">Our Vision</h2>
           <p className="text-lg leading-relaxed text-[#dce4ff] md:text-xl">{vision}</p>
         </div>
@@ -127,7 +127,7 @@ export default function AboutPage() {
       </div>
 
       <section id="about-enquiry" className="w scroll-mt-24 pb-16 md:pb-24">
-        <div className="grid gap-8 rounded-[30px] border border-[#8199ff4d] bg-gradient-to-br from-[#202c68] to-[#0c1437] p-5 sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-12">
+        <div className="grid gap-8 rounded-[30px] border border-[#7a96c94d] bg-gradient-to-br from-[#1e2f4d] to-[#122239] p-5 sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-12">
           <div>
             <h2 className="t2 display">Ready to grow? <span>Get your proposal.</span></h2>
             <p className="my-5 max-w-md text-base leading-relaxed text-[#dce4ff]">
