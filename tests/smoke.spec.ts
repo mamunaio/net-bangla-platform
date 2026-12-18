@@ -26,7 +26,7 @@ test.describe("Net Bangla Homepage Smoke Test", () => {
     await expect(page.locator("footer.ft")).toBeVisible();
 
     // Assert key section headings & elements
-    await expect(page.locator("h1")).toContainText("Empowering businesses with expert");
+    await expect(page.locator("h1")).toContainText("Empowering Businesses With");
     await expect(page.locator("#orb")).toBeVisible();
     await expect(page.locator("#st")).toBeVisible();
     await expect(page.locator("#expertise")).toBeVisible();

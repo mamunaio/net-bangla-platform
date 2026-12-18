@@ -9,8 +9,8 @@ import { aboutContent } from "@/content/about";
 import { siteConfig } from "@/content/site";
 import { EnquiryForm } from "./enquiry-form";
 
-const aboutTitle = "About Net Bangla Limited | BPO & Technology Outsourcing";
-const aboutDescription = "Meet the leadership of Net Bangla Limited and learn about our business and technology outsourcing services, mission, and industry memberships.";
+const aboutTitle = "About Net Bangla Limited | Technology, Business Services & Infrastructure";
+const aboutDescription = "Meet the leadership of Net Bangla Limited and learn about our technology, business services and infrastructure solutions, vision, mission and industry memberships.";
 const aboutImage = { url: "/assets/operations.jpg", width: 550, height: 245, alt: "Teams working across an open operations floor" };
 
 export const metadata: Metadata = {
@@ -111,17 +111,15 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="w grid gap-5 pb-16 md:grid-cols-2 md:pb-24" aria-label="Mission and vision">
+      <section className="w grid gap-5 pb-16 md:grid-cols-2 md:pb-24" aria-label="Vision and mission">
+        <div className="hover-panel flex flex-col justify-center rounded-[30px] border border-[#8199ff4d] bg-gradient-to-br from-[#232e67] to-[#151c43] p-6 md:p-9">
+          <h2 className="display mb-4 text-3xl font-bold">Our Vision</h2>
+          <p className="text-lg leading-relaxed text-[#dce4ff] md:text-xl">{vision}</p>
+        </div>
         <GlassCard className="hover-panel p-6 md:p-9">
-          <h2 className="display mb-4 text-3xl font-bold">Mission</h2>
+          <h2 className="display mb-4 text-3xl font-bold">Our Mission</h2>
           <p className="text-base leading-relaxed text-[#b5c0e2]">{mission}</p>
         </GlassCard>
-        <div className="hover-panel rounded-[30px] border border-[#8199ff4d] bg-gradient-to-br from-[#232e67] to-[#151c43] p-6 md:p-9">
-          <h2 className="display mb-4 text-3xl font-bold">Vision</h2>
-          <ul className="list-disc space-y-2 pl-5 text-base leading-relaxed text-[#dce4ff]">
-            {vision.map((point) => <li key={point}>{point}</li>)}
-          </ul>
-        </div>
       </section>
 
       <div className="border-t border-[var(--line)] py-16 md:py-24">

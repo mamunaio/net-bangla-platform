@@ -14,7 +14,9 @@ export function EditableHero({ hero, page, preview = false }: { hero: HeroDraft;
         <div className="editable-hero-copy">
           {!home && !preview && <Breadcrumbs items={[{ label: "Services", href: "/services" }, { label: "Lead Generation", href: "/services/lead-generation" }, { label: "Web Research" }]} />}
           <h1 className="display">{hero.title} {hero.highlight && <em>{hero.highlight}</em>}</h1>
-          <p>{hero.description}</p>
+          {hero.description.split("\n\n").map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
           <div className="editable-hero-actions">
             {preview ? <>
               <span className="editable-hero-preview-cta">{hero.ctaLabel}</span>

@@ -44,7 +44,13 @@ export function Hero() {
         <h1 className="display">
           {hero.titlePrefix} <em>{hero.titleEmphasis}</em>
         </h1>
-        <p>{hero.description}</p>
+        <div className="mb-9 flex flex-col gap-4">
+          {hero.description.split("\n\n").map((paragraph) => (
+            <p key={paragraph} className="!mb-0">
+              {paragraph}
+            </p>
+          ))}
+        </div>
         <div className="ctas">
           <Button variant="white" href={hero.primaryCta.href}>
             {hero.primaryCta.label}

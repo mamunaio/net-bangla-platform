@@ -1,7 +1,8 @@
 export const aboutContent = {
   introduction: [
-    "Net Bangla Limited provides business and technology outsourcing services to clients in Bangladesh and around the world. Our services span business process outsourcing (BPO), finance and accounting, contact center operations, telemarketing, digital marketing, data analysis, and IT-enabled services.",
-    "We help organizations improve how they work across government, NGOs, finance, telecom, education, healthcare, pharmaceuticals, FMCG, tourism, e-commerce, and law enforcement.",
+    "Net Bangla Limited is a diversified technology, business services and infrastructure solutions company serving clients across Bangladesh and international markets. We deliver integrated solutions across Business Process Outsourcing (BPO), IT and Software Solutions, Finance & Accounting, Contact Center Operations, Telecom & Network Solutions, Digital Marketing, Data Analytics, AI & Automation, Cyber Security, Power and Renewable Energy.",
+    "We partner with organizations across government, public and private sectors, NGOs, financial institutions, telecommunications, education, healthcare, pharmaceuticals, FMCG, tourism, e-commerce and other industries.",
+    "By orchestrating industry expertise, innovative technologies and a customer-focused approach, we help organizations streamline operations, enhance productivity, optimize costs and achieve sustainable growth. Our commitment goes beyond service delivery—we build long-term strategic partnerships that create measurable business value.",
   ],
   achievements: [
     { value: "352", label: "Projects completed" },
@@ -15,8 +16,10 @@ export const aboutContent = {
       role: "Chief Executive Officer (CEO)",
       portrait: "/brand/portrait-01.jpg",
       bio: [
-        "Our mission is to empower businesses with BPO and IT solutions that drive growth, efficiency, and innovation. We specialize in outsourcing, IT-enabled services, software, digital marketing, data analytics, contact center operations, and AI solutions for organizations across government, NGOs, finance, telecom, and education.",
-        "At Net Bangla Limited, we build long-term partnerships based on trust, excellence, and measurable results. Our team turns challenges into opportunities and develops sustainable solutions that help businesses move forward.",
+        "Our vision is to empower businesses, government institutions and organizations with innovative technology, integrated business services and infrastructure solutions.",
+        "We are committed to delivering excellence across Business Process Outsourcing (BPO), IT and Software Solutions, Telecom, Finance & Accounting, Contact Center Operations, Digital Marketing, Data Analytics, AI & Automation, Cyber Security, Power and Renewable Energy.",
+        "We believe in building long-term partnerships based on trust, integrity, innovation and measurable results. By combining professional expertise, advanced technologies and a customer-focused approach, we transform challenges into opportunities and deliver sustainable solutions that create lasting value.",
+        "Finally, our commitment is to continuously innovate, grow and contribute to a smarter, more connected and sustainable Bangladesh.",
       ],
     },
     {
@@ -24,18 +27,17 @@ export const aboutContent = {
       role: "Chief Technology Officer (CTO)",
       portrait: "/brand/portrait-02.png",
       bio: [
-        "My background spans business development, digital strategy, and technology innovation. I’ve helped companies accelerate growth through data-driven decisions, strategic partnerships, and scalable digital solutions.",
-        "As a business development specialist, I identify market opportunities, build client relationships, and lead initiatives with measurable results. As CTO, I align technology strategy with business goals and oversee digital transformation and systems integration to improve efficiency and competitiveness.",
+        "Having experiences in business development, digital strategy and technology innovation, I focus on helping organizations accelerate growth through data-driven decision-making, strategic partnerships and scalable digital solutions.",
+        "With expertise in identifying market opportunities, developing client relationships and leading business initiatives, I work to translate strategic objectives into measurable outcomes.",
+        "As Chief Technology Officer at Net Bangla Limited, I lead the company's technology direction, aligning IT strategy with business objectives. My responsibilities include overseeing digital transformation, technology innovation and systems integration to enhance operational efficiency, strengthen business capabilities and improve competitiveness.",
+        "We integrate business insight with technology-driven approaches to create practical, scalable and sustainable solutions.",
       ],
     },
   ],
+  vision:
+    "To become a leading and trusted technology, business services and infrastructure solutions provider in Bangladesh and beyond.",
   mission:
-    "To build a technology company trusted for service excellence, care for our employees, and collaborate with local and global clients to deliver innovative BPO, contact center, IT-enabled services, and systems integration.",
-  vision: [
-    "Deliver innovative BPO, contact center, IT-enabled services, and systems integration that help clients improve performance and meet their business goals.",
-    "Offer a range of solutions for the needs of businesses and telecom operators.",
-    "Use information technology to make everyday work easier and more secure.",
-  ],
+    "We envisage a smarter, more connected and sustainable future by delivering innovative IT-enabled services, BPO, contact center; providing advanced IT, ERP, systems integration solutions, cyber security; supporting businesses and telecom operators with reliable technology and infrastructure; leveraging AI, automation and data analytics to simplify operations and enhance performance; expanding access to clean energy and sustainable power solutions; and building lasting partnerships founded on quality, reliability and customer satisfaction.",
   certificates: [
     {
       id: "basis" as const,

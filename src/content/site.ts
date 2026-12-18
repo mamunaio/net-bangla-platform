@@ -66,9 +66,9 @@ export const siteConfig = {
   domain: "netbanglaltd.com",
   email: "info@netbanglaltd.com",
   phone: "+88 01970 711632",
-  tagline: "Empowering businesses with expert outsourcing services.",
+  tagline: "Empowering Businesses With Technology, Innovation & Infrastructure",
   description:
-    "Net Bangla Ltd is an international BPO and technology services company delivering contact center, finance, digital marketing, AI intelligence, and software solutions globally.",
+    "Net Bangla Limited is a diversified technology and infrastructure solutions company delivering innovative services across IT, Telecom, BPO, AI & Automation, Cyber Security, Power and Renewable Energy.",
   header: {
     nav: [
       { label: "About", href: "/about" },
@@ -86,10 +86,10 @@ export const siteConfig = {
     },
   },
   hero: {
-    titlePrefix: "Empowering businesses with expert",
-    titleEmphasis: "outsourcing services.",
+    titlePrefix: "Empowering Businesses With",
+    titleEmphasis: "Technology, Innovation & Infrastructure",
     description:
-      "Welcome to Net Bangla Ltd, where innovation meets excellence in BPO services. Transform your operations with a comprehensive suite of services and discover a strategic partnership that goes beyond outsourcing.",
+      "Welcome to Net Bangla Limited — a diversified technology and infrastructure solutions company delivering innovative services across IT, Telecom, Business Process Outsourcing (BPO), AI & Automation, Cyber Security, Power and Renewable Energy.\n\nWe combine industry expertise, advanced technologies and a commitment to excellence to help businesses and institutions improve efficiency, accelerate growth and achieve sustainable success. More than a service provider, we are your trusted strategic partner in building a smarter, more connected and sustainable future.",
     primaryCta: {
       label: "Request a meeting ↗",
       href: "#contact",

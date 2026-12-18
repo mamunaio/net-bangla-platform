@@ -29,12 +29,16 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://netbanglaltd.com"),
-  title: "Net Bangla Ltd – Empowering businesses with expert outsourcing",
+  title: "Net Bangla Ltd – Empowering Businesses With Technology, Innovation & Infrastructure",
   description:
-    "Net Bangla Ltd is an international BPO and technology services company. Global delivery in contact center, lead gen, SEO, digital marketing, back office and software.",
+    "Net Bangla Limited is a diversified technology and infrastructure solutions company delivering IT, Telecom, BPO, AI & Automation, Cyber Security, Power and Renewable Energy services.",
   keywords: [
     "Net Bangla Ltd",
     "BPO Bangladesh",
+    "IT Solutions Bangladesh",
+    "Telecom and Network Solutions",
+    "Cyber Security",
+    "Renewable Energy Solutions",
     "Contact Center Outsourcing",
     "Lead Generation",
     "Data Processing",
@@ -43,9 +47,9 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Net Bangla Ltd" }],
   openGraph: {
-    title: "Net Bangla Ltd – Empowering businesses with expert outsourcing",
+    title: "Net Bangla Ltd – Empowering Businesses With Technology, Innovation & Infrastructure",
     description:
-      "Transform your operations with a comprehensive suite of BPO, Contact Center, and Technology services delivered globally.",
+      "Innovative IT, Telecom, BPO, AI & Automation, Cyber Security, Power and Renewable Energy solutions for Bangladesh and international markets.",
     url: "https://netbanglaltd.com",
     siteName: "Net Bangla Ltd",
     locale: "en_US",
@@ -53,9 +57,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Net Bangla Ltd – Empowering businesses with expert outsourcing",
+    title: "Net Bangla Ltd – Empowering Businesses With Technology, Innovation & Infrastructure",
     description:
-      "International BPO and technology services company delivering 24/7 global operations.",
+      "Diversified technology, business services and infrastructure solutions from Net Bangla Limited.",
   },
 };
 
