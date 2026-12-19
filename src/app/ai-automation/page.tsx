@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Cable, ChartNoAxesCombined, Code2, Database, Layers3, ShieldCheck, Smartphone, Sun, Workflow } from "lucide-react";
+import { Cable, ChartNoAxesCombined, Check, Code2, Database, Layers3, ShieldCheck, Smartphone, Sun, Workflow } from "lucide-react";
 
 import { EnquiryForm } from "@/app/about/enquiry-form";
+import { aiSolutionIcons } from "@/components/corporate/aiSolutionIcons";
 import { ClientLogos } from "@/components/corporate/HomeSections";
 import { Button } from "@/components/ui/Button";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { HeroPhoto } from "@/components/ui/HeroPhoto";
 import { PageHero } from "@/components/ui/PageHero";
+import { aiSolutions } from "@/content/ai-solutions";
 import { siteConfig } from "@/content/site";
 
 const path = "/ai-automation";
-const title = "AI Automation & Enterprise ERP | Net Bangla Ltd";
-const description = "Connect ERP, AI-assisted workflows, industrial telemetry, and business applications. Net Bangla helps plan, implement, and support automation for enterprise operations.";
+const title = "AI & Automation Solutions | Net Bangla Ltd";
+const description = "AI agents, robotic process automation, chatbots and data analytics for government institutions and enterprises. Net Bangla helps plan, implement, and support each solution around your systems and your people.";
 const photo = {
   url: "/partner-success/cx-workspace.jpg",
   width: 2000,
@@ -28,9 +30,9 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description, images: [photo] },
 };
 
-const services = [
+/** Systems and engineering work that AI projects rely on. */
+const supportingServices = [
   { name: "Enterprise ERP", icon: Layers3, description: "Bring multi-branch accounting, inventory, procurement, and HR into a shared system. Define approvals and reporting around how each branch operates." },
-  { name: "Process Automation", icon: Workflow, description: "Automate repetitive approvals, document routing, and data entry. Use AI where it can assist with classification or extraction, with human review for exceptions." },
   { name: "Custom Web Software", icon: Code2, description: "Build internal tools, customer portals, and web applications around your workflows. Scope access controls, deployment, and integrations from the start." },
   { name: "API Integration", icon: Cable, description: "Connect accounting, payment, verification, and government systems through approved APIs. Agree on reconciliation, permissions, and how to handle failures before launch." },
   { name: "Solar Automation", icon: Sun, description: "Bring inverter output, battery status, and fault alerts into one view. Plan SCADA, Modbus, or MQTT connectivity around your site equipment." },
@@ -45,6 +47,7 @@ const stages = [
 ];
 
 const faqs = [
+  { question: "What is the difference between RPA and an AI agent?", answer: "RPA follows fixed rules, so it suits repetitive steps that rarely change. An AI agent can interpret text and choose between approved actions, so it suits work that varies from case to case. Many workflows use both." },
   { question: "Can you work with our existing ERP or software?", answer: "Yes. We start by reviewing the APIs, exports, and access options available in your current tools. That helps determine what can be integrated and what changes would be needed." },
   { question: "Where does AI fit into the workflow?", answer: "AI can help classify incoming requests, extract information from documents, or draft summaries. We define when a person must review the result and when a deterministic rule is a better fit." },
   { question: "Can you start with a single department or site?", answer: "Yes. A pilot can cover one workflow, branch, or site so you can assess the result before planning a wider rollout." },
@@ -61,10 +64,10 @@ export default function AiAutomationPage() {
   return (
     <main className="cx-page" id="ai-automation-page">
       <PageHero
-        titlePrefix="Enterprise ERP &"
-        titleHighlight="AI Automation"
+        titlePrefix="AI & Automation"
+        titleHighlight="Solutions"
         description={description}
-        breadcrumbs={[{ label: "AI Automation" }]}
+        breadcrumbs={[{ label: "AI & Automation" }]}
         primaryCta={{ label: "Explore solutions", href: "#automation-solutions" }}
         secondaryCta={{ label: "Request a quotation", href: "#automation-enquiry" }}
         visual={
@@ -95,11 +98,40 @@ export default function AiAutomationPage() {
           <div className="cx-head">
             <div>
               <span className="cx-eyebrow">Solutions</span>
-              <h2 id="automation-solutions-heading" className="cx-title">Enterprise <em>solutions.</em></h2>
+              <h2 id="automation-solutions-heading" className="cx-title">AI &amp; automation <em>solutions.</em></h2>
             </div>
           </div>
-          <ul className="cx-caps" data-count={services.length}>
-            {services.map(({ name, description, icon: Icon }) => (
+          <ul className="cx-caps" data-count={aiSolutions.length}>
+            {aiSolutions.map(({ slug, name, description, examples, icon }) => {
+              const Icon = aiSolutionIcons[icon];
+              return (
+                <li key={slug} id={slug} className="cx-solution">
+                  <div className="cx-card cx-cap">
+                    <span className="cx-card-icon"><Icon aria-hidden="true" /></span>
+                    <h3>{name}</h3>
+                    <p>{description}</p>
+                    <ul className="cx-ticks">
+                      {examples.map((example) => <li key={example}><Check aria-hidden="true" />{example}</li>)}
+                    </ul>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
+      <section id="supporting-technology" className="cx-section cx-section-alt" aria-labelledby="supporting-technology-heading">
+        <div className="cx-wrap">
+          <div className="cx-head">
+            <div>
+              <span className="cx-eyebrow">Supporting technology</span>
+              <h2 id="supporting-technology-heading" className="cx-title">The systems <em>around your AI.</em></h2>
+              <p className="cx-lead">Automation depends on the software, data and security behind it. We can plan and deliver these alongside your AI project.</p>
+            </div>
+          </div>
+          <ul className="cx-caps" data-count={supportingServices.length}>
+            {supportingServices.map(({ name, description, icon: Icon }) => (
               <li key={name}>
                 <div className="cx-card cx-cap">
                   <span className="cx-card-icon"><Icon aria-hidden="true" /></span>
@@ -112,7 +144,7 @@ export default function AiAutomationPage() {
         </div>
       </section>
 
-      <section className="cx-section cx-section-alt" aria-labelledby="automation-delivery-heading">
+      <section className="cx-section" aria-labelledby="automation-delivery-heading">
         <div className="cx-wrap cx-split">
           <div className="cx-split-media">
             <Image src="/home/meeting-main.jpg" alt="Team members discussing a project plan in a meeting" width={2000} height={1333} sizes="(max-width: 980px) 100vw, 560px" />
@@ -135,7 +167,7 @@ export default function AiAutomationPage() {
         </div>
       </section>
 
-      <section className="cx-section" aria-labelledby="automation-faq-heading">
+      <section className="cx-section cx-section-alt" aria-labelledby="automation-faq-heading">
         <div className="cx-wrap cx-narrow">
           <div className="cx-head">
             <div>
@@ -147,7 +179,7 @@ export default function AiAutomationPage() {
         </div>
       </section>
 
-      <section id="automation-enquiry" className="cx-section cx-section-alt" aria-labelledby="automation-enquiry-heading">
+      <section id="automation-enquiry" className="cx-section" aria-labelledby="automation-enquiry-heading">
         <div className="cx-wrap cx-contact">
           <div>
             <span className="cx-eyebrow">Quotation</span>
@@ -159,7 +191,7 @@ export default function AiAutomationPage() {
             </div>
           </div>
           <div className="cx-form-card">
-            <EnquiryForm email={siteConfig.email} projectServices={services.map(({ name }) => name)} />
+            <EnquiryForm email={siteConfig.email} projectServices={[...aiSolutions, ...supportingServices].map(({ name }) => name)} />
           </div>
         </div>
       </section>

@@ -2,18 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
-  AudioLines,
-  BookOpenText,
   Bot,
   Database,
   History,
   KeyRound,
-  LayoutDashboard,
-  MessagesSquare,
-  ScanText,
   Sparkles,
   UserCheck,
-  Workflow,
   Calculator,
   ChartColumn,
   Check,
@@ -26,8 +20,10 @@ import {
   SunMedium,
   type LucideIcon,
 } from "lucide-react";
+import { aiSolutionIcons } from "@/components/corporate/aiSolutionIcons";
+import { aiSolutions } from "@/content/ai-solutions";
 import { siteConfig } from "@/content/site";
-import { homeContent, type AiSafeguardIcon, type AiUseCaseIcon, type ServiceAreaIcon } from "@/content/home";
+import { homeContent, type AiSafeguardIcon, type ServiceAreaIcon } from "@/content/home";
 import { aboutContent } from "@/content/about";
 import { CountUp } from "@/components/ui/CountUp";
 import { CredentialGallery } from "./CredentialGallery";
@@ -42,15 +38,6 @@ const icons: Record<ServiceAreaIcon, LucideIcon> = {
   finance: Calculator,
   marketing: Megaphone,
   energy: SunMedium,
-};
-
-const aiIcons: Record<AiUseCaseIcon, LucideIcon> = {
-  assistant: MessagesSquare,
-  documents: ScanText,
-  workflow: Workflow,
-  reporting: LayoutDashboard,
-  voice: AudioLines,
-  knowledge: BookOpenText,
 };
 
 const safeguardIcons: Record<AiSafeguardIcon, LucideIcon> = {
@@ -109,13 +96,15 @@ export function AiSpotlight() {
       <div className="cx-wrap">
         <SectionHead id="ai-title" {...ai} />
         <ul className="cx-ai-grid">
-          {ai.useCases.map((useCase) => {
-            const Icon = aiIcons[useCase.icon];
+          {aiSolutions.map((solution) => {
+            const Icon = aiSolutionIcons[solution.icon];
             return (
-              <li key={useCase.title} className="cx-ai-card">
-                <span className="cx-ai-icon"><Icon aria-hidden="true" /></span>
-                <h3>{useCase.title}</h3>
-                <p>{useCase.description}</p>
+              <li key={solution.slug}>
+                <Link href={`/ai-automation#${solution.slug}`} className="cx-ai-card">
+                  <span className="cx-ai-icon"><Icon aria-hidden="true" /></span>
+                  <h3>{solution.name}</h3>
+                  <p>{solution.summary}</p>
+                </Link>
               </li>
             );
           })}

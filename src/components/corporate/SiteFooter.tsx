@@ -16,7 +16,7 @@ const company = [
 
 const servicesLinks = [
   ...divisionsData.map(({ slug, title }) => ({ label: title, href: "/services/" + slug })),
-  { label: "AI Automation", href: "/ai-automation" },
+  { label: "AI & Automation", href: "/ai-automation" },
 ];
 
 export function SiteFooter() {

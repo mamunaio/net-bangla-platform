@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, Bot, ChevronDown, FileText, Mail, Menu, Phone, X } from "lucide-react";
+import { aiSolutions } from "@/content/ai-solutions";
 import { siteConfig } from "@/content/site";
 import { divisionsData } from "@/content/services";
 import { divisionIcon } from "./divisionIcons";
@@ -166,7 +167,13 @@ export function HeaderBar({ pathname = "" }: { pathname?: string }) {
                   <div className="cx-mega-feature">
                     <span className="cx-mega-icon"><Bot aria-hidden="true" /></span>
                     <strong>AI & Automation</strong>
-                    <p>AI assistants, document processing and workflow automation for government and enterprise.</p>
+                    <ul>
+                      {aiSolutions.map(({ slug, name }) => (
+                        <li key={slug}>
+                          <Link href={`/ai-automation#${slug}`} onClick={() => setServicesOpen(false)}>{name}</Link>
+                        </li>
+                      ))}
+                    </ul>
                     <Link href="/ai-automation" className="cx-btn cx-btn-light" onClick={() => setServicesOpen(false)}>
                       Explore AI & Automation<ArrowRight aria-hidden="true" />
                     </Link>

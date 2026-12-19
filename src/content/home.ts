@@ -20,7 +20,6 @@ export type ServiceArea = {
   featured?: boolean;
 };
 
-export type AiUseCaseIcon = "assistant" | "documents" | "workflow" | "reporting" | "voice" | "knowledge";
 export type AiSafeguardIcon = "oversight" | "access" | "audit" | "data";
 
 export const homeContent = {
@@ -29,38 +28,6 @@ export const homeContent = {
     title: "AI that works inside public services and enterprise operations",
     lead: "We build practical AI and automation for government institutions and enterprises — designed around your rules, your data and your people, and supported after go-live.",
     cta: { label: "Explore AI & Automation", href: "/ai-automation" },
-    useCases: [
-      {
-        icon: "assistant",
-        title: "Citizen & customer service assistants",
-        description: "AI chat and contact center assistants that answer common questions and hand complex cases to trained staff.",
-      },
-      {
-        icon: "documents",
-        title: "Document & form processing",
-        description: "Read applications, forms and records, extract the data and check it before it enters your systems.",
-      },
-      {
-        icon: "workflow",
-        title: "Workflow & approval automation",
-        description: "Automate routine steps in files, approvals and back-office tasks so officers can focus on decisions.",
-      },
-      {
-        icon: "reporting",
-        title: "Reporting & dashboards",
-        description: "Bring data from several systems together into clear reports and alerts for management.",
-      },
-      {
-        icon: "voice",
-        title: "AI voice agents",
-        description: "Voice agents for hotlines and outbound calls, with call recordings and summaries for review.",
-      },
-      {
-        icon: "knowledge",
-        title: "Knowledge assistants",
-        description: "Search policies, circulars and manuals in plain language and get answers with the source shown.",
-      },
-    ] as { icon: AiUseCaseIcon; title: string; description: string }[],
     safeguardsTitle: "Responsible AI, built for public accountability",
     safeguards: [
       {
@@ -106,7 +73,7 @@ export const homeContent = {
   serviceAreas: [
     {
       title: "AI & Automation",
-      description: "AI assistants, document processing and workflow automation for public services and enterprises.",
+      description: "AI agents, RPA, chatbots and data analytics for public services and enterprises.",
       icon: "ai",
       featured: true,
       href: "/ai-automation",

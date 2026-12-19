@@ -1758,14 +1758,26 @@ a.cx-card:hover .cx-link svg {
 
 .cx-ai-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 20px;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
+/* Five solutions: three on the first row, two wider ones below. */
+.cx-ai-grid > li {
+  grid-column: span 2;
+  min-width: 0;
+}
+
+.cx-ai-grid > li:nth-child(n + 4) {
+  grid-column: span 3;
+}
+
 .cx-ai-card {
+  display: block;
+  height: 100%;
   position: relative;
   padding: 28px;
   background: var(--cx-white);
@@ -1965,6 +1977,14 @@ a.cx-card:hover .cx-link svg {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .cx-ai-grid > li:nth-child(n) {
+    grid-column: auto;
+  }
+
+  .cx-ai-grid > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
   .cx-steps li::after {
     display: none;
   }
@@ -2150,10 +2170,24 @@ a.cx-card:hover .cx-link svg {
   font-size: 16px;
 }
 
-.cx-mega-feature p {
-  margin: 6px 0 16px;
-  font-size: 13.5px;
-  line-height: 1.5;
+.cx-mega-feature ul {
+  list-style: none;
+  margin: 8px 0 16px;
+  padding: 0;
+}
+
+.cx-mega-feature li a {
+  display: inline-block;
+  padding: 4px 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #c9cce0;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.cx-mega-feature li a:hover {
+  color: var(--cx-white);
+  transform: translateX(3px);
 }
 
 .cx-mega-feature .cx-btn {
@@ -3639,7 +3673,7 @@ textarea.cx-field {
   }
 
   .cx-caps > li,
-  .cx-caps[data-count] > li {
+  .cx-caps[data-count] > li:nth-child(n) {
     grid-column: auto;
   }
 
@@ -3660,6 +3694,23 @@ textarea.cx-field {
 }
 
 /* ---------- AI & Automation page ---------- */
+
+.cx-solution {
+  scroll-margin-top: 110px;
+}
+
+.cx-solution .cx-ticks {
+  gap: 10px;
+  margin: 20px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--cx-line);
+  font-size: 15px;
+}
+
+.cx-solution .cx-ticks svg {
+  width: 22px;
+  height: 22px;
+}
 
 .cx-hero-flow {
   position: absolute;
