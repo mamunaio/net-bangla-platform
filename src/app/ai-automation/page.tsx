@@ -147,7 +147,7 @@ export default function AiAutomationPage() {
       <section className="cx-section" aria-labelledby="automation-delivery-heading">
         <div className="cx-wrap cx-split">
           <div className="cx-split-media">
-            <Image src="/home/meeting-main.jpg" alt="Team members discussing a project plan in a meeting" width={2000} height={1333} sizes="(max-width: 980px) 100vw, 560px" />
+            <Image src="/home/meeting-main.jpg" alt="Team members discussing a project plan in a meeting" width={2000} height={1333} sizes="(max-width: 980px) calc(100vw - 48px), 560px" />
           </div>
           <div>
             <span className="cx-eyebrow">Delivery</span>

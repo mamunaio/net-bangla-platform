@@ -117,7 +117,7 @@ export function HeaderBar({ pathname = "" }: { pathname?: string }) {
       <nav className="cx-nav" aria-label="Main Navigation">
         <Link href="/" className="cx-logo" aria-label="Net Bangla home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/net-bangla-logo.png" alt="" width={2048} height={722} />
+          <img src="/brand/net-bangla-logo-nav.webp" alt="" width={480} height={169} />
         </Link>
 
         <ul className="cx-menu">

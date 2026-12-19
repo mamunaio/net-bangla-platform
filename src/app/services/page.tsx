@@ -87,7 +87,7 @@ export default function ServicesIndexPage() {
       <section className="cx-section cx-section-alt" aria-labelledby="services-data-heading">
         <div className="cx-wrap cx-split">
           <div className="cx-split-media">
-            <Image src="/partner-success/digital-consulting-tablet.jpg" alt="Two colleagues reviewing data together on a laptop" width={2000} height={1333} sizes="(max-width: 980px) 100vw, 560px" />
+            <Image src="/partner-success/digital-consulting-tablet.jpg" alt="Two colleagues reviewing data together on a laptop" width={2000} height={1333} sizes="(max-width: 980px) calc(100vw - 48px), 560px" />
           </div>
           <div>
             <span className="cx-eyebrow">Analytics & BI</span>

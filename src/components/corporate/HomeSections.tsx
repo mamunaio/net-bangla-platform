@@ -204,7 +204,7 @@ export function WhyNetBangla() {
     <section className="cx-section cx-section-alt" aria-labelledby="about-title" id="about">
       <div className="cx-wrap cx-split">
         <div className="cx-split-media">
-          <Image src={about.image} alt={about.imageAlt} width={2000} height={1333} sizes="(max-width: 980px) 100vw, 560px" />
+          <Image src={about.image} alt={about.imageAlt} width={2000} height={1333} sizes="(max-width: 980px) calc(100vw - 48px), 560px" />
         </div>
         <div>
           <span className="cx-eyebrow">{about.eyebrow}</span>

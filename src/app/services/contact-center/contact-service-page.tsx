@@ -80,7 +80,7 @@ export function ContactServicePage({ content, children, hero }: { content: Conta
         secondaryCta={{ label: "Discuss your requirements", href: `#${enquiryId}` }}
         visual={
           <div className="cx-hero-photo">
-            <Image src={photo.url} alt={photo.alt} width={photo.width} height={photo.height} priority sizes="(max-width: 980px) 100vw, 560px" style={{ objectPosition: heroPosition, transformOrigin: heroTransformOrigin }} />
+            <Image src={photo.url} alt={photo.alt} width={photo.width} height={photo.height} priority sizes="(max-width: 980px) calc(100vw - 48px), 560px" style={{ objectPosition: heroPosition, transformOrigin: heroTransformOrigin }} />
           </div>
         }
       />}
@@ -113,7 +113,7 @@ export function ContactServicePage({ content, children, hero }: { content: Conta
         <div className={`cx-wrap ${operations.image ? "cx-split" : "cx-narrow-left"}`}>
           {operations.image && (
             <div className="cx-split-media">
-              <Image src={operations.image.url} alt={operations.image.alt} width={1600} height={1200} sizes="(max-width: 980px) 100vw, 560px" style={{ objectPosition: operations.image.position }} />
+              <Image src={operations.image.url} alt={operations.image.alt} width={1600} height={1200} sizes="(max-width: 980px) calc(100vw - 48px), 560px" style={{ objectPosition: operations.image.position }} />
             </div>
           )}
           <div>

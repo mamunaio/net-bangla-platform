@@ -59,7 +59,8 @@
   width: 100%;
   max-width: var(--cx-max);
   margin: 0 auto;
-  padding: 0 24px;
+  /* Keeps content clear of the notch on a phone held sideways. */
+  padding: 0 max(24px, env(safe-area-inset-right)) 0 max(24px, env(safe-area-inset-left));
 }
 
 .cx-section {
@@ -375,6 +376,7 @@ header.cx-header {
   padding: 4px 0 18px;
   max-height: calc(100dvh - 110px);
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .cx-mobile ul {
@@ -398,6 +400,7 @@ header.cx-header {
 }
 
 .cx-mobile .cx-btn {
+  display: flex;
   margin-top: 20px;
   width: 100%;
   border-bottom: 0;
@@ -438,7 +441,9 @@ header.cx-header {
   grid-template-columns: 1.05fr 0.95fr;
   gap: 56px;
   align-items: center;
-  padding: 72px 0 80px;
+  /* Top and bottom only: .cx-wrap sets the side padding. */
+  padding-top: 72px;
+  padding-bottom: 80px;
 }
 
 .cx-hero h1 {
@@ -546,7 +551,8 @@ header.cx-header {
   .cx-hero-grid {
     grid-template-columns: 1fr;
     gap: 40px;
-    padding: 48px 0 56px;
+    padding-top: 48px;
+    padding-bottom: 56px;
   }
 
   .cx-hero-badge {
@@ -1228,7 +1234,8 @@ footer.cx-footer {
   display: grid;
   grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
   gap: 40px;
-  padding: 72px 0 48px;
+  padding-top: 72px;
+  padding-bottom: 48px;
 }
 
 .cx-footer img {
@@ -2222,7 +2229,8 @@ a.cx-card:hover .cx-link svg {
 /* ---------- Inner pages ---------- */
 
 .cx-page-hero .cx-hero-grid {
-  padding: 48px 0 72px;
+  padding-top: 48px;
+  padding-bottom: 72px;
 }
 
 .cx-page-hero h1 {
@@ -4165,4 +4173,127 @@ a.cx-card.cx-cap:hover {
 
 .cx-wrap > .cx-help-card:first-child {
   margin-top: 0;
+}
+
+/* ---------- Phones, tablets and touch screens ---------- */
+
+.cx-crumbs {
+  flex-wrap: wrap;
+}
+
+/* Light page background when a phone pulls past the top or bottom. */
+html:has(main.cx-page) {
+  color-scheme: light;
+  background: var(--cx-surface, #f5f6fa);
+}
+
+.cx-hero-grid > * {
+  min-width: 0;
+}
+
+.cx-hero h1 {
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 480px) {
+  .cx-page-hero h1 {
+    font-size: 32px;
+  }
+
+  .cx-hero-grid {
+    padding-top: 36px;
+  }
+
+  .cx-doc-actions .cx-btn {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .cx-page-hero h1,
+  .cx-hero h1 {
+    font-size: 28px;
+  }
+}
+
+/* Phone browsers cannot scroll an embedded PDF; the buttons open it. */
+@media (pointer: coarse) {
+  .cx-doc iframe {
+    display: none;
+  }
+
+  .cx-doc-head {
+    margin-bottom: 0;
+  }
+}
+
+@media (pointer: coarse) {
+  /* iPhones zoom the page when a focused field is under 16px. */
+  .cx-form input,
+  .cx-form select,
+  .cx-form textarea,
+  .cx-field {
+    font-size: 16px;
+  }
+
+  /* Room for a fingertip. */
+  .cx-topbar a,
+  .cx-crumbs a,
+  .cx-footer li > a,
+  .cx-footer-bottom a,
+  .cx-page .cx-link,
+  .cx-page .cx-service-link,
+  .cx-page .cx-legal-address a,
+  .cx-page .cx-hero-contact a,
+  .cx-page .cx-band-contacts a,
+  .cx-page .cx-member-contact a,
+  .cx-page .cx-contact-list a,
+  .cx-page .cx-division li a,
+  .cx-page .cx-division h3 a,
+  .cx-page .cx-legal-toc a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+
+  .cx-logo {
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .cx-footer ul {
+    gap: 2px;
+  }
+
+  .cx-footer address {
+    margin-bottom: 10px;
+  }
+
+  .cx-page .cx-member-contact {
+    gap: 0;
+  }
+}
+
+/* A tap leaves :hover stuck on touch screens, so cards stay put there. */
+@media (hover: none) {
+  .cx-page :is(.cx-card, .cx-ai-card, .cx-quote, .cx-industry, .cx-credential, .cx-leader, .cx-member, .cx-division):hover,
+  .cx-page a.cx-card.cx-cap:hover,
+  .cx-page :is(.cx-steps, .cx-vsteps, .cx-partners, .cx-chips, .cx-marquee) li:hover,
+  .cx-page .cx-purpose > div:hover,
+  .cx-page .cx-hero-media:hover :is(.cx-hero-photo, .cx-hero-badge, .cx-hero-contact, .cx-hero-flow) {
+    transform: none;
+  }
+
+  /* Logos turn colour on hover with a mouse; show the colour here. */
+  .cx-page .cx-partner-logo img {
+    filter: none;
+    opacity: 1;
+  }
+}
+
+/* Leaves room for the back-to-top button below the last footer links. */
+@media (max-width: 1360px) {
+  .cx-footer-bottom .cx-wrap {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
 }

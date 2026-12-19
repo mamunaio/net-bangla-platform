@@ -59,7 +59,7 @@ export default function AboutPage() {
       <section className="cx-section" aria-labelledby="who-title">
         <div className="cx-wrap cx-split">
           <div className="cx-split-media">
-            <Image src="/home/meeting-main.jpg" alt="Net Bangla team in a planning meeting" width={2000} height={1333} sizes="(max-width: 980px) 100vw, 560px" />
+            <Image src="/home/meeting-main.jpg" alt="Net Bangla team in a planning meeting" width={2000} height={1333} sizes="(max-width: 980px) calc(100vw - 48px), 560px" />
           </div>
           <div>
             <span className="cx-eyebrow">Who we are</span>

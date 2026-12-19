@@ -50,7 +50,7 @@ export function PageHero({
         </div>
         <div className="cx-hero-media">
           <div className="cx-hero-photo">
-            <Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(max-width: 980px) 100vw, 560px" priority />
+            <Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(max-width: 980px) calc(100vw - 48px), 560px" priority />
           </div>
         </div>
       </div>

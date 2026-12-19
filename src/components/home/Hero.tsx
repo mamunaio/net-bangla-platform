@@ -65,7 +65,7 @@ export function Hero({ content = defaultHeroText }: { content?: HeroText }) {
             alt="Net Bangla engineers reviewing an automation workflow on screen"
             width={2000}
             height={1333}
-            sizes="(max-width: 980px) 100vw, 560px"
+            sizes="(max-width: 980px) calc(100vw - 48px), 560px"
             priority
           />
           </div>
