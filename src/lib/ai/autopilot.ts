@@ -3,7 +3,7 @@ import { siteConfig } from "@/content/site";
 import { type Enquiry, type LeadEmail, type LeadInsight, listEnquiries, logActivity, readEnquiry, sources, updateEnquiry } from "../enquiries";
 import { mailConfigured, sendMail } from "../mail";
 import { allow, day } from "../rate-limit";
-import { aiConfigured, askClaude, logAiError, objectSchema } from "./claude";
+import { aiConfigured, askModel, logAiError, objectSchema } from "./client";
 import { fallbackReply, replySubject, safeToSend, signed } from "./outbound";
 import { readAssistantSettings } from "./settings";
 
@@ -39,7 +39,7 @@ function leadText(lead: Enquiry) {
 }
 
 export async function analyseLead(lead: Enquiry, guidance: string, instruction = ""): Promise<{ insight: LeadInsight; reply: string } | null> {
-  const answer = await askClaude({
+  const answer = await askModel({
     task: replyTask,
     guidance,
     schema: leadSchema,

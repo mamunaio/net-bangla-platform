@@ -1,7 +1,7 @@
 import { after } from "next/server";
 import { siteConfig } from "@/content/site";
 import { handleNewLead } from "@/lib/ai/autopilot";
-import { aiConfigured, askClaude, logAiError, objectSchema } from "@/lib/ai/claude";
+import { aiConfigured, askModel, logAiError, objectSchema } from "@/lib/ai/client";
 import { assistantPages, type AssistantPage } from "@/lib/ai/knowledge";
 import { readAssistantSettings } from "@/lib/ai/settings";
 import { type ChatTurn, enquiryDirectory, recordEnquiry } from "@/lib/enquiries";
@@ -82,7 +82,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const answer = await askClaude({
+    const answer = await askModel({
       task: chatTask,
       guidance: settings.guidance,
       schema: chatSchema,

@@ -27,7 +27,7 @@ export const legalPagesContent = {
   },
   privacy: {
     title: "Privacy Policy",
-    lastUpdated: "November 26, 2025",
+    lastUpdated: "December 20, 2026",
     sections: [
       {
         id: "introduction",
@@ -50,10 +50,21 @@ export const legalPagesContent = {
         details: ["If you receive marketing updates from us, you can ask us to stop sending them."],
       },
       {
+        id: "ai-assistant",
+        heading: "AI assistant and automated processing",
+        content: "Our website chat is an AI assistant, not a person. We also use AI to summarize enquiries sent through the chat or our forms, suggest their priority, and help prepare or send email replies. To do this, your messages and the details you provide are processed by OpenRouter and the AI model provider it uses for us.",
+        details: [
+          "If you ask in the chat for our team to contact you, we save your contact details and the conversation so we can follow up.",
+          "Some first replies may be sent automatically. These emails say that they were prepared automatically.",
+          "AI can make mistakes. Please do not share passwords, payment card details, or other sensitive information in the chat.",
+          "If you would rather not use the AI chat, you can call or email us using the contact details below.",
+        ],
+      },
+      {
         id: "how-we-share-information",
         heading: "How we share information",
         content: "We do not sell personal information. We may share information with providers that help operate our website or deliver services, when required by law or legal process, or in connection with a business transfer.",
-        details: ["Website enquiries may be passed to our message delivery provider so our team can receive and respond to them."],
+        details: ["Website enquiries may be passed to our message delivery provider so our team can receive and respond to them.", "Chat messages and website enquiries may be processed by our AI service providers so we can answer, summarize, and respond to them."],
       },
       {
         id: "international-transfers",

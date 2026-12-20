@@ -64,8 +64,8 @@ Everything here stays off until its settings exist on the server. Restart the ap
 
 | Setting | Purpose |
 | --- | --- |
-| ANTHROPIC_API_KEY | Website chat, lead briefing and reply writing. Create a server key in the Claude Console. |
-| AI_MODEL | Optional. Default: claude-opus-5-5. |
+| OPENROUTER_API_KEY | Website chat, lead briefing and reply writing. Create a key at openrouter.ai/settings/keys. |
+| AI_MODEL | Optional OpenRouter model id. Default: anthropic/claude-opus-5.5. The model must support structured_outputs and reasoning. |
 | SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD | Outgoing mail. Port 465 (default) uses TLS from the start; 587 upgrades to TLS. |
 | MAIL_FROM | Optional. Default: SMTP_USER. |
 | LEAD_NOTIFY_EMAIL | Optional. Address for new-lead alerts. Default: the company email. |

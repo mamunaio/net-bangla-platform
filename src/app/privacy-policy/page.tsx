@@ -42,7 +42,7 @@ export default function PrivacyPolicyPage() {
           </aside>
 
           <article className="cx-legal-body">
-            <p className="cx-legal-date">Policy date <time dateTime="2025-11-26">{policy.lastUpdated}</time></p>
+            <p className="cx-legal-date">Policy date <time dateTime="2026-12-20">{policy.lastUpdated}</time></p>
             <div className="cx-legal-sections">
               {policy.sections.map(({ id, heading, content, details }) => (
                 <section key={id} id={id} className="cx-legal-section" aria-labelledby={`${id}-title`}>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { enquiryDirectory, listEnquiries, readEnquiry, sources, statuses } from "@/lib/enquiries";
-import { aiConfigured } from "@/lib/ai/claude";
+import { aiConfigured } from "@/lib/ai/client";
 import { mailConfigured } from "@/lib/mail";
 import { addLeadNote, saveLead } from "../../actions";
 import { EnquiryList } from "../../enquiry-list";

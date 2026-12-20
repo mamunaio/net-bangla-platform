@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { writeContent } from "@/lib/admin-content";
-import { aiConfigured, logAiError } from "@/lib/ai/claude";
+import { aiConfigured, logAiError } from "@/lib/ai/client";
 import { analyseLead, sendStaffReply } from "@/lib/ai/autopilot";
 import { readAssistantSettings, replyModes, writeAssistantSettings, type AssistantSettings } from "@/lib/ai/settings";
 import { canSeeLead, type Permission } from "@/lib/roles";

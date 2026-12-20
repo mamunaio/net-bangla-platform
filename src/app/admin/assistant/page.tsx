@@ -1,4 +1,4 @@
-import { aiConfigured } from "@/lib/ai/claude";
+import { aiConfigured } from "@/lib/ai/client";
 import { readAssistantSettings, replyModes } from "@/lib/ai/settings";
 import { enquiryDirectory } from "@/lib/enquiries";
 import { mailConfigured } from "@/lib/mail";
@@ -10,7 +10,7 @@ export default async function AssistantPage({ searchParams }: { searchParams: Pr
   const { saved, error } = await searchParams;
   const settings = await readAssistantSettings();
   const ready = [
-    { label: "AI service", on: aiConfigured(), off: "Set ANTHROPIC_API_KEY on the server. Until then the chat is hidden and leads are not analysed." },
+    { label: "AI service", on: aiConfigured(), off: "Set OPENROUTER_API_KEY on the server. Until then the chat is hidden and leads are not analysed." },
     { label: "Email sending", on: mailConfigured(), off: "Set SMTP_HOST, SMTP_USER and SMTP_PASSWORD on the server. Until then no email is sent." },
     { label: "Lead storage", on: Boolean(enquiryDirectory()), off: "Set ENQUIRIES_DATA_DIR on the server." },
   ];

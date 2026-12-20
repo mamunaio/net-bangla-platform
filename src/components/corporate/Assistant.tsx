@@ -1,4 +1,4 @@
-import { aiConfigured } from "@/lib/ai/claude";
+import { aiConfigured } from "@/lib/ai/client";
 import { readAssistantSettings } from "@/lib/ai/settings";
 import { AssistantChat } from "./AssistantChat";
 
