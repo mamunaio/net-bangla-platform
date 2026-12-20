@@ -49,3 +49,28 @@ the direct email fallback when the user attempts to submit.
 - Set ENQUIRIES_DATA_DIR to an absolute path on a persistent, private volume outside the public web root. The Node process needs read and write access. Use one application instance or a volume shared by all instances.
 - Open /admin. The inbox shows new submissions through the shared enquiry form, including Contact, Sales Enquiry and AI Automation quotations.
 - When inbox storage is enabled, the form confirms receipt once the enquiry is stored. The existing webhook, if configured, still attempts email delivery. Without inbox storage, the endpoint retains its webhook-only behavior.
+
+### Accounts and roles
+
+- The main administrator signs in as `admin` with ADMIN_PASSWORD. This account always works, so use it to create the first accounts at /admin/team and then keep it for recovery.
+- Roles are Administrator, Manager, Agent and Viewer. What each may do is defined in src/lib/roles.ts and shown on the Team page. Agents see only the leads assigned to them.
+- A new person gets a temporary password, shown once, and must replace it at the first sign-in. Deactivating a person or resetting a password ends their sessions at once.
+- Accounts are stored in content/users.json inside ENQUIRIES_DATA_DIR, with scrypt password hashes. Include that folder in backups.
+- Changing ADMIN_PASSWORD or ADMIN_SESSION_SECRET signs everyone out.
+
+## AI assistant and email replies
+
+Everything here stays off until its settings exist on the server. Restart the app after changing them.
+
+| Setting | Purpose |
+| --- | --- |
+| ANTHROPIC_API_KEY | Website chat, lead briefing and reply writing. Create a server key in the Claude Console. |
+| AI_MODEL | Optional. Default: claude-opus-5-5. |
+| SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD | Outgoing mail. Port 465 (default) uses TLS from the start; 587 upgrades to TLS. |
+| MAIL_FROM | Optional. Default: SMTP_USER. |
+| LEAD_NOTIFY_EMAIL | Optional. Address for new-lead alerts. Default: the company email. |
+
+- Open /admin/assistant to check the setup, turn the chat on or off, choose automatic, draft or no replies, and add facts for the AI.
+- Automatic emails go out only for new enquiries. Replies that customers send arrive in the company mailbox and are not read by the app.
+- An automatic email never contains links, addresses or phone numbers other than the company's. If the AI text does, or the AI is unavailable, a fixed acknowledgement is sent instead.
+- Limits (two automatic emails per address per day, 150 in total, chat messages per visitor) are in src/lib/ai/autopilot.ts and src/app/api/assistant/route.ts. The total and per-visitor counts are in memory and restart with the app.

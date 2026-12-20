@@ -1,6 +1,4 @@
-import { Suspense } from "react";
-import { publicFaqQuestions } from "@/content/admin-defaults";
-import { editedFaq } from "@/lib/public-content";
+import { publicFaqQuestions } from "@/content/faq-and-partners";
 import type { Metadata } from "next";
 
 import { Button } from "@/components/ui/Button";
@@ -20,11 +18,6 @@ export const metadata: Metadata = {
 };
 
 export default function FaqPage() {
-  return <Suspense fallback={null}><FaqPageContent /></Suspense>;
-}
-
-async function FaqPageContent() {
-  const questions = await editedFaq(publicFaqQuestions);
   return (
     <main id="faq-page" className="cx-page">
       <PageHero
@@ -37,7 +30,7 @@ async function FaqPageContent() {
 
       <section id="faq-questions" className="cx-section cx-section-alt" aria-label="Questions and answers">
         <div className="cx-wrap cx-narrow">
-          <FaqAccordion items={questions} />
+          <FaqAccordion items={publicFaqQuestions} />
           <div className="cx-help-card">
             <div>
               <h2>Still have a question?</h2>

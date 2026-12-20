@@ -1,7 +1,8 @@
 import { randomUUID } from "node:crypto";
-import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { connection } from "next/server";
+import { replaceFile } from "./replace-file";
 import { enquiryDirectory } from "./enquiries";
 
 export async function readContent<T>(key: string, fallback: T): Promise<T> {
@@ -24,7 +25,7 @@ export async function writeContent(key: string, value: unknown) {
   const temporary = join(folder, randomUUID() + ".tmp");
   try {
     await writeFile(temporary, JSON.stringify(value), { flag: "wx", mode: 0o600 });
-    await rename(temporary, join(folder, key + ".json"));
+    await replaceFile(temporary, join(folder, key + ".json"));
   } finally {
     await rm(temporary, { force: true });
   }

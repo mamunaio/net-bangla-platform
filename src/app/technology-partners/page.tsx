@@ -1,6 +1,4 @@
-import { Suspense } from "react";
-import { partnerCount, partnerLogos } from "@/content/admin-defaults";
-import { editedPartners } from "@/lib/public-content";
+import { associations, partners } from "@/content/faq-and-partners";
 import type { Metadata } from "next";
 import Image from "next/image";
 
@@ -22,13 +20,6 @@ export const metadata: Metadata = {
 };
 
 export default function TechnologyPartnersPage() {
-  return <Suspense fallback={null}><TechnologyPartnersPageContent /></Suspense>;
-}
-
-async function TechnologyPartnersPageContent() {
-  const logos = await editedPartners(partnerLogos);
-  const partners = logos.slice(0, partnerCount);
-  const associations = logos.slice(partnerCount);
   return (
     <main id="technology-partners-page" className="cx-page">
       <PageHero

@@ -1,12 +1,15 @@
 import { Suspense } from "react";
 import { AdminSidebar } from "./sidebar";
-import { requireAdmin } from "./session";
+import { redirect } from "next/navigation";
+import { can, roles } from "@/lib/roles";
+import { currentUser } from "./session";
 
 async function AdminShellContent({ children }: { children: React.ReactNode }) {
-  await requireAdmin();
+  const user = await currentUser();
+  if (!user) redirect("/admin/login");
   return (
     <div className="admin-shell">
-      <AdminSidebar />
+      <AdminSidebar name={user.name} role={roles[user.role].label} limited={user.temporary} settings={can(user, "settings")} team={can(user, "team")} />
       <main className="admin-main">{children}</main>
     </div>
   );

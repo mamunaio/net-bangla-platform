@@ -5,6 +5,7 @@ import "./globals.css";
 import "./corporate.css";
 import { HeaderBar, SiteHeader } from "@/components/corporate/SiteHeader";
 import { SiteFooter } from "@/components/corporate/SiteFooter";
+import { Assistant } from "@/components/corporate/Assistant";
 import { SmoothScroll } from "@/components/corporate/SmoothScroll";
 import { BackToTop } from "@/components/ui/BackToTop";
 
@@ -125,6 +126,7 @@ export default function RootLayout({
         <SiteFooter />
         <SmoothScroll />
         <BackToTop />
+        <Suspense fallback={null}><Assistant /></Suspense>
       </body>
     </html>
   );

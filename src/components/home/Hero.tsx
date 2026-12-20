@@ -3,29 +3,12 @@ import Link from "next/link";
 import { ArrowRight, CircleCheck } from "lucide-react";
 import { siteConfig } from "@/content/site";
 
-/** The text of the home hero that the page editor can change. */
-export type HeroText = {
-  title: string;
-  highlight: string;
-  description: string;
-  ctaLabel: string;
-  ctaHref: string;
-};
-
 const { hero, scale } = siteConfig;
 
-export const defaultHeroText: HeroText = {
-  title: hero.titlePrefix,
-  highlight: hero.titleEmphasis,
-  description: hero.description,
-  ctaLabel: hero.primaryCta.label,
-  ctaHref: hero.primaryCta.href,
-};
-
-export function Hero({ content = defaultHeroText }: { content?: HeroText }) {
+export function Hero() {
   // The first paragraph stays above the buttons; the rest follows them so the
   // call to action is visible without scrolling.
-  const [lead, ...more] = content.description
+  const [lead, ...more] = hero.description
     .split(/\n\s*\n/)
     .map((paragraph) => paragraph.trim())
     .filter(Boolean);
@@ -36,13 +19,13 @@ export function Hero({ content = defaultHeroText }: { content?: HeroText }) {
         <div>
           <span className="cx-hero-eyebrow">{hero.eyebrow}</span>
           <h1 id="home-hero-title">
-            {content.title}
-            {content.highlight && <> <em>{content.highlight}</em></>}
+            {hero.titlePrefix}
+            {" "}<em>{hero.titleEmphasis}</em>
           </h1>
           {lead && <p className="cx-hero-lead">{lead}</p>}
           <div className="cx-hero-actions">
-            <Link href={content.ctaHref} className="cx-btn cx-btn-primary">
-              {content.ctaLabel}<ArrowRight aria-hidden="true" />
+            <Link href={hero.primaryCta.href} className="cx-btn cx-btn-primary">
+              {hero.primaryCta.label}<ArrowRight aria-hidden="true" />
             </Link>
             <Link href={hero.secondaryCta.href} className="cx-btn cx-btn-outline">
               {hero.secondaryCta.label}

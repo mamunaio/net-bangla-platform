@@ -3,20 +3,26 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { ArrowUpRight, BriefcaseBusiness, FileText, Handshake, Images, Inbox, LayoutDashboard, LogOut, Menu, MessageCircleQuestion, Settings, Star, Users, X } from "lucide-react";
-import { adminModules } from "./modules";
+import { ArrowUpRight, Bot, Columns3, Inbox, LayoutDashboard, LogOut, Menu, Settings, UserRound, Users, X } from "lucide-react";
 import { signOut } from "./actions";
 import { AdminBrand } from "./brand";
 
-const icons = { pages: FileText, services: BriefcaseBusiness, faq: MessageCircleQuestion, reviews: Star, partners: Handshake, media: Images, users: Users, settings: Settings };
-const contentItems = adminModules.map(([slug, label]) => ({ href: "/admin/" + slug, label, Icon: icons[slug] }));
-const groups = [
-  { label: "Workspace", items: [{ href: "/admin", label: "Overview", Icon: LayoutDashboard }, { href: "/admin/enquiries", label: "Enquiries", Icon: Inbox }] },
-  { label: "Website", items: contentItems.slice(0, -2) },
-  { label: "Administration", items: contentItems.slice(-2) },
+type Props = { name: string; role: string; limited: boolean; settings: boolean; team: boolean };
+
+const menu = ({ limited, settings, team }: Props) => limited ? [] : [
+  { label: "CRM", items: [
+    { href: "/admin", label: "Overview", Icon: LayoutDashboard },
+    { href: "/admin/enquiries", label: "Enquiries", Icon: Inbox },
+    { href: "/admin/pipeline", label: "Pipeline", Icon: Columns3 },
+  ] },
+  ...(settings ? [{ label: "Setup", items: [
+    { href: "/admin/assistant", label: "AI assistant", Icon: Bot },
+    { href: "/admin/settings", label: "Settings", Icon: Settings },
+    ...(team ? [{ href: "/admin/team", label: "Team", Icon: Users }] : []),
+  ] }] : []),
 ];
 
-export function AdminSidebar() {
+export function AdminSidebar(props: Props) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   return (
@@ -34,7 +40,7 @@ export function AdminSidebar() {
         }
       }}>
         <nav aria-label="Admin navigation">
-          {groups.map(({ label, items }) => (
+          {menu(props).map(({ label, items }) => (
             <div className="admin-nav-group" key={label}>
               <p>{label}</p>
               {items.map(({ href, label, Icon }) => {
@@ -45,6 +51,7 @@ export function AdminSidebar() {
           ))}
         </nav>
         <div className="admin-sidebar-footer">
+          <Link href="/admin/account" className="admin-user" aria-current={pathname === "/admin/account" ? "page" : undefined} onClick={() => setOpen(false)}><UserRound size={17} aria-hidden="true" /><span><strong>{props.name}</strong><small>{props.role}</small></span></Link>
           <Link href="/"><ArrowUpRight size={17} aria-hidden="true" />View website</Link>
           <form action={signOut}><button type="submit"><LogOut size={17} aria-hidden="true" />Sign out</button></form>
         </div>

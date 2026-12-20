@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
-import { readEditorPage } from "@/lib/page-editor";
 import { Hero } from "@/components/home/Hero";
 import {
   ActionBand,
@@ -19,16 +17,10 @@ import { siteConfig } from "@/content/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-/** The editor's published text, shown in the standard home hero design. */
-async function HomeHero() {
-  const { published } = await readEditorPage("home");
-  return published ? <Hero content={published} /> : <Hero />;
-}
-
 export default function HomePage() {
   return (
     <main id="home" className="cx-page">
-      <Suspense fallback={<Hero />}><HomeHero /></Suspense>
+      <Hero />
       <AiSpotlight />
       <AiProcess />
       <ClientLogos />

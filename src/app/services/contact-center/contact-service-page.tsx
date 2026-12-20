@@ -58,7 +58,7 @@ export function contactServiceMetadata(content: ContactServiceContent): Metadata
   };
 }
 
-export function ContactServicePage({ content, children, hero }: { content: ContactServiceContent; children?: ReactNode; hero?: ReactNode }) {
+export function ContactServicePage({ content, children }: { content: ContactServiceContent; children?: ReactNode }) {
   const { sectionPrefix, pageId, titlePrefix, titleHighlight, exploreLabel, enquiryTitle, name, description, photo, heroPosition, heroTransformOrigin, capabilitiesHeading, capabilities, operations, faqs, enquiryDescription } = content;
   const parentDivision = content.parentDivision ?? { label: "Contact Center", href: "/services/contact-center" };
   const overviewId = `${sectionPrefix}-capabilities`;
@@ -67,7 +67,7 @@ export function ContactServicePage({ content, children, hero }: { content: Conta
 
   return (
     <main className="cx-page" id={pageId}>
-      {hero ?? <PageHero
+      <PageHero
         titlePrefix={titlePrefix}
         titleHighlight={titleHighlight}
         description={description}
@@ -83,7 +83,7 @@ export function ContactServicePage({ content, children, hero }: { content: Conta
             <Image src={photo.url} alt={photo.alt} width={photo.width} height={photo.height} priority sizes="(max-width: 980px) calc(100vw - 48px), 560px" style={{ objectPosition: heroPosition, transformOrigin: heroTransformOrigin }} />
           </div>
         }
-      />}
+      />
 
       <ClientLogos />
 

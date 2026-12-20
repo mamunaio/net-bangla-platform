@@ -17,3 +17,10 @@ export function validFollowUp(value: string) {
   const parsed = new Date(value + "T00:00:00Z");
   return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
 }
+
+const dhakaTime = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Dhaka", day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", hour12: true });
+
+/** Shown in Dhaka time, for example "20 Dec 2026, 1:36 am". */
+export function showTime(value: string) {
+  return dhakaTime.format(new Date(value));
+}

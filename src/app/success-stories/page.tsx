@@ -1,5 +1,4 @@
-import { Suspense } from "react";
-import { editedReviews } from "@/lib/public-content";
+import { successStories } from "@/content/success-stories";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Quote, Star } from "lucide-react";
@@ -30,11 +29,6 @@ export const metadata: Metadata = {
 };
 
 export default function SuccessStoriesPage() {
-  return <Suspense fallback={null}><SuccessStoriesPageContent /></Suspense>;
-}
-
-async function SuccessStoriesPageContent() {
-  const successStories = await editedReviews();
   return (
     <main id="success-stories-page" className="cx-page">
       <PageHero

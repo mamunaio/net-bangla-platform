@@ -15,7 +15,7 @@ export const publicFaqQuestions = [
   ...otherQuestions,
 ];
 
-const partners = [
+export const partners = [
   { name: "Absolute Reports", image: "absolute-reports.webp" },
   { name: "Serimag", image: "serimag.webp" },
   { name: "CMC", image: "cmc.png" },
@@ -25,10 +25,7 @@ const partners = [
   { name: "Techshino", image: "techshino.webp" },
 ];
 
-const associations = [
+export const associations = [
   { name: "Bangladesh Association of Software and Information Services (BASIS)", image: "basis.webp" },
   { name: "Bangladesh Association of Contact Center and Outsourcing (BACCO)", image: "bacco.webp" },
 ];
-
-export const partnerLogos = [...partners, ...associations];
-export const partnerCount = partners.length;

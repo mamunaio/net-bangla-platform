@@ -1,6 +1,3 @@
-import { Suspense } from "react";
-import { EditableHero } from "@/components/ui/EditableHero";
-import { readEditorPage } from "@/lib/page-editor";
 import { ChartNoAxesCombined, Database, GraduationCap, Search } from "lucide-react";
 
 import { ContactServicePage, contactServiceMetadata, type ContactServiceContent } from "../../contact-center/contact-service-page";
@@ -70,10 +67,5 @@ const content: ContactServiceContent = {
 export const metadata = contactServiceMetadata(content);
 
 export default function WebResearchPage() {
-  return <Suspense fallback={null}><ManagedWebResearchPage /></Suspense>;
-}
-
-async function ManagedWebResearchPage() {
-  const { published } = await readEditorPage("web-research");
-  return <ContactServicePage content={content} hero={published ? <EditableHero page="web-research" hero={published} /> : undefined} />;
+  return <ContactServicePage content={content} />;
 }

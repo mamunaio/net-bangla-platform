@@ -1,5 +1,7 @@
+import { after } from "next/server";
 import { siteConfig } from "@/content/site";
-
+import { handleNewLead } from "@/lib/ai/autopilot";
+import { allow, clientKey, minutes } from "@/lib/rate-limit";
 import { enquiryDirectory, recordEnquiry, sources } from "@/lib/enquiries";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -26,12 +28,17 @@ export async function POST(request: Request) {
     return new Response(null, { status: 400 });
   }
 
+  if (!allow("enquiry:" + clientKey(request.headers), 8, minutes(10))) {
+    return new Response(null, { status: 429 });
+  }
+
   const source = typeof fields.source === "string" && Object.hasOwn(sources, fields.source)
     ? fields.source as keyof typeof sources : "website";
   const directory = enquiryDirectory();
   if (directory) {
     try {
-      await recordEnquiry(directory, { source, name, email, subject, message });
+      const id = await recordEnquiry(directory, { source, name, email, subject, message });
+      after(() => handleNewLead(directory, id));
     } catch {
       return new Response(null, { status: 503 });
     }
