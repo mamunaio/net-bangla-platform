@@ -11,7 +11,17 @@ const salesOptionClass = "cx-option";
 const deliveryError = "Online delivery is unavailable. Please email us directly or try again.";
 
 const salesDepartments = ["Sales", "Customer Support", "Product Development", "Other"];
-const salesServices = ["BPO (Business Process Outsourcing)", "Finance & Accounting (F&A) BPO", "Data Processing", "Data Analysis Services", "Digital Marketing"];
+const salesServices = [
+  "AI & Automation",
+  "IT & Software Development",
+  "Telecommunications",
+  "BPO (Business Process Outsourcing)",
+  "Finance & Accounting (F&A) BPO",
+  "Data Processing",
+  "Data Analysis Services",
+  "Digital Marketing",
+  "Renewable Energy (Solar EPC)",
+];
 
 export function EnquiryForm({ email, projectServices, serviceInterest }: { email: string; projectServices?: readonly string[]; serviceInterest?: "sales" | "contact" }) {
   const [pending, setPending] = useState(false);
