@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowRight, MessageCircle, RotateCcw, Send, X } from "lucide-react";
 import { type FormEvent, type KeyboardEvent, useEffect, useRef, useState } from "react";
 import { siteConfig } from "@/content/site";
@@ -12,6 +13,10 @@ const storageKey = "nbl-assistant";
 const greeting = "Hello, I am Net Bangla's AI assistant. Ask me about our services, or tell me what you need and I will pass it to the team. You can write in English or বাংলা.";
 const suggestions = ["What AI solutions do you offer?", "I need a contact center team", "I want a quotation", "আপনাদের সেবাগুলো কী কী?"];
 
+/** Phones show the chat full screen. Keep in step with the media query in corporate.css. */
+const phoneQuery = "(max-width: 560px), (max-height: 500px) and (pointer: coarse)";
+const onPhone = () => window.matchMedia(phoneQuery).matches;
+
 function readSaved(): { turns: Turn[]; saved: boolean } | null {
   try {
     const value = JSON.parse(sessionStorage.getItem(storageKey) ?? "null");
@@ -21,7 +26,9 @@ function readSaved(): { turns: Turn[]; saved: boolean } | null {
   }
 }
 
+/** The website chat. Wrap it in Suspense. */
 export function AssistantChat() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [turns, setTurns] = useState<Turn[]>([]);
   const [saved, setSaved] = useState(false);
@@ -31,9 +38,46 @@ export function AssistantChat() {
   const input = useRef<HTMLTextAreaElement>(null);
   const launcher = useRef<HTMLButtonElement>(null);
   const log = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+
+  // Close the chat when the page changes; the conversation is kept.
+  const [lastPath, setLastPath] = useState(pathname);
+  if (lastPath !== pathname) {
+    setLastPath(pathname);
+    setOpen(false);
+  }
+
+  // On a phone, focusing the input opens the keyboard over the chat,
+  // so leave that to the visitor.
+  function focusInput() {
+    if (!onPhone()) input.current?.focus();
+  }
 
   useEffect(() => {
-    if (open) input.current?.focus();
+    if (open) (onPhone() ? panel : input).current?.focus({ preventScroll: true });
+  }, [open]);
+
+  // Keep the full-screen chat inside the area the phone keyboard leaves free.
+  useEffect(() => {
+    const view = window.visualViewport;
+    if (!open || !view) return;
+    const fit = () => {
+      // A pinch zoom also changes this area, but must not resize the chat.
+      if (view.scale > 1.01) return;
+      panel.current?.style.setProperty("--chat-top", `${view.offsetTop}px`);
+      panel.current?.style.setProperty("--chat-height", `${view.height}px`);
+    };
+    const resize = () => {
+      fit();
+      if (onPhone()) log.current?.scrollTo({ top: log.current.scrollHeight });
+    };
+    fit();
+    view.addEventListener("resize", resize);
+    view.addEventListener("scroll", fit);
+    return () => {
+      view.removeEventListener("resize", resize);
+      view.removeEventListener("scroll", fit);
+    };
   }, [open]);
 
   useEffect(() => {
@@ -93,7 +137,7 @@ export function AssistantChat() {
       setError((limited ? "You have sent many messages in a short time. Please wait a few minutes, " : "I could not answer just now. Please try again, ") + "or contact us at " + siteConfig.email + " or " + siteConfig.phone + ".");
     } finally {
       setPending(false);
-      input.current?.focus();
+      focusInput();
     }
   }
 
@@ -112,11 +156,11 @@ export function AssistantChat() {
   return (
     <div className="cx-chat" onKeyDown={(event) => event.key === "Escape" && open && close()}>
       {open && (
-        <div className="cx-chat-panel" role="dialog" aria-label="Chat with the Net Bangla AI assistant">
+        <div className="cx-chat-panel" ref={panel} tabIndex={-1} role="dialog" aria-label="Chat with the Net Bangla AI assistant">
           <div className="cx-chat-head">
             <div><strong>Net Bangla Assistant</strong><span>AI assistant</span></div>
             {turns.length > 0 && (
-              <button type="button" aria-label="Start a new chat" title="Start a new chat" disabled={pending} onClick={() => { remember([], false); setError(""); input.current?.focus(); }}>
+              <button type="button" aria-label="Start a new chat" title="Start a new chat" disabled={pending} onClick={() => { remember([], false); setError(""); focusInput(); }}>
                 <RotateCcw aria-hidden="true" />
               </button>
             )}
@@ -128,7 +172,7 @@ export function AssistantChat() {
               <div key={index} className="cx-chat-turn" data-role={turn.role}>
                 <p className="cx-chat-msg" data-role={turn.role}>{turn.text}</p>
                 {turn.pages?.map((page) => (
-                  <Link key={page.href} href={page.href} className="cx-chat-page">{page.label}<ArrowRight aria-hidden="true" /></Link>
+                  <Link key={page.href} href={page.href} className="cx-chat-page" onClick={() => setOpen(false)}>{page.label}<ArrowRight aria-hidden="true" /></Link>
                 ))}
               </div>
             ))}
@@ -146,7 +190,7 @@ export function AssistantChat() {
             <textarea id="cx-chat-input" ref={input} rows={1} maxLength={1200} value={draft} onChange={(event) => setDraft(event.target.value)} onKeyDown={onKey} placeholder="Write your message" />
             <button type="submit" aria-label="Send message" disabled={pending || !draft.trim()}><Send aria-hidden="true" /></button>
           </form>
-          <p className="cx-chat-note">AI can make mistakes. Please do not share passwords or card details. <Link href="/privacy-policy">Privacy policy</Link></p>
+          <p className="cx-chat-note">AI can make mistakes. Please do not share passwords or card details. <Link href="/privacy-policy" onClick={() => setOpen(false)}>Privacy policy</Link></p>
         </div>
       )}
       <button ref={launcher} type="button" className="cx-chat-launch" aria-expanded={open} aria-label={open ? "Close chat" : "Chat with us"} onClick={open ? close : show}>

@@ -4295,6 +4295,7 @@ html:has(main.cx-page) {
 .cx-chat button:disabled { cursor: default; opacity: 0.55; }
 .cx-chat svg { width: 20px; height: 20px; flex: none; }
 .cx-chat :focus-visible { outline: 2px solid var(--cx-primary); outline-offset: 2px; }
+.cx-chat .cx-chat-panel:focus { outline: none; }
 
 .cx-chat-launch {
   display: flex;
@@ -4441,7 +4442,32 @@ body:has(.cx-chat) .cx-footer-bottom .cx-wrap { padding-bottom: calc(88px + env(
   .cx-chat { right: 14px; bottom: max(14px, env(safe-area-inset-bottom)); }
   .cx-chat-launch { width: 54px; min-height: 54px; padding: 0; justify-content: center; }
   .cx-chat-launch span { display: none; }
-  .cx-chat-panel { width: calc(100vw - 28px); height: min(680px, calc(100dvh - 28px)); }
+}
+
+/* Phones: the open chat fills the screen above the keyboard. Keep in step with AssistantChat. */
+@media (max-width: 560px), (max-height: 500px) and (pointer: coarse) {
+  html:has(.cx-chat-panel) { overflow: hidden; }
+  .cx-chat-panel {
+    container: cx-chat / size;
+    position: fixed;
+    top: var(--chat-top, 0px);
+    left: 0;
+    width: 100%;
+    height: var(--chat-height, 100dvh);
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    border: 0;
+    border-radius: 0;
+    background: linear-gradient(var(--cx-navy), var(--cx-navy)) top / 100% env(safe-area-inset-top) no-repeat var(--cx-white);
+    box-shadow: none;
+  }
+}
+
+/* A phone held sideways has little room left above the keyboard. */
+@container cx-chat (max-height: 300px) {
+  .cx-chat-head { padding-block: 2px; }
+  .cx-chat-log { padding-block: 10px; }
+  .cx-chat-panel form { padding-block: 8px; }
+  .cx-chat-note { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
