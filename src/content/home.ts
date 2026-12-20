@@ -152,7 +152,7 @@ export const homeContent = {
   testimonialsIntro: {
     eyebrow: "Client perspectives",
     title: "What our clients say",
-    cta: { label: "Read success stories", href: "/success-stories" },
+    cta: { label: "See our success", href: "/success-stories" },
   },
   credentialsIntro: {
     eyebrow: "Licences & memberships",

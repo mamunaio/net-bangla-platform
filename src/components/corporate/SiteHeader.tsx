@@ -9,12 +9,11 @@ import { siteConfig } from "@/content/site";
 import { divisionsData } from "@/content/services";
 import { divisionIcon } from "./divisionIcons";
 
-const nav: { label: string; href: string; dropdown?: boolean; featured?: boolean }[] = [
-  { label: "AI & Automation", href: "/ai-automation", featured: true },
+const nav: { label: string; href: string; dropdown?: boolean }[] = [
   { label: "About", href: "/about" },
   { label: "Team", href: "/team" },
   { label: "Services", href: "/services", dropdown: true },
-  { label: "Success Stories", href: "/success-stories" },
+  { label: "Our Success", href: "/success-stories" },
   { label: "Partners", href: "/technology-partners" },
   { label: "Contact", href: "/contact" },
 ];
@@ -29,9 +28,10 @@ const megaDivisions = divisionsData.map((division) => ({
   more: Math.max(0, division.services.length - 4),
 }));
 
+/** The phone menu lists the same services in the same order. */
 const services = [
-  ...divisionsData.map(({ slug, title, tagline }) => ({ href: "/services/" + slug, title, tagline })),
-  { href: "/services", title: "All services", tagline: "Overview of every service we deliver." },
+  { href: "/ai-automation", title: "AI & Automation" },
+  ...divisionsData.map(({ slug, title }) => ({ href: "/services/" + slug, title })),
 ];
 
 function isActive(pathname: string, href: string) {
@@ -128,7 +128,7 @@ export function HeaderBar({ pathname = "" }: { pathname?: string }) {
                 className="cx-menu-link"
                 aria-expanded={servicesOpen}
                 aria-controls="cx-services-menu"
-                aria-current={isActive(pathname, item.href) ? "page" : undefined}
+                aria-current={isActive(pathname, item.href) || isActive(pathname, "/ai-automation") ? "page" : undefined}
                 onClick={() => {
                   // A click right after a hover-open keeps the menu open.
                   if (openedByHover.current) openedByHover.current = false;
@@ -139,6 +139,20 @@ export function HeaderBar({ pathname = "" }: { pathname?: string }) {
               </button>
               <div className="cx-mega" id="cx-services-menu" data-open={servicesOpen || undefined}>
                 <div className="cx-mega-grid">
+                  <div className="cx-mega-feature">
+                    <span className="cx-mega-icon"><Bot aria-hidden="true" /></span>
+                    <strong>AI & Automation</strong>
+                    <ul>
+                      {aiSolutions.map(({ slug, name }) => (
+                        <li key={slug}>
+                          <Link href={`/ai-automation#${slug}`} onClick={() => setServicesOpen(false)}>{name}</Link>
+                        </li>
+                      ))}
+                    </ul>
+                    <Link href="/ai-automation" className="cx-btn cx-btn-light" onClick={() => setServicesOpen(false)}>
+                      Explore AI & Automation<ArrowRight aria-hidden="true" />
+                    </Link>
+                  </div>
                   {megaDivisions.map(({ slug, title, tagline, Icon, services: links, more }) => (
                     <div key={slug} className="cx-mega-col">
                       <Link href={`/services/${slug}`} className="cx-mega-head" onClick={() => setServicesOpen(false)}>
@@ -164,20 +178,6 @@ export function HeaderBar({ pathname = "" }: { pathname?: string }) {
                       </ul>
                     </div>
                   ))}
-                  <div className="cx-mega-feature">
-                    <span className="cx-mega-icon"><Bot aria-hidden="true" /></span>
-                    <strong>AI & Automation</strong>
-                    <ul>
-                      {aiSolutions.map(({ slug, name }) => (
-                        <li key={slug}>
-                          <Link href={`/ai-automation#${slug}`} onClick={() => setServicesOpen(false)}>{name}</Link>
-                        </li>
-                      ))}
-                    </ul>
-                    <Link href="/ai-automation" className="cx-btn cx-btn-light" onClick={() => setServicesOpen(false)}>
-                      Explore AI & Automation<ArrowRight aria-hidden="true" />
-                    </Link>
-                  </div>
                 </div>
                 <div className="cx-mega-foot">
                   <span>Not sure which service fits? Tell us what you need.</span>
@@ -190,7 +190,7 @@ export function HeaderBar({ pathname = "" }: { pathname?: string }) {
             </li>
           ) : (
             <li key={item.href}>
-              <Link href={item.href} className={item.featured ? "cx-menu-link cx-menu-featured" : "cx-menu-link"} aria-current={isActive(pathname, item.href) ? "page" : undefined}>
+              <Link href={item.href} className="cx-menu-link" aria-current={isActive(pathname, item.href) ? "page" : undefined}>
                 {item.label}
               </Link>
             </li>
@@ -220,7 +220,7 @@ export function HeaderBar({ pathname = "" }: { pathname?: string }) {
                 <Link href={item.href} aria-current={isActive(pathname, item.href) ? "page" : undefined}>{item.label}</Link>
                 {item.dropdown && (
                   <ul className="cx-mobile-sub">
-                    {services.slice(0, -1).map((service) => (
+                    {services.map((service) => (
                       <li key={service.href}><Link href={service.href}>{service.title}</Link></li>
                     ))}
                   </ul>

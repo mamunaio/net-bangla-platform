@@ -11,7 +11,7 @@ import { PageHero } from "@/components/ui/PageHero";
 import { siteConfig } from "@/content/site";
 
 const path = "/success-stories";
-const title = "Success Stories | Net Bangla Ltd";
+const title = "Our Success | Net Bangla Ltd";
 const description = "Hear from clients and partners about their work with Net Bangla Limited across outsourcing, analytics, telecom, and IT infrastructure.";
 const photo = {
   url: "/partner-success/cx-boardroom.jpg",
@@ -32,10 +32,10 @@ export default function SuccessStoriesPage() {
   return (
     <main id="success-stories-page" className="cx-page">
       <PageHero
-        titlePrefix="Success"
-        titleHighlight="stories"
+        titlePrefix="Our"
+        titleHighlight="Success"
         description={description}
-        breadcrumbs={[{ label: "Success Story" }]}
+        breadcrumbs={[{ label: "Our Success" }]}
         primaryCta={{ label: "Read client stories", href: "#client-stories" }}
         secondaryCta={{ label: "Discuss your project", href: "#story-enquiry" }}
         visual={<HeroPhoto src={photo.url} alt={photo.alt} width={photo.width} height={photo.height} />}

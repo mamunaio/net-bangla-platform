@@ -16,7 +16,7 @@ export const assistantPages = {
   "/services/data-back-office": "Data & back office",
   "/about": "About us",
   "/team": "Our team",
-  "/success-stories": "Success stories",
+  "/success-stories": "Our success",
   "/company-business-profile": "Business profile",
   "/data-security": "Data security",
   "/sales-enquiry": "Sales enquiry",

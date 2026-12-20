@@ -4,7 +4,7 @@ import { Compass, Target } from "lucide-react";
 import { PageHero } from "@/components/corporate/PageHero";
 import { ClientLogos, Credentials } from "@/components/corporate/HomeSections";
 import { ContactSection } from "@/components/corporate/ContactSection";
-import { CountUp } from "@/components/ui/CountUp";
+import { Stats } from "@/components/home/Stats";
 import { aboutContent } from "@/content/about";
 
 const aboutTitle = "About Net Bangla Limited | Technology, Business Services & Infrastructure";
@@ -32,14 +32,8 @@ export const metadata: Metadata = {
   },
 };
 
-/** "120+" → 120 and "+", so the figure can count up. */
-function splitFigure(value: string) {
-  const match = value.match(/^(\d+)(.*)$/);
-  return match ? { end: Number(match[1]), suffix: match[2] } : null;
-}
-
 export default function AboutPage() {
-  const { introduction, achievements, leadership, mission, vision } = aboutContent;
+  const { introduction, leadership, mission, vision } = aboutContent;
   const [lead, ...story] = introduction;
 
   return (
@@ -52,7 +46,7 @@ export default function AboutPage() {
         highlight="Net Bangla Limited"
         lead={lead}
         primary={{ label: "Get a proposal", href: "#about-enquiry" }}
-        secondary={{ label: "Meet our leadership", href: "#leadership" }}
+        secondary={{ label: "Meet our leaders", href: "#leadership" }}
         image={{ src: aboutImage.url, alt: aboutImage.alt, width: aboutImage.width, height: aboutImage.height }}
       />
 
@@ -63,7 +57,7 @@ export default function AboutPage() {
           </div>
           <div>
             <span className="cx-eyebrow">Who we are</span>
-            <h2 id="who-title" className="cx-title">A long-term partner for organizations that depend on us</h2>
+            <h2 id="who-title" className="cx-title">Long-term partners</h2>
             <div className="cx-prose">
               {story.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </div>
@@ -73,34 +67,14 @@ export default function AboutPage() {
 
       <ClientLogos />
 
-      <section className="cx-section cx-section-alt" aria-labelledby="about-achievements">
-        <div className="cx-wrap">
-          <div className="cx-head">
-            <div>
-              <span className="cx-eyebrow">Track record</span>
-              <h2 id="about-achievements" className="cx-title">Our achievements</h2>
-            </div>
-          </div>
-          <dl className="cx-stats">
-            {achievements.map(({ value, label }) => {
-              const figure = splitFigure(value);
-              return (
-                <div key={label}>
-                  <dt>{label}</dt>
-                  <dd>{figure ? <CountUp end={figure.end} suffix={figure.suffix} /> : value}</dd>
-                </div>
-              );
-            })}
-          </dl>
-        </div>
-      </section>
+      <Stats eyebrow="Track record" heading="Our achievements" />
 
       <section id="leadership" className="cx-section" aria-labelledby="leadership-title">
         <div className="cx-wrap">
           <div className="cx-head">
             <div>
               <span className="cx-eyebrow">Leadership</span>
-              <h2 id="leadership-title" className="cx-title">Meet our leadership</h2>
+              <h2 id="leadership-title" className="cx-title">Meet our leaders</h2>
             </div>
           </div>
           <div className="cx-leaders">

@@ -77,7 +77,7 @@ export function CountUp({
 
   return (
     <b ref={elementRef} className={className} data-n={end} data-s={suffix}>
-      {displayValue}
+      {String(displayValue).padStart(2, "0")}
       {hasAnimated && displayValue === end ? suffix : !hasAnimated ? suffix : ""}
     </b>
   );

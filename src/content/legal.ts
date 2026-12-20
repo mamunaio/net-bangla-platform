@@ -5,7 +5,7 @@ export const legalPagesContent = {
     items: [
       {
         question: "Where are your delivery centers and operations located?",
-        answer: "Our primary 24/7 enterprise delivery floor with 400+ workstations is located in Aftabnagar, Dhaka, Bangladesh. We maintain client liaison and consulting entities in Odense, Denmark (serving European clients) and Montreal, Canada (serving North American clients).",
+        answer: "Our primary 24/7 enterprise delivery floor with 400+ workstations is located in Aftabnagar, Dhaka, Bangladesh.",
       },
       {
         question: "How quickly can a dedicated team be onboarded?",
@@ -13,7 +13,7 @@ export const legalPagesContent = {
       },
       {
         question: "What legal jurisdictions govern our contracts?",
-        answer: "Depending on your preference and geography, enterprise agreements can be executed directly with our Canadian entity (STYA Consulting Inc), European presence, or our Bangladesh parent corporation under standard international commercial arbitration rules.",
+        answer: "Enterprise agreements are executed with Net Bangla Limited in Bangladesh under standard international commercial arbitration rules.",
       },
       {
         question: "How do you handle employee turnover and operational continuity?",
@@ -126,7 +126,7 @@ export const legalPagesContent = {
       {
         heading: "5. Governing Law",
         content:
-          "These website terms are governed by the laws of Bangladesh. Specific enterprise service contracts may stipulate alternative dispute resolution jurisdictions (such as Denmark or Canada) as set forth in the executed Master Services Agreement.",
+          "These website terms are governed by the laws of Bangladesh. Specific enterprise service contracts may stipulate alternative dispute resolution jurisdictions as set forth in the executed Master Services Agreement.",
       },
     ],
   },

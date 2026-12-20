@@ -5,8 +5,6 @@
 ## Company Overview
 - **Legal Entity:** Net Bangla Limited
 - **Headquarters:** Level # 02 & 03, House # 07, Road # 11, Block # L, Sector # 03, Aftabnagar, Dhaka-1212, Bangladesh
-- **European Liaison:** Thuresensgade 9 A, 5000 Odense C, Denmark
-- **North America Liaison:** STYA Consulting Inc., Montreal, QC, Canada
 - **Official Website:** https://netbanglaltd.com
 - **Direct Desk / Hotline:** +88 01970 711632
 - **Official Ingress & RFP Email:** info@netbanglaltd.com

@@ -4,12 +4,6 @@ export const aboutContent = {
     "We partner with organizations across government, public and private sectors, NGOs, financial institutions, telecommunications, education, healthcare, pharmaceuticals, FMCG, tourism, e-commerce and other industries.",
     "By orchestrating industry expertise, innovative technologies and a customer-focused approach, we help organizations streamline operations, enhance productivity, optimize costs and achieve sustainable growth. Our commitment goes beyond service delivery—we build long-term strategic partnerships that create measurable business value.",
   ],
-  achievements: [
-    { value: "352", label: "Projects completed" },
-    { value: "120+", label: "Customers served" },
-    { value: "12", label: "Awards received" },
-    { value: "15", label: "Years in service" },
-  ],
   leadership: [
     {
       name: "Engr. Md Mamunur Rahman",

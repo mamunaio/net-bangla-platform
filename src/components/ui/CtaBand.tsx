@@ -13,7 +13,7 @@ interface CtaBandProps {
 /** Navy call-to-action card, matching the home page band. */
 export function CtaBand({
   title = "Ready to elevate your operations?",
-  description = "Schedule an exploratory call with our team in Dhaka, Odense, or Montreal. We provide tailored team structures and transparent delivery SLAs.",
+  description = "Schedule an exploratory call with our team in Dhaka. We provide tailored team structures and transparent delivery SLAs.",
   primaryCta = { label: "Schedule a meeting with us", href: "/contact" },
   secondaryCta = { label: "Download business profile", href: "/business-profile" },
 }: CtaBandProps) {

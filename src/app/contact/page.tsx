@@ -10,6 +10,7 @@ import { siteConfig } from "@/content/site";
 const path = "/contact";
 const title = "Contact Net Bangla Limited";
 const description = "Talk to Net Bangla about your project. We provide business process outsourcing and systems integration for corporate, industrial, and institutional clients in Bangladesh and abroad.";
+const intro = "Connect with Net Bangla to discuss your business and technology requirements. We provide comprehensive solutions in Business Process Outsourcing (BPO), Customer Experience (CX), Contact Center, Finance & Accounting, IT & Software Development, ERP, AI & Automation, Data Analytics, Systems Integration, Telecommunications, IT Infrastructure, Safety & Security, Engineering, Power Solutions, and Renewable Energy (Solar EPC) for corporate, industrial, government, and institutional clients in Bangladesh and international markets.";
 const dhakaMap = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3651.5847703433524!2d90.44144759999999!3d23.7621822!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c728a2cb8e87%3A0x13c5225ae5daf18e!2sNET%20BANGLA%20LIMITED!5e0!3m2!1sen!2sbd!4v1708335589310!5m2!1sen!2sbd";
 const directions = "https://www.google.com/maps/search/?api=1&query=NET+BANGLA+LIMITED+Aftabnagar+Dhaka";
 
@@ -21,17 +22,19 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
+  const [office] = siteConfig.footer.locations;
   const phoneHref = `tel:${siteConfig.phone.replace(/[^\d+]/g, "").replace(/^\+8800/, "+880")}`;
 
   return (
     <main id="contact-page" className="cx-page">
       <PageHero
+        badge="Talk to Net Bangla About Your Project"
         titlePrefix="Let’s discuss"
         titleHighlight="your project"
-        description={description}
+        description={intro}
         breadcrumbs={[{ label: "Contact" }]}
         primaryCta={{ label: "Send a message", href: "#contact-enquiry" }}
-        secondaryCta={{ label: "View office locations", href: "#contact-offices" }}
+        secondaryCta={{ label: "View office location", href: "#contact-offices" }}
         visual={
           <>
             <HeroPhoto src="/hero/header-bg1.jpg" alt="Net Bangla client advisor on a call with a tablet in hand" width={1920} height={1280} />
@@ -53,20 +56,23 @@ export default function ContactPage() {
               <h2 id="contact-offices-title" className="cx-title">Our offices.</h2>
             </div>
           </div>
-          <ul className="cx-cards">
-            {siteConfig.footer.locations.map(({ name, address }) => (
-              <li key={name}>
-                <div className="cx-card cx-office">
-                  <span className="cx-card-icon"><MapPin aria-hidden="true" /></span>
-                  <h3>{name === "Bangladesh" ? "Bangladesh office" : name}</h3>
-                  <p>{address}</p>
-                  {name === "Bangladesh" && <a className="cx-link" href={directions}>Get directions ↗</a>}
-                  {name === "Denmark office" && <p className="cx-office-note">Contact: Kazi Hossain Rony</p>}
-                  {name === "Canada office" && <a className="cx-link cx-break" href="mailto:sazzad@styaconsulting.ca">sazzad@styaconsulting.ca</a>}
-                </div>
-              </li>
-            ))}
-          </ul>
+          <div className="cx-office-grid">
+            <div className="cx-card cx-office">
+              <span className="cx-card-icon"><MapPin aria-hidden="true" /></span>
+              <h3>Bangladesh office</h3>
+              <p>{office.address}</p>
+              <a className="cx-link" href={directions}>Get directions ↗</a>
+            </div>
+            <div className="cx-map">
+              <iframe
+                title="Google Maps location of Net Bangla Limited in Dhaka"
+                src={dhakaMap}
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            </div>
+          </div>
         </div>
       </section>
 
@@ -80,20 +86,6 @@ export default function ContactPage() {
           </div>
           <div className="cx-form-card">
             <EnquiryForm email={siteConfig.email} serviceInterest="contact" />
-          </div>
-        </div>
-      </section>
-
-      <section className="cx-section cx-map-section" aria-label="Dhaka office map">
-        <div className="cx-wrap">
-          <div className="cx-map">
-            <iframe
-              title="Google Maps location of Net Bangla Limited in Dhaka"
-              src={dhakaMap}
-              loading="lazy"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-            />
           </div>
         </div>
       </section>

@@ -25,10 +25,10 @@ export const teamContent = {
   },
   hero: {
     badge: "Leadership & Operations",
-    titlePrefix: "The people behind",
-    titleHighlight: "Net Bangla.",
+    titlePrefix: "The People Behind",
+    titleHighlight: "Net Bangla",
     description:
-      "Experienced engineers, executives, and operations specialists delivering reliable BPO, technology, and energy solutions from our Aftabnagar, Dhaka headquarters.",
+      "Skilled professionals, industry experts, and dedicated leadership driving excellence across Business Process Outsourcing, IT & software, AI & automation, telecommunications, systems integration, engineering, safety & security, and renewable energy solutions from our Aftabnagar, Dhaka headquarters.",
     primaryCta: {
       label: "Contact our team ↗",
       href: "/contact",
@@ -103,7 +103,7 @@ export const teamContent = {
     },
     {
       id: "kazi-fazlul-haque",
-      name: "Kazi Fazlul Haque",
+      name: "Engr. Kazi Fazlul Haque",
       role: "Executive Director",
       credentials: "B.Sc. Engg, MBA, CCNA",
       group: "leadership",
@@ -111,6 +111,7 @@ export const teamContent = {
       email: "fazlul@netbanglaltd.com",
       sharedEmail: "solar@netbanglaltd.com",
       teamsId: "netbangla1",
+      portrait: "/brand/portrait-kazi-fazlul-haque.jpg",
       initials: "FH",
       accentColor: "#8ea7d1",
       avatarGradient: "linear-gradient(135deg, #2c4f99, #8ea7d1)",
@@ -151,6 +152,7 @@ export const teamContent = {
       email: "martuja@netbanglaltd.com",
       sharedEmail: "solar@netbanglaltd.com",
       teamsId: "netbangla1",
+      portrait: "/brand/portrait-ahmed-martuja-shovho.jpg",
       initials: "MS",
       accentColor: "#ffb54d",
       avatarGradient: "linear-gradient(135deg, #ff8a3d, #ffb54d)",

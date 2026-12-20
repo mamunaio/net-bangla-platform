@@ -75,7 +75,7 @@ export const siteConfig = {
       { label: "Team", href: "/team" },
       { label: "Services", href: "/services", hasDropdown: true },
       { label: "AI Automation", href: "/ai-automation", badge: "New" },
-      { label: "Success Story", href: "/success-stories" },
+      { label: "Our Success", href: "/success-stories" },
       { label: "Sales Enquiry", href: "/sales-enquiry" },
       { label: "Technology Partners", href: "/technology-partners" },
       { label: "Contact", href: "/contact" },
@@ -132,10 +132,10 @@ export const siteConfig = {
     { name: "BACCO", src: "/logos/bacco.png", width: 803, height: 233 },
   ] as ClientLogoItem[],
   stats: [
-    { value: 352, label: "Projects completed" },
+    { value: 252, label: "Projects completed" },
     { value: 120, suffix: "+", label: "Happy customers" },
-    { value: 12, label: "Awards received" },
-    { value: 15, label: "Years in service" },
+    { value: 5, label: "Awards received" },
+    { value: 13, label: "Years in service" },
   ] as StatItem[],
   capabilities: {
     title: "Specialist teams.",
@@ -382,14 +382,6 @@ export const siteConfig = {
         name: "Bangladesh",
         address:
           "Level # 02&03, House # 07, Road # 11, Block # L, Sector # 03, Aftabnagar, Dhaka-1212",
-      },
-      {
-        name: "Denmark office",
-        address: "Thuresensgade 9 A, st th, 5000 Odense C",
-      },
-      {
-        name: "Canada office",
-        address: "STYA Consulting Inc, Montreal, QC",
       },
     ] as LocationItem[],
     socials: [

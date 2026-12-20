@@ -19,8 +19,6 @@ export const metadata: Metadata = {
 };
 
 export default function SalesEnquiryPage() {
-  const offices = siteConfig.footer.locations.filter(({ name }) => /bangladesh|canada/i.test(name));
-
   return (
     <main id="sales-enquiry-page" className="cx-page">
       <PageHero
@@ -41,7 +39,7 @@ export default function SalesEnquiryPage() {
             <div className="cx-info-card">
               <h3>Get in touch</h3>
               <ul className="cx-contact-list">
-                {offices.map(({ name, address }) => (
+                {siteConfig.footer.locations.map(({ name, address }) => (
                   <li key={name}><MapPin aria-hidden="true" /><div><strong>{name}</strong><span>{address}</span></div></li>
                 ))}
                 <li><Mail aria-hidden="true" /><div><strong>Email</strong><a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></div></li>

@@ -6,7 +6,7 @@ import { divisionsData } from "@/content/services";
 const company = [
   { label: "About", href: "/about" },
   { label: "Team", href: "/team" },
-  { label: "Success Stories", href: "/success-stories" },
+  { label: "Our Success", href: "/success-stories" },
   { label: "Technology Partners", href: "/technology-partners" },
   { label: "Certifications", href: "/our-certification" },
   { label: "Company Business Profile", href: "/company-business-profile" },
@@ -15,8 +15,8 @@ const company = [
 ];
 
 const servicesLinks = [
-  ...divisionsData.map(({ slug, title }) => ({ label: title, href: "/services/" + slug })),
   { label: "AI & Automation", href: "/ai-automation" },
+  ...divisionsData.map(({ slug, title }) => ({ label: title, href: "/services/" + slug })),
 ];
 
 export function SiteFooter() {

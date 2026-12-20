@@ -88,20 +88,6 @@ const jsonLd = {
       postalCode: "1212",
       addressCountry: "BD",
     },
-    {
-      "@type": "PostalAddress",
-      streetAddress: "Thuresensgade 9 A, st th",
-      addressLocality: "Odense C",
-      postalCode: "5000",
-      addressCountry: "DK",
-    },
-    {
-      "@type": "PostalAddress",
-      streetAddress: "STYA Consulting Inc",
-      addressLocality: "Montreal",
-      addressRegion: "QC",
-      addressCountry: "CA",
-    },
   ],
 };
 
