@@ -283,11 +283,9 @@ const certificates = [
   ...aboutContent.certificates,
 ];
 
-export const credentialEntries = siteConfig.accountability.items.flatMap((item) => {
+export const credentialEntries = siteConfig.accountability.items.map((item) => {
   const certificate = certificates.find(({ id }) => id === item.id);
-  return certificate
-    ? [{ id: item.id, title: item.title, tag: item.tag, logo: homeContent.credentialLogos[item.id] ?? item.logo, certificate }]
-    : [];
+  return { id: item.id, title: item.title, tag: item.tag, logo: homeContent.credentialLogos[item.id] ?? item.logo, certificate };
 });
 
 export function Credentials() {

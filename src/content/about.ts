@@ -17,7 +17,17 @@ export const aboutContent = {
       ],
     },
     {
-      name: "MD Abu Sama",
+      name: "Engr. Kazi Fazlul Haque",
+      role: "Chief Financial Officer (CFO)",
+      portrait: "/brand/portrait-kazi-fazlul-haque.jpg",
+      bio: [
+        "As Chief Financial Officer of Net Bangla Limited, I am committed to strengthening the company's financial strategy, governance and long-term sustainability. My key areas of focus include financial planning, budgeting, cash-flow management, receivables and payables, cost control, financial reporting, regulatory compliance and maintaining financial discipline, risk mitigation and accountability across the organization.",
+        "I believe that strong financial leadership is fundamental to sustainable business growth. By promoting transparency, accountability and operational efficiency, I aim to support informed corporate decision-making, enhance organizational performance and create long-term value for stakeholders.",
+        "I look forward to contributing to Net Bangla's continued growth and its ambition to deliver innovative, technology-driven and sustainable solutions across diverse industries.",
+      ],
+    },
+    {
+      name: "Md Abu Sama",
       role: "Chief Technology Officer (CTO)",
       portrait: "/brand/portrait-02.png",
       bio: [

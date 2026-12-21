@@ -22,7 +22,6 @@ const nav: { label: string; href: string; dropdown?: boolean }[] = [
 const megaDivisions = divisionsData.map((division) => ({
   slug: division.slug,
   title: division.title,
-  tagline: division.tagline,
   Icon: divisionIcon(division.slug),
   services: division.services.slice(0, 4).map(({ slug, title }) => ({ href: `/services/${division.slug}/${slug}`, title })),
   more: Math.max(0, division.services.length - 4),
@@ -140,8 +139,10 @@ export function HeaderBar({ pathname = "" }: { pathname?: string }) {
               <div className="cx-mega" id="cx-services-menu" data-open={servicesOpen || undefined}>
                 <div className="cx-mega-grid">
                   <div className="cx-mega-feature">
-                    <span className="cx-mega-icon"><Bot aria-hidden="true" /></span>
-                    <strong>AI & Automation</strong>
+                    <Link href="/ai-automation" className="cx-mega-head" onClick={() => setServicesOpen(false)}>
+                      <span className="cx-mega-icon"><Bot aria-hidden="true" /></span>
+                      <strong>AI & Automation</strong>
+                    </Link>
                     <ul>
                       {aiSolutions.map(({ slug, name }) => (
                         <li key={slug}>
@@ -149,18 +150,15 @@ export function HeaderBar({ pathname = "" }: { pathname?: string }) {
                         </li>
                       ))}
                     </ul>
-                    <Link href="/ai-automation" className="cx-btn cx-btn-light" onClick={() => setServicesOpen(false)}>
-                      Explore AI & Automation<ArrowRight aria-hidden="true" />
+                    <Link href="/ai-automation" className="cx-link" onClick={() => setServicesOpen(false)}>
+                      All AI solutions<ArrowRight aria-hidden="true" />
                     </Link>
                   </div>
-                  {megaDivisions.map(({ slug, title, tagline, Icon, services: links, more }) => (
+                  {megaDivisions.map(({ slug, title, Icon, services: links, more }) => (
                     <div key={slug} className="cx-mega-col">
                       <Link href={`/services/${slug}`} className="cx-mega-head" onClick={() => setServicesOpen(false)}>
                         <span className="cx-mega-icon"><Icon aria-hidden="true" /></span>
-                        <span>
-                          <strong>{title}</strong>
-                          <small>{tagline}</small>
-                        </span>
+                        <strong>{title}</strong>
                       </Link>
                       <ul>
                         {links.map((link) => (

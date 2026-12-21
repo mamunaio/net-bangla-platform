@@ -1,3 +1,4 @@
+import { clients } from "./clients";
 export interface NavItem {
   label: string;
   href: string;
@@ -41,7 +42,7 @@ export interface TestimonialItem {
 }
 
 export interface AccountabilityItem {
-  id: "btrc" | "basis" | "bacco";
+  id: "btrc" | "basis" | "bacco" | "bsrea";
   title: string;
   subtitle: string;
   tag: string;
@@ -130,6 +131,7 @@ export const siteConfig = {
     { name: "BASIS", src: "/logos/basis.png", width: 613, height: 210 },
     { name: "Techshino", src: "/logos/techshino.png", width: 262, height: 106 },
     { name: "BACCO", src: "/logos/bacco.png", width: 803, height: 233 },
+    ...clients.map(({ name, image, width, height }) => ({ name, src: `/client-logos/${image}`, width, height })),
   ] as ClientLogoItem[],
   stats: [
     { value: 252, label: "Projects completed" },
@@ -338,6 +340,14 @@ export const siteConfig = {
         tag: "Industry Membership",
         href: "#contact",
         logo: "/credentials/bacco.png",
+      },
+      {
+        id: "bsrea",
+        title: "BSREA",
+        subtitle: "Industry membership",
+        tag: "Industry Membership",
+        href: "#contact",
+        logo: "/brand/bsrea-logo.png",
       },
     ] as AccountabilityItem[],
   },

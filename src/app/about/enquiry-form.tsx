@@ -14,6 +14,7 @@ const salesDepartments = ["Sales", "Customer Support", "Product Development", "O
 const salesServices = [
   "AI & Automation",
   "IT & Software Development",
+  "IT Enabled Services",
   "Telecommunications",
   "BPO (Business Process Outsourcing)",
   "Finance & Accounting (F&A) BPO",
@@ -21,6 +22,7 @@ const salesServices = [
   "Data Analysis Services",
   "Digital Marketing",
   "Renewable Energy (Solar EPC)",
+  "Safety & Security",
 ];
 
 export function EnquiryForm({ email, projectServices, serviceInterest }: { email: string; projectServices?: readonly string[]; serviceInterest?: "sales" | "contact" }) {

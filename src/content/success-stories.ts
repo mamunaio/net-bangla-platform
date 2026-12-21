@@ -3,7 +3,10 @@ export interface SuccessStory {
   role: string;
   quote: string;
   rating: number;
+  /** Portrait of the person quoted. */
   image?: string;
+  /** Logo of the organization. */
+  logo?: string;
 }
 
 export const successStories: readonly SuccessStory[] = [
@@ -20,6 +23,7 @@ export const successStories: readonly SuccessStory[] = [
     quote: "Net Bangla Limited executed a vital technology upgrade for Christian Memorial Hospital, expertly managing our core IT Infrastructure, Telecom setup, and Safety systems. Their professional and capable team delivered a robust, secure foundation that has significantly improved our long-term operational efficiency.",
     rating: 5,
     image: "/reviews/dr-duke-chowdhury.png",
+    logo: "/client-logos/christian-memorial-hospital.webp",
   },
   {
     name: "Thuy Doan",
@@ -38,6 +42,7 @@ export const successStories: readonly SuccessStory[] = [
     role: "Telecommunication system including ancillary works",
     quote: "Net Bangla Limited delivered our complete Telecommunication System efficiently and professionally. The reliable solution significantly strengthened our institutional connectivity, and we highly recommend them.",
     rating: 5,
+    logo: "/client-logos/shahid-kamaruzzaman-textile-institute.webp",
   },
   {
     name: "Innovature BPO",
@@ -76,7 +81,7 @@ export const successStories: readonly SuccessStory[] = [
     role: "Data Analysis",
     quote: "We engaged Net Bangla Limited for essential Data Analysis services to optimize our telecom performance here in Hong Kong. By leveraging their advanced analytics and precise reporting, we gain valuable strategic insights. Net Bangla Limited has proven to be a reliable partner dedicated to high-quality results and operational improvement.",
     rating: 5,
-    image: "/reviews/asia-telecom-hong-kong.png",
+    logo: "/reviews/asia-telecom-hong-kong.png",
   },
   {
     name: "UpsoarRBPO, Philippines",
@@ -101,7 +106,7 @@ export const successStories: readonly SuccessStory[] = [
     role: "Telecom Survey Project, Data Entry, R&D and Telecom VAS Project",
     quote: "The comprehensive support provided by Net Bangla Limited covers our Telecom Surveys, Data Entry, R&D, and VAS Projects. Their team ensures exceptional data precision and operational excellence for the Parlance Project. We highly recommend Net Bangla Limited for diverse telecom services.",
     rating: 4.5,
-    image: "/reviews/robi-parlance-project.png",
+    logo: "/client-logos/robi.webp",
   },
   {
     name: "BHAI Shipon",
@@ -114,13 +119,14 @@ export const successStories: readonly SuccessStory[] = [
     role: "10 km Fiber Optic Cable Networking",
     quote: "The deployment of our 10 km Fiber Optic Cable Networking by Net Bangla Limited was executed with exceptional precision. This critical project significantly enhanced our hospital’s connectivity and IT backbone. We commend Net Bangla Limited for delivering such robust infrastructure.",
     rating: 5,
+    logo: "/client-logos/ispahani-islamia-eye-hospital.webp",
   },
   {
     name: "NESCO, Bogura",
     role: "Data Center Design and Development",
     quote: "Net Bangla Limited successfully designed and developed our complete Data Center Infrastructure. Their innovative approach and expertise ensured this crucial implementation provides secure and highly efficient digital operations for NESCO, Bogura. We rely on Net Bangla Limited for delivering such robust and foundational infrastructure.",
     rating: 4.5,
-    image: "/reviews/nesco-bogura.png",
+    logo: "/client-logos/nesco.webp",
   },
   {
     name: "Dr. MA Wazed Miah Textile Engineering College",
@@ -133,24 +139,28 @@ export const successStories: readonly SuccessStory[] = [
     role: "IT Infrastructure setup and video Surveillance",
     quote: "The integrated IT Infrastructure and Video Surveillance solution delivered by Net Bangla Limited was seamless. This robust setup significantly enhanced our security and streamlined digital operations across the MIM Group. We highly value Net Bangla Limited’s expertise and reliable deployment.",
     rating: 5,
+    logo: "/client-logos/mim-group.webp",
   },
   {
     name: "Brahmanbaria Christian Hospital",
     role: "IT Infrastructure, Telecom, Safety and Security",
     quote: "Net Bangla Limited delivered a complete, integrated system encompassing our IT Infrastructure, Telecom, Safety, and Security. This crucial project significantly enhanced our hospital operations and safety protocols. We value Net Bangla Limited’s expertise and commitment to reliability in critical environments.",
     rating: 4.5,
+    logo: "/client-logos/christian-memorial-hospital.webp",
   },
   {
     name: "BGMEA",
     role: "IT Infra setup and video Surveillance",
     quote: "The comprehensive IT Infrastructure setup and Video Surveillance solutions were implemented seamlessly. This crucial work, delivered by Net Bangla Limited, significantly enhanced our security and streamlined digital operations across BGMEA. We highly recommend their professional delivery.",
     rating: 5,
+    logo: "/client-logos/bgmea.webp",
   },
   {
     name: "Department of Textile, Ministry of Textiles and Jute",
     role: "IT Infrastructure",
     quote: "Net Bangla Limited successfully implemented a robust IT Infrastructure system, crucial for our digital transformation initiatives. This project ensures our internal operations are efficient and reliable. We commend Net Bangla Limited for their professionalism and commitment to delivering high-standard solutions.",
     rating: 5,
+    logo: "/client-logos/ministry-textiles-jute.webp",
   },
   {
     name: "Bangabandhu Textile Engineering College (BTEC)",
@@ -169,11 +179,13 @@ export const successStories: readonly SuccessStory[] = [
     role: "Supply and Installation of Telecom Equipment, Security Equipment and Floodlight etc",
     quote: "The supply and professional installation of our critical Telecom, Security Equipment, and Floodlights by Net Bangla Limited was executed flawlessly. This comprehensive support ensures high operational reliability for BSCCL’s vital infrastructure. We commend Net Bangla Limited for their robust delivery.",
     rating: 5,
+    logo: "/client-logos/bsccl.webp",
   },
   {
     name: "Center for Environmental and Geographic Information Services (CEGIS)",
     role: "LAN (Local Area Network) installation.",
     quote: "LAN Installation Services provided by Net Bangla Limited have significantly enhanced our internal data communication and operational efficiency at CEGIS. Their professional team delivered a reliable networking foundation essential for our specialized services. We highly recommend Net Bangla Limited.",
     rating: 4,
+    logo: "/client-logos/cegis.webp",
   },
 ];

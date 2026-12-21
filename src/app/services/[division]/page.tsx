@@ -28,7 +28,16 @@ const heroPhotos: Record<string, { url: string; width: number; height: number; a
   seo: { url: "/partner-success/cx-team-wide.jpg", width: 2000, height: 1333, alt: "A colleague pointing at a laptop screen during a review" },
   "digital-marketing": { url: "/partner-success/executive-advisory-meeting.jpg", width: 2000, height: 1333, alt: "A team meeting around a conference table with laptops" },
   "data-back-office": { url: "/inbound-call/team-review-meeting.webp", width: 1440, height: 960, alt: "Team reviewing performance charts on a laptop" },
+  "it-enabled-services": { url: "/industries/tech.webp", width: 800, height: 490, alt: "Rows of equipment racks in a data center" },
+  "solar-power-solutions": { url: "/solar/engineering.jpg", width: 1488, height: 1057, alt: "Two engineers in safety vests inspecting rooftop solar panels at sunset" },
+  "safety-security": { url: "/hero/modern-interior.jpg", width: 2000, height: 1335, alt: "A modern office interior with a meeting table" },
 };
+
+/** "Contact center" reads as "Contact center services"; some titles already end that way. */
+function splitTitle(title: string): [prefix: string, highlight: string] {
+  const match = /^(.+) (services|solutions)$/i.exec(title);
+  return match ? [match[1], match[2]] : [title, "services"];
+}
 
 const platformLogos: Record<string, string> = {
   "Apollo.io": "apollo",
@@ -83,7 +92,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const name = division.slug === "contact-center" ? "Contact Center" : division.title;
   const isLeadGeneration = division.slug === "lead-generation";
-  const title = isLeadGeneration ? "B2B & B2C Lead Generation | Net Bangla Ltd" : `${name} Services | Net Bangla Ltd`;
+  const title = isLeadGeneration ? "B2B & B2C Lead Generation | Net Bangla Ltd" : `${/(services|solutions)$/i.test(name) ? name : `${name} Services`} | Net Bangla Ltd`;
   const description = division.description;
   const url = `/services/${division.slug}`;
   const images = division.slug === "contact-center"
@@ -109,6 +118,7 @@ export default async function DivisionPage({ params }: PageProps) {
 
   const isContactCenter = division.slug === "contact-center";
   const isLeadGeneration = division.slug === "lead-generation";
+  const [titlePrefix, titleHighlight] = splitTitle(division.title);
   const enquiryId = `${division.slug}-enquiry`;
   const phoneHref = 'tel:' + siteConfig.phone.replace(/[^\d+]/g, "").replace(/^\+8800/, "+880");
 
@@ -147,8 +157,8 @@ export default async function DivisionPage({ params }: PageProps) {
       />
 
       <PageHero
-        titlePrefix={isLeadGeneration ? "B2B & B2C" : isContactCenter ? "Contact Center" : division.title}
-        titleHighlight={isLeadGeneration ? "Lead Generation" : "services"}
+        titlePrefix={isLeadGeneration ? "B2B & B2C" : isContactCenter ? "Contact Center" : titlePrefix}
+        titleHighlight={isLeadGeneration ? "Lead Generation" : titleHighlight}
         description={division.description}
         breadcrumbs={[
           { label: "Services", href: "/services" },

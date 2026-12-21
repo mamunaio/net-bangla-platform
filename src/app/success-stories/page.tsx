@@ -50,7 +50,7 @@ export default function SuccessStoriesPage() {
             </div>
           </div>
           <ul className="cx-quotes cx-quotes-grid">
-            {successStories.map(({ name, role, quote, rating, image }) => (
+            {successStories.map(({ name, role, quote, rating, image, logo }) => (
               <li key={name}>
                 <figure className="cx-quote">
                   <div className="cx-quote-top">
@@ -63,6 +63,7 @@ export default function SuccessStoriesPage() {
                   <blockquote><p>{quote}</p></blockquote>
                   <figcaption>
                     {image && <Image src={image} width={44} height={44} alt="" className="cx-quote-logo" />}
+                    {logo && <Image src={logo} width={112} height={72} alt="" className="cx-quote-brand" />}
                     <div><strong>{name}</strong><span>{role}</span></div>
                   </figcaption>
                 </figure>

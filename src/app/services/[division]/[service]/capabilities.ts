@@ -1,6 +1,9 @@
+import { engineeringCapabilities } from "@/content/engineering-divisions";
+
 type Capability = readonly [title: string, description: string];
 
 export const serviceCapabilities: Record<string, readonly Capability[]> = {
+  ...engineeringCapabilities,
   "email-marketing": [
     ["Campaign management", "Plan newsletter and nurture campaigns, write messages, and schedule them around your audience and goals."],
     ["Segmentation and automation", "Group subscribers by relevant activity or preferences and set up sequences for each stage of the customer journey."],

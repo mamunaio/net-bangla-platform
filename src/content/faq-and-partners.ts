@@ -23,9 +23,13 @@ export const partners = [
   { name: "elitbuzz", image: "elitbuzz.webp" },
   { name: "AllGoVision", image: "allgovision.webp" },
   { name: "Techshino", image: "techshino.webp" },
+  { name: "Huachuang Guojing", image: "huachuang-guojing.webp" },
+  { name: "Wincle Energy", image: "wincle-energy.webp" },
+  { name: "ZJHT", image: "zjht.webp" },
 ];
 
 export const associations = [
   { name: "Bangladesh Association of Software and Information Services (BASIS)", image: "basis.webp" },
   { name: "Bangladesh Association of Contact Center and Outsourcing (BACCO)", image: "bacco.webp" },
+  { name: "Bangladesh Sustainable and Renewable Energy Association (BSREA)", image: "bsrea.webp" },
 ];

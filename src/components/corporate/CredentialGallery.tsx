@@ -9,7 +9,8 @@ export interface CredentialEntry {
   title: string;
   tag: string;
   logo: string;
-  certificate: { title: string; src: string };
+  /** Without a certificate the card is shown but does not open. */
+  certificate?: { title: string; src: string };
 }
 
 /** Credential cards that open each certificate in a dialog. */
@@ -18,25 +19,26 @@ export function CredentialGallery({ items }: { items: CredentialEntry[] }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const [active, setActive] = useState(0);
-  const current = items[active];
+  const certificates = items.flatMap(({ certificate }) => certificate ?? []);
+  const current = certificates[active];
 
   const open = (index: number, trigger: HTMLButtonElement) => {
     triggerRef.current = trigger;
     setActive(index);
     dialogRef.current?.showModal();
   };
-  const move = (step: number) => setActive((index) => (index + step + items.length) % items.length);
+  const move = (step: number) => setActive((index) => (index + step + certificates.length) % certificates.length);
 
   return (
     <>
       <ul className="cx-credentials">
-        {items.map((item, index) => (
+        {items.map(({ certificate, ...item }) => (
           <li key={item.id}>
-            <button
+            {certificate ? <button
               type="button"
               className="cx-credential"
               aria-haspopup="dialog"
-              onClick={(event) => open(index, event.currentTarget)}
+              onClick={(event) => open(certificates.indexOf(certificate), event.currentTarget)}
             >
               <Image src={item.logo} alt="" width={208} height={112} sizes="104px" />
               <div>
@@ -44,7 +46,15 @@ export function CredentialGallery({ items }: { items: CredentialEntry[] }) {
                 <span>{item.tag}</span>
                 <em><FileText aria-hidden="true" />View certificate</em>
               </div>
-            </button>
+            </button> : (
+              <div className="cx-credential cx-credential-plain">
+                <Image src={item.logo} alt="" width={208} height={112} sizes="104px" />
+                <div>
+                  <strong>{item.title}</strong>
+                  <span>{item.tag}</span>
+                </div>
+              </div>
+            )}
           </li>
         ))}
       </ul>
@@ -65,16 +75,16 @@ export function CredentialGallery({ items }: { items: CredentialEntry[] }) {
         }}
       >
         <div className="cx-dialog-head">
-          <h3 id={titleId}>{current.certificate.title}</h3>
+          <h3 id={titleId}>{current.title}</h3>
           <button type="button" className="cx-icon-btn" aria-label="Close" onClick={() => dialogRef.current?.close()}>
             <X aria-hidden="true" />
           </button>
         </div>
         <div className="cx-dialog-image">
           <Image
-            key={current.certificate.src}
-            src={current.certificate.src}
-            alt={current.certificate.title}
+            key={current.src}
+            src={current.src}
+            alt={current.title}
             fill
             sizes="(max-width: 700px) 92vw, 820px"
           />
@@ -84,12 +94,12 @@ export function CredentialGallery({ items }: { items: CredentialEntry[] }) {
             <button type="button" className="cx-icon-btn" aria-label="Previous certificate" onClick={() => move(-1)}>
               <ChevronLeft aria-hidden="true" />
             </button>
-            <span aria-live="polite">{active + 1} of {items.length}</span>
+            <span aria-live="polite">{active + 1} of {certificates.length}</span>
             <button type="button" className="cx-icon-btn" aria-label="Next certificate" onClick={() => move(1)}>
               <ChevronRight aria-hidden="true" />
             </button>
           </div>
-          <a href={current.certificate.src} target="_blank" rel="noopener noreferrer" className="cx-link">
+          <a href={current.src} target="_blank" rel="noopener noreferrer" className="cx-link">
             Open full size<ExternalLink aria-hidden="true" />
           </a>
         </div>

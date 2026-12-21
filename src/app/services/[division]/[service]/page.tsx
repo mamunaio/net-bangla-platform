@@ -9,6 +9,7 @@ import { serviceCapabilities } from "./capabilities";
 
 type PageProps = { params: Promise<{ division: string; service: string }> };
 
+/** Photos by service, falling back to the division. */
 const photos: Record<string, ContactServiceContent["photo"]> = {
   "lead-generation": {
     url: "/why-choose-us/team-collaboration.jpg",
@@ -34,6 +35,16 @@ const photos: Record<string, ContactServiceContent["photo"]> = {
     height: 1333,
     alt: "Colleagues reviewing information at a workstation",
   },
+  "it-enabled-services": { url: "/industries/tech.webp", width: 800, height: 490, alt: "Rows of equipment racks in a data center" },
+  "safety-security": { url: "/hero/modern-interior.jpg", width: 2000, height: 1335, alt: "A modern office interior with a meeting table" },
+  "industrial-megawatt-solar-epc": { url: "/solar/industrial.jpg", width: 1024, height: 576, alt: "Solar panels across the roofs of an industrial facility" },
+  "commercial-rooftop-solar": { url: "/solar/commercial.jpg", width: 1376, height: 768, alt: "Rooftop solar panels on a curved glass office building" },
+  "residential-solar-hybrid-storage": { url: "/solar/residential.jpg", width: 1376, height: 768, alt: "Solar panels above a rooftop garden on a residential building" },
+  "agricultural-solar-irrigation": { url: "/solar/agricultural.jpg", width: 1376, height: 768, alt: "A solar-powered pump sending water into a green field" },
+  "building-integrated-pv": { url: "/solar/integrated-roof.jpg", width: 1024, height: 576, alt: "A building with solar panels forming part of its sloped roof" },
+  "floating-solar": { url: "/solar/floating.jpg", width: 800, height: 533, alt: "Floating solar panels on a lake surrounded by trees" },
+  "battery-energy-storage": { url: "/solar/campus.jpg", width: 1536, height: 1024, alt: "An industrial building with rooftop solar panels at sunset" },
+  "ground-mounted-open-access-solar": { url: "/solar/ground-mounted.jpg", width: 1200, height: 800, alt: "Aerial view of a large ground-mounted solar plant" },
 };
 const capabilityIcons = [ClipboardList, Workflow, ListChecks] as const;
 
@@ -50,7 +61,7 @@ function getContent({ division: divisionSlug, service: serviceSlug }: Awaited<Pa
   const service = division?.services.find(({ slug }) => slug === serviceSlug);
   const capabilities = Object.hasOwn(serviceCapabilities, serviceSlug) ? serviceCapabilities[serviceSlug] : undefined;
   const path = getServicePagePath(divisionSlug, serviceSlug);
-  const photo = photos[divisionSlug];
+  const photo = photos[serviceSlug] ?? photos[divisionSlug];
 
   if (!division || !service || !capabilities || !path || !photo) return undefined;
 

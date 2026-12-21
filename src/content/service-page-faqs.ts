@@ -1,4 +1,5 @@
 import type { FaqItem } from "@/components/ui/FaqAccordion";
+import { engineeringFaqs } from "./engineering-divisions";
 
 /**
  * FAQs written for each service page, so no two pages repeat the same set.
@@ -10,7 +11,7 @@ import type { FaqItem } from "@/components/ui/FaqAccordion";
 export const servicesHubFaq: FaqItem[] = [
   {
     question: "How are your services organized?",
-    answer: "Our services are grouped into five divisions: contact center, lead generation, SEO, digital marketing, and data and back-office support. Each division page lists the individual services it includes.",
+    answer: "Our services are grouped into eight divisions: contact center, lead generation, SEO, digital marketing, data and back-office support, IT enabled services, solar power solutions, and safety and security. AI and automation has its own page. Each division page lists the individual services it includes.",
   },
   {
     question: "Can we combine services from different divisions?",
@@ -32,6 +33,8 @@ export const servicesHubFaq: FaqItem[] = [
 
 /** Individual service pages, keyed by service slug. */
 export const servicePageFaqs: Record<string, FaqItem[]> = {
+  ...engineeringFaqs,
+
   // Contact center
   "contact-center-software": [
     {

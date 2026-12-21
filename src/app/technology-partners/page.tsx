@@ -1,3 +1,4 @@
+import { clients } from "@/content/clients";
 import { associations, partners } from "@/content/faq-and-partners";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -33,7 +34,7 @@ export default function TechnologyPartnersPage() {
 
       <section id="partner-directory" className="cx-section" aria-label="Partners and associations">
         <div className="cx-wrap cx-partner-groups">
-          {[{ id: "technology-partners-heading", title: "Technology partners", eyebrow: "Partners", items: partners }, { id: "industry-associations-heading", title: "Industry associations", eyebrow: "Associations", items: associations }].map(({ id, title, eyebrow, items }) => (
+          {[{ id: "technology-partners-heading", title: "Technology partners", eyebrow: "Partners", folder: "technology-partners", items: partners }, { id: "industry-associations-heading", title: "Industry associations", eyebrow: "Associations", folder: "technology-partners", items: associations }, { id: "clients-heading", title: "Our clients", eyebrow: "Clients", folder: "client-logos", items: clients }].map(({ id, title, eyebrow, folder, items }) => (
             <section key={id} aria-labelledby={id}>
               <div className="cx-head">
                 <div>
@@ -45,7 +46,7 @@ export default function TechnologyPartnersPage() {
                 {items.map(({ name, image }) => (
                   <li key={name}>
                     <div className="cx-partner-logo">
-                      <Image src={`/technology-partners/${image}`} alt="" fill sizes="(min-width: 1024px) 260px, (min-width: 640px) 30vw, 45vw" />
+                      <Image src={`/${folder}/${image}`} alt="" fill sizes="(min-width: 1024px) 260px, (min-width: 640px) 30vw, 45vw" />
                     </div>
                     <p>{name}</p>
                   </li>

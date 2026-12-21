@@ -3,7 +3,7 @@ import { siteConfig } from "@/content/site";
 export const servicesFaq = [
   {
     question: "What services does Net Bangla Limited provide?",
-    answer: "Our five core divisions cover contact center and customer experience, B2B and B2C lead generation, SEO, digital marketing, and data processing and back-office support. We also work with clients on CRM, finance and accounting, and business intelligence requirements.",
+    answer: "Our divisions cover contact center and customer experience, B2B and B2C lead generation, SEO, digital marketing, data processing and back-office support, IT enabled services, solar power solutions, and safety and security. We also work with clients on CRM, finance and accounting, and business intelligence requirements.",
   },
   {
     question: "How can I get in touch with Net Bangla Limited?",

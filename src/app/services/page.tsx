@@ -14,8 +14,8 @@ import { servicesHubFaq } from "@/content/service-page-faqs";
 import { siteConfig } from "@/content/site";
 
 const enquiryHref = "/about#about-enquiry";
-const title = "Business & Technology Outsourcing Services | Net Bangla Limited";
-const description = "Explore Net Bangla Limited’s contact center, lead generation, SEO, digital marketing, and data and back-office outsourcing services.";
+const title = "Business & Technology Services | Net Bangla Limited";
+const description = "Explore Net Bangla Limited’s contact center, lead generation, SEO, digital marketing, back-office, IT, solar power, and safety and security services.";
 
 export const metadata: Metadata = {
   title,
@@ -33,8 +33,8 @@ export default function ServicesIndexPage() {
     <main id="services-page" className="cx-page">
       <PageHero
         titlePrefix="Business & technology"
-        titleHighlight="outsourcing services"
-        description="Work with Net Bangla Limited to support your customers, grow your pipeline, and run day-to-day operations across Bangladesh and international markets."
+        titleHighlight="services"
+        description="Work with Net Bangla Limited to support your customers, run day-to-day operations, and build the IT, solar, and security infrastructure behind them, across Bangladesh and international markets."
         breadcrumbs={[{ label: "Services" }]}
         primaryCta={{ label: "Explore services", href: "#service-directory" }}
         secondaryCta={{ label: "Discuss your requirements", href: enquiryHref }}

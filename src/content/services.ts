@@ -1,3 +1,5 @@
+import { engineeringDivisions } from "./engineering-divisions";
+
 export type VizType = 'waves' | 'funnel' | 'growth' | 'orbits' | 'grid';
 
 export interface ServiceSubItem {
@@ -698,6 +700,7 @@ export const divisionsData: ServiceDivisionFull[] = [
       },
     ],
   },
+  ...engineeringDivisions,
 ];
 
 // Helper to look up any division

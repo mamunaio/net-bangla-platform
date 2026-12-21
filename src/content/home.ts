@@ -97,8 +97,8 @@ export const homeContent = {
       title: "Telecom & Network Solutions",
       description: "Reliable technology and infrastructure support for businesses and telecom operators.",
       icon: "telecom",
-      href: "/sales-enquiry",
-      linkLabel: "Discuss your requirements",
+      href: "/services/it-enabled-services",
+      linkLabel: "Explore IT enabled services",
     },
     {
       title: "Cyber Security",
@@ -132,8 +132,8 @@ export const homeContent = {
       title: "Power & Renewable Energy",
       description: "Clean energy and sustainable power solutions for organizations and communities.",
       icon: "energy",
-      href: "/sales-enquiry",
-      linkLabel: "Discuss your requirements",
+      href: "/services/solar-power-solutions",
+      linkLabel: "Explore solar solutions",
     },
   ] satisfies ServiceArea[],
   about: {
@@ -156,13 +156,14 @@ export const homeContent = {
   },
   credentialsIntro: {
     eyebrow: "Licences & memberships",
-    title: "Registered, licensed and accountable",
+    title: "Registered, licensed and accredited",
   },
   /** Full-colour logos that read on a white background. */
   credentialLogos: {
     btrc: "/brand/btrc-logo.png",
     basis: "/brand/basis-logo.jpg",
     bacco: "/brand/bacco-logo.png",
+    bsrea: "/brand/bsrea-logo.png",
   } as Record<string, string>,
   band: {
     title: "Let’s discuss what your organization needs",
