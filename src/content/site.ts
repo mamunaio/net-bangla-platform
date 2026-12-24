@@ -81,10 +81,6 @@ export const siteConfig = {
       { label: "Technology Partners", href: "/technology-partners" },
       { label: "Contact", href: "/contact" },
     ] as NavItem[],
-    cta: {
-      label: "Business Profile",
-      href: "/documents/Business-Profile_Net-Bangla-Limited_2025_GENERAL.pdf",
-    },
   },
   hero: {
     eyebrow: "AI & Automation for the public and private sector",
@@ -164,7 +160,7 @@ export const siteConfig = {
         description: "Resilient infrastructure and structured service delivery.",
       },
     ] as AssuranceItem[],
-    workstations: "400+",
+    workstations: "50+",
     workstationsCaption: "workstations on a 24/7 enterprise floor in Aftabnagar, Dhaka.",
   },
   industries: {
@@ -380,8 +376,6 @@ export const siteConfig = {
       { label: "About", href: "/about" },
       { label: "Team", href: "/team" },
       { label: "Contact", href: "/contact" },
-      { label: "Company Business Profile", href: "/company-business-profile" },
-      { label: "Business profile (PDF)", href: "/documents/Business-Profile_Net-Bangla-Limited_2025_GENERAL.pdf" },
       { label: "Industry memberships", href: "/about#about-memberships" },
       { label: "Privacy Policy", href: "/privacy-policy" },
       { label: "Data Security", href: "/data-security" },
@@ -394,41 +388,42 @@ export const siteConfig = {
           "Level # 02&03, House # 07, Road # 11, Block # L, Sector # 03, Aftabnagar, Dhaka-1212",
       },
     ] as LocationItem[],
+    // The client has still to confirm these addresses. An icon without one is not a link.
     socials: [
       {
         platform: "facebook",
         label: "Facebook",
-        href: "https://facebook.com/netbanglaltd",
+        href: "",
         color: "#1877F2",
       },
       {
         platform: "twitter",
         label: "Twitter",
-        href: "https://twitter.com/netbanglaltd",
+        href: "",
         color: "#1DA1F2",
       },
       {
         platform: "instagram",
         label: "Instagram",
-        href: "https://instagram.com/netbanglaltd",
+        href: "",
         color: "#E4405F",
       },
       {
         platform: "linkedin",
         label: "LinkedIn",
-        href: "https://linkedin.com/company/net-bangla-ltd",
+        href: "",
         color: "#0A66C2",
       },
       {
         platform: "pinterest",
         label: "Pinterest",
-        href: "https://pinterest.com/netbanglaltd",
+        href: "",
         color: "#E60023",
       },
       {
         platform: "behance",
         label: "Behance",
-        href: "https://behance.net/netbanglaltd",
+        href: "",
         color: "#053EFF",
       },
     ] as SocialLink[],

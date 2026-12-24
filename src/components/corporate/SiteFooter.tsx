@@ -9,7 +9,6 @@ const company = [
   { label: "Our Success", href: "/success-stories" },
   { label: "Technology Partners", href: "/technology-partners" },
   { label: "Certifications", href: "/our-certification" },
-  { label: "Company Business Profile", href: "/company-business-profile" },
   { label: "FAQ", href: "/faq" },
   { label: "Contact", href: "/contact" },
 ];
@@ -31,10 +30,12 @@ export function SiteFooter() {
           <img src="/brand/net-bangla-logo-white.svg" alt="Net Bangla Limited" width={669} height={235} />
           <p>{siteConfig.description}</p>
           <div className="cx-footer-social">
-            {socials.map((social) => (
+            {socials.map((social) => social.href ? (
               <a key={social.platform} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={`Net Bangla on ${social.label}`} title={social.label}>
                 <SocialIcon platform={social.platform} />
               </a>
+            ) : (
+              <span key={social.platform}><SocialIcon platform={social.platform} /></span>
             ))}
           </div>
         </div>

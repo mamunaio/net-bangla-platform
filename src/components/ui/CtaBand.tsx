@@ -15,7 +15,7 @@ export function CtaBand({
   title = "Ready to elevate your operations?",
   description = "Schedule an exploratory call with our team in Dhaka. We provide tailored team structures and transparent delivery SLAs.",
   primaryCta = { label: "Schedule a meeting with us", href: "/contact" },
-  secondaryCta = { label: "Download business profile", href: "/business-profile" },
+  secondaryCta,
 }: CtaBandProps) {
   return (
     <section className="cx-band cx-band-spaced">
@@ -27,7 +27,7 @@ export function CtaBand({
           </div>
           <div className="cx-band-actions">
             <Button href={primaryCta.href} className="cx-btn-light">{primaryCta.label}</Button>
-            <Button variant="ghost" href={secondaryCta.href} className="cx-btn-ghost-light">{secondaryCta.label}</Button>
+            {secondaryCta && <Button variant="ghost" href={secondaryCta.href} className="cx-btn-ghost-light">{secondaryCta.label}</Button>}
           </div>
         </div>
       </div>

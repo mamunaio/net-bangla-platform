@@ -323,7 +323,6 @@ export default async function DivisionPage({ params }: PageProps) {
               </div>
               <div className="cx-band-actions">
                 <Link href="/about#about-enquiry" className="cx-btn cx-btn-light">Request a proposal</Link>
-                <a href={siteConfig.header.cta.href} className="cx-btn cx-btn-ghost-light">Download business profile</a>
                 <a href={phoneHref} className="cx-btn cx-btn-ghost-light">Call {siteConfig.phone}</a>
               </div>
             </div>

@@ -5,7 +5,7 @@ export const legalPagesContent = {
     items: [
       {
         question: "Where are your delivery centers and operations located?",
-        answer: "Our primary 24/7 enterprise delivery floor with 400+ workstations is located in Aftabnagar, Dhaka, Bangladesh.",
+        answer: "Our primary 24/7 enterprise delivery floor with 50+ workstations is located in Aftabnagar, Dhaka, Bangladesh.",
       },
       {
         question: "How quickly can a dedicated team be onboarded?",

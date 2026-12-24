@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, Bot, ChevronDown, FileText, Mail, Menu, Phone, X } from "lucide-react";
+import { ArrowRight, Bot, ChevronDown, Mail, Menu, Phone, X } from "lucide-react";
 import { aiSolutions } from "@/content/ai-solutions";
 import { siteConfig } from "@/content/site";
 import { divisionsData } from "@/content/services";
@@ -106,7 +106,6 @@ export function HeaderBar({ pathname = "" }: { pathname?: string }) {
             <a href={"tel:" + siteConfig.phone.replace(/\s/g, "")}><Phone aria-hidden="true" />{siteConfig.phone}</a>
             <a className="cx-topbar-hide-sm" href={"mailto:" + siteConfig.email}><Mail aria-hidden="true" />{siteConfig.email}</a>
           </div>
-          <a href={siteConfig.header.cta.href}><FileText aria-hidden="true" />Business profile</a>
         </div>
       </div>
 

@@ -65,7 +65,7 @@ function MemberCard({ member }: { member: TeamMember }) {
 }
 
 export default function TeamPage() {
-  const { hero, office, groups, members, cta } = teamContent;
+  const { hero, office, listTitle, members, cta } = teamContent;
 
   return (
     <main id="team-page" className="cx-page">
@@ -101,42 +101,25 @@ export default function TeamPage() {
         </div>
       </section>
 
-      {groups.map((group, index) => {
-        const groupMembers = members.filter((m) => m.group === group.id);
-        return (
-          <section
-            key={group.id}
-            id={group.id}
-            className={`cx-section${index % 2 === 0 ? "" : " cx-section-alt"}`}
-            aria-labelledby={`team-group-${group.id}`}
-          >
-            <div className="cx-wrap">
-              <div className="cx-head">
-                <div>
-                  <span className="cx-eyebrow">{group.eyebrow}</span>
-                  <h2 id={`team-group-${group.id}`} className="cx-title">
-                    {group.title} <em>{group.titleHighlight}</em>
-                  </h2>
-                  <p className="cx-lead">{group.description}</p>
-                </div>
-              </div>
-              <ul className="cx-cards cx-members">
-                {groupMembers.map((member) => (
-                  <li key={member.id}>
-                    <MemberCard member={member} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-        );
-      })}
+      <section id="team-members" className="cx-section" aria-labelledby="team-members-title">
+        <div className="cx-wrap">
+          <div className="cx-head">
+            <h2 id="team-members-title" className="cx-title">{listTitle}</h2>
+          </div>
+          <ul className="cx-cards cx-members">
+            {members.map((member) => (
+              <li key={member.id}>
+                <MemberCard member={member} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <CtaBand
         title={cta.title}
         description={cta.description}
         primaryCta={cta.primaryCta}
-        secondaryCta={cta.secondaryCta}
       />
     </main>
   );

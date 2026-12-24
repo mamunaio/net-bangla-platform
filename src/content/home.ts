@@ -169,7 +169,6 @@ export const homeContent = {
     title: "Let’s discuss what your organization needs",
     text: "Tell us about your goals and our team will recommend the right combination of services.",
     primary: { label: "Request a meeting", href: "#contact" },
-    secondary: { label: "Download business profile", href: "/documents/Business-Profile_Net-Bangla-Limited_2025_GENERAL.pdf" },
   },
   contact: {
     eyebrow: "Contact us",

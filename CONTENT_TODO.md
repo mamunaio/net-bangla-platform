@@ -6,7 +6,7 @@ This document tracks all draft copy, placeholder references, and operational det
 
 ## 1. General & Organization Information
 - [ ] **Official Company Registration Numbers**: Add trade license number, VAT registration, and BTRC operator license registration number to `/about` and `/contact`.
-- [ ] **Real Operations Photography**: Replace placeholder slots in `ImageSlot` with high-resolution photography of the Aftabnagar 400+ seat facility, management team, and actual operations floor (using the specified blue duotone 30px rounded visual policy).
+- [ ] **Real Operations Photography**: Replace placeholder slots in `ImageSlot` with high-resolution photography of the Aftabnagar 50+ seat facility, management team, and actual operations floor (using the specified blue duotone 30px rounded visual policy).
 - [ ] **Executive Leadership Profiles**: Confirm board members, Managing Director, and executive team bios for `/about`.
 
 ---
@@ -59,7 +59,6 @@ The following 29 service pages were structured with comprehensive deliverables, 
 - [ ] **/ai-automation**: Confirm autonomous agent orchestrations, human-in-the-loop escalation guardrails, and enterprise LLM vendor privacy assurances.
 - [ ] **/success-stories**: Confirm Asia Telecom and Tabriz Trade Link approved quote wording and client representative titles.
 - [ ] **/technology-partners**: Confirm exact partner tier status for BACCO, infoBip, Serimag, BASIS, BTRC, Asia Telecom, Tabriz Trade Link.
-- [ ] **/business-profile**: Upload verified 2026 Net Bangla Ltd Business Profile PDF to replace placeholder link.
 - [ ] **/sales-enquiry**: Confirm target response SLA (e.g., "Response within 1 business day").
 
 ---

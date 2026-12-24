@@ -15,7 +15,7 @@ export const successStories: readonly SuccessStory[] = [
     role: "CEO and Co-founder, Essential Outsourcing, Catalonia, Spain",
     quote: "Net Bangla Limited is a more cost-effective way to support our business as a Partner than anything we’ve done before. We have been very pleased with their ethical approach of the team at Net Bangla Limited. Our business has made great progress in all aspects with Net Bangla Limited BPO and its Contact Center services",
     rating: 4,
-    image: "/reviews/marc-zaragoza.png",
+    image: "/reviews/marc-zaragoza.webp",
   },
   {
     name: "Dr. Duke Chowdhury",
@@ -30,12 +30,14 @@ export const successStories: readonly SuccessStory[] = [
     role: "Founder & CEO, Innovature BPO, Vietnam",
     quote: "As a fellow BPO leader, I highly value precision and reliability. Net Bangla Limited manages our Payroll and Accounting Services with exceptional accuracy. Their team ensures seamless compliance and operational efficiency in our financial processes. I highly recommend Net Bangla Limited as a trusted partner.",
     rating: 4,
+    image: "/reviews/thuy-doan.webp",
   },
   {
     name: "Mahfuz Chanchal",
     role: "CEO, On Track Link, Dhaka, Bangladesh",
     quote: "I trust BPO services is an essential tool for Business. Process Outsourcing has become a proven service in these days that you would expect from a professional organization. I am personally happy to recommend Net Bangla Limited as a BPO provider. I would like to appreciate and value the support from the BPO team. Very well done BPO team!",
     rating: 4.5,
+    image: "/reviews/mahfuz-chanchal.webp",
   },
   {
     name: "Shahid AHM Kamaruzzaman Textile Institute, Manda, Naogaon (under Bogura GE Office)",
@@ -43,12 +45,6 @@ export const successStories: readonly SuccessStory[] = [
     quote: "Net Bangla Limited delivered our complete Telecommunication System efficiently and professionally. The reliable solution significantly strengthened our institutional connectivity, and we highly recommend them.",
     rating: 5,
     logo: "/client-logos/shahid-kamaruzzaman-textile-institute.webp",
-  },
-  {
-    name: "Innovature BPO",
-    role: "Payroll and Accounting Services (F&A BPO Services)",
-    quote: "Net Bangla Limited provides our comprehensive F&A BPO and Payroll services with outstanding accuracy and efficiency. Their meticulous management ensures full compliance across all our financial operations, making them a highly reliable and cost-effective partner.",
-    rating: 4,
   },
   {
     name: "Shamsud Tabrij Shumon",
@@ -62,7 +58,7 @@ export const successStories: readonly SuccessStory[] = [
     role: "MD, Sterling BPO Solutions Pvt Ltd, Sri Lanka",
     quote: "We always look forward to work with Net Bangla LTD, as they serve our clients like their own. Client support and satisfaction are synonyms for Net Bangla BPO. Their contact center executives manage the process that no client call goes unattended. They have not just only helped us retain our existing customers, but also helped us win new clients.",
     rating: 5,
-    image: "/reviews/prasad-siriwardena.png",
+    image: "/reviews/prasad-siriwardena.webp",
   },
   {
     name: "MCA Campaign",
@@ -129,10 +125,11 @@ export const successStories: readonly SuccessStory[] = [
     logo: "/client-logos/nesco.webp",
   },
   {
-    name: "Dr. MA Wazed Miah Textile Engineering College",
+    name: "Rangpur Textile Engineering College",
     role: "Establish of Wireless Radio Link Internet, Campus Wi-Fi Network and Local Area Network",
     quote: "Net Bangla Limited established our Campus Wi-Fi, LAN System, and Wireless Radio Link Internet. This implementation modernized our institutional communication and connectivity. We commend Net Bangla Limited for delivering a seamless, reliable foundation.",
     rating: 5,
+    logo: "/client-logos/rangpur-textile-engineering-college.webp",
   },
   {
     name: "MIM Group of Industries",

@@ -1,12 +1,9 @@
-export type TeamGroup = "leadership" | "management" | "operations";
-
 export interface TeamMember {
   id: string;
   name: string;
   role: string;
   credentials?: string;
   department?: string;
-  group: TeamGroup;
   phones: string[];
   email: string;
   sharedEmail: string;
@@ -45,39 +42,14 @@ export const teamContent = {
     teamsId: "netbangla1",
     divisionNote: "Net Bangla Limited & Net Bangla Solar",
   },
-  groups: [
-    {
-      id: "leadership" as TeamGroup,
-      eyebrow: "Executive Board",
-      title: "Executive",
-      titleHighlight: "leadership.",
-      description:
-        "Guiding strategy, engineering standards, and global enterprise partnerships.",
-    },
-    {
-      id: "management" as TeamGroup,
-      eyebrow: "Technical & Operations Management",
-      title: "Management",
-      titleHighlight: "team.",
-      description:
-        "Leading technical execution, project delivery, and day-to-day operational excellence.",
-    },
-    {
-      id: "operations" as TeamGroup,
-      eyebrow: "Engineering & Coordination",
-      title: "Engineering &",
-      titleHighlight: "operations.",
-      description:
-        "Dedicated specialists managing engineering projects, client coordination, and office operations.",
-    },
-  ],
+  listTitle: "Our team",
+  /** In order of position; the page shows one list without groups. */
   members: [
     {
       id: "mamunur-rahman",
       name: "Engr. Md. Mamunur Rahman",
       role: "Chief Executive Officer (CEO)",
       credentials: "B.Sc. Engg. EEE (KUET), CIS (BUP)",
-      group: "leadership",
       phones: ["+88 01970 711 632", "+88 01730 711 632"],
       email: "mamun@netbanglaltd.com",
       sharedEmail: "solar@netbanglaltd.com",
@@ -92,7 +64,6 @@ export const teamContent = {
       name: "Engr. A B M Reza Islam",
       role: "Managing Director",
       credentials: "B.Sc.Engg.(EEE), MBA",
-      group: "leadership",
       phones: ["+88 01942 000 749"],
       email: "reza@netbanglaltd.com",
       sharedEmail: "solar@netbanglaltd.com",
@@ -106,7 +77,6 @@ export const teamContent = {
       name: "Engr. Kazi Fazlul Haque",
       role: "Executive Director & CFO",
       credentials: "B.Sc. Engg., MBA, CCNA",
-      group: "leadership",
       phones: ["+880 1550 155024"],
       email: "fazlul@netbanglaltd.com",
       sharedEmail: "solar@netbanglaltd.com",
@@ -120,7 +90,6 @@ export const teamContent = {
       id: "shamsud-tabrij",
       name: "Engr. Shamsud Tabrij",
       role: "Executive Director, Business Development",
-      group: "leadership",
       phones: ["+880 1742 807408"],
       email: "sumon@netbanglaltd.com",
       sharedEmail: "solar@netbanglaltd.com",
@@ -134,7 +103,6 @@ export const teamContent = {
       name: "Md. Abu Sama Kias",
       role: "CTO & DGM",
       credentials: "B.Sc. (CSE)",
-      group: "leadership",
       phones: ["+88 0131 985 5960", "+60 116 432 7651"],
       email: "a.sama@netbanglaltd.com",
       sharedEmail: "solar@netbanglaltd.com",
@@ -149,7 +117,6 @@ export const teamContent = {
       name: "Md. Ashik Mahmud",
       role: "GM (Technical)",
       credentials: "B.Sc. (CSE)",
-      group: "management",
       phones: ["+880 1711 054921"],
       email: "ashik@netbanglaltd.com",
       sharedEmail: "solar@netbanglaltd.com",
@@ -163,7 +130,6 @@ export const teamContent = {
       name: "Ahmed Martuja Shovho",
       role: "Assistant Manager, Admin & HR",
       credentials: "B.A.",
-      group: "management",
       phones: ["+88 01923 730 908"],
       email: "martuja@netbanglaltd.com",
       sharedEmail: "solar@netbanglaltd.com",
@@ -178,7 +144,6 @@ export const teamContent = {
       name: "Md. Jakir Hossain Jewel",
       role: "Senior Engineer",
       department: "Engineering Project & Management",
-      group: "operations",
       phones: ["+880 1911 898976"],
       email: "jakir@netbanglaltd.com",
       sharedEmail: "solar@netbanglaltd.com",
@@ -191,7 +156,6 @@ export const teamContent = {
       id: "shariaer-shourab",
       name: "Shariaer Shourab",
       role: "IT Executive",
-      group: "operations",
       phones: ["+88 01789 346 052"],
       email: "shourab@netbanglaltd.com",
       sharedEmail: "solar@netbanglaltd.com",
@@ -204,7 +168,6 @@ export const teamContent = {
       id: "homaun-kabir",
       name: "Md. Homaun Kabir",
       role: "Senior Executive",
-      group: "operations",
       phones: ["+88 01718 774 512", "+88 01960 888 926"],
       email: "kabir@netbanglaltd.com",
       sharedEmail: "solar@netbanglaltd.com",
@@ -217,7 +180,6 @@ export const teamContent = {
       id: "masum-billah",
       name: "Md. Masum Billah",
       role: "Office Executive",
-      group: "operations",
       phones: ["+880 1828 538358"],
       email: "masum@netbanglaltd.com",
       sharedEmail: "solar@netbanglaltd.com",
@@ -234,10 +196,6 @@ export const teamContent = {
     primaryCta: {
       label: "Start a conversation ↗",
       href: "/contact",
-    },
-    secondaryCta: {
-      label: "View business profile",
-      href: "/company-business-profile",
     },
   },
 };

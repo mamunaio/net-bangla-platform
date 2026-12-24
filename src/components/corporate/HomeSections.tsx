@@ -312,7 +312,6 @@ export function ActionBand() {
           </div>
           <div className="cx-band-actions">
             <Link href={band.primary.href} className="cx-btn cx-btn-light">{band.primary.label}</Link>
-            <a href={band.secondary.href} className="cx-btn cx-btn-ghost-light">{band.secondary.label}</a>
           </div>
         </div>
       </div>

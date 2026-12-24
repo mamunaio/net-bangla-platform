@@ -20,7 +20,6 @@ export const assistantPages = {
   "/about": "About us",
   "/team": "Our team",
   "/success-stories": "Our success",
-  "/company-business-profile": "Business profile",
   "/data-security": "Data security",
   "/sales-enquiry": "Sales enquiry",
   "/contact": "Contact us",
