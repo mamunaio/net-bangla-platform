@@ -60,19 +60,6 @@ export const teamContent = {
       avatarGradient: "linear-gradient(135deg, #2457c5, #2c4f99)",
     },
     {
-      id: "reza-islam",
-      name: "Engr. A B M Reza Islam",
-      role: "Managing Director",
-      credentials: "B.Sc.Engg.(EEE), MBA",
-      phones: ["+88 01942 000 749"],
-      email: "reza@netbanglaltd.com",
-      sharedEmail: "solar@netbanglaltd.com",
-      teamsId: "netbangla1",
-      initials: "RI",
-      accentColor: "#7fb2d9",
-      avatarGradient: "linear-gradient(135deg, #2457c5, #5e9ccb)",
-    },
-    {
       id: "kazi-fazlul-haque",
       name: "Engr. Kazi Fazlul Haque",
       role: "Executive Director & CFO",
@@ -94,6 +81,7 @@ export const teamContent = {
       email: "sumon@netbanglaltd.com",
       sharedEmail: "solar@netbanglaltd.com",
       teamsId: "netbangla1",
+      portrait: "/reviews/shamsud-tabrij-shumon.png",
       initials: "ST",
       accentColor: "#8ea7d1",
       avatarGradient: "linear-gradient(135deg, #2c4f99, #8ea7d1)",
@@ -117,7 +105,7 @@ export const teamContent = {
       name: "Md. Ashik Mahmud",
       role: "GM (Technical)",
       credentials: "B.Sc. (CSE)",
-      phones: ["+880 1711 054921"],
+      phones: [],
       email: "ashik@netbanglaltd.com",
       sharedEmail: "solar@netbanglaltd.com",
       teamsId: "netbangla1",
@@ -189,13 +177,4 @@ export const teamContent = {
       avatarGradient: "linear-gradient(135deg, #d99a5b, #2c4f99)",
     },
   ] as TeamMember[],
-  cta: {
-    title: "Work directly with our team.",
-    description:
-      "Reach out to our Dhaka headquarters to discuss BPO, technology, or solar engineering partnerships.",
-    primaryCta: {
-      label: "Start a conversation ↗",
-      href: "/contact",
-    },
-  },
 };

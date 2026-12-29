@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { siteConfig } from "@/content/site";
-import { SocialIcon } from "./BrandIcons";
+import { SocialIcon, WhatsAppIcon } from "./BrandIcons";
 import { divisionsData } from "@/content/services";
 
 const company = [
@@ -63,7 +63,7 @@ export function SiteFooter() {
               </li>
             ))}
             <li>
-              <a href={"tel:" + siteConfig.phone.replace(/\s/g, "")}>{siteConfig.phone}</a><br />
+              <a href={siteConfig.whatsapp} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${siteConfig.phone}`} className="cx-footer-wa"><WhatsAppIcon />{siteConfig.phone}</a><br />
               <a href={"mailto:" + siteConfig.email}>{siteConfig.email}</a>
             </li>
           </ul>

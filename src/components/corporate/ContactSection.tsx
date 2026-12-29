@@ -1,8 +1,9 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Mail, MapPin, Phone, Send } from "lucide-react";
+import { Mail, MapPin, Send } from "lucide-react";
 import { siteConfig } from "@/content/site";
+import { WhatsAppIcon } from "./BrandIcons";
 import { homeContent } from "@/content/home";
 
 const interests = [...homeContent.serviceAreas.map(({ title }) => title), "Other"];
@@ -81,7 +82,7 @@ export function ContactSection({
           <h2 id={titleId} className="cx-title">{contact.title}</h2>
           <p className="cx-lead">{contact.lead}</p>
           <ul className="cx-contact-list">
-            <li><Phone aria-hidden="true" /><div><strong>Phone</strong><a href={"tel:" + siteConfig.phone.replace(/\s/g, "")}>{siteConfig.phone}</a></div></li>
+            <li><WhatsAppIcon /><div><strong>Phone / WhatsApp</strong><a href={siteConfig.whatsapp} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${siteConfig.phone}`}>{siteConfig.phone}</a></div></li>
             <li><Mail aria-hidden="true" /><div><strong>Email</strong><a href={"mailto:" + siteConfig.email}>{siteConfig.email}</a></div></li>
             <li><MapPin aria-hidden="true" /><div><strong>Head office</strong><span>{office.address}</span></div></li>
           </ul>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 interface CountUpProps {
   end: number;
@@ -10,75 +10,60 @@ interface CountUpProps {
 }
 
 /**
- * Hydration-safe counter.
- * Renders the final target value in the server HTML for screen readers and no-JS.
- * When scrolled into view, smoothly counts up from 0 once.
+ * Shows the real figure at all times except for a short count when it first
+ * scrolls into view. The count starts halfway, so the figure is never 0.
  */
 export function CountUp({
   end,
   suffix = "",
-  duration = 1600,
+  duration = 1200,
   className = "",
 }: CountUpProps) {
-  const [displayValue, setDisplayValue] = useState<number>(end);
-  const [hasAnimated, setHasAnimated] = useState<boolean>(false);
+  const [value, setValue] = useState(end);
   const elementRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const el = elementRef.current;
-    if (!el) return;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    // Start with 0 once mounted in browser
-    setDisplayValue(0);
+    let frame = 0;
+    let finish: ReturnType<typeof setTimeout> | undefined;
 
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && !hasAnimated) {
-            setHasAnimated(true);
-            observer.unobserve(entry.target);
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
 
-            const startTime = performance.now();
-            let animationFrameId: number;
-
-            const animate = (currentTime: number) => {
-              const elapsed = currentTime - startTime;
-              const progress = Math.min(1, elapsed / duration);
-              // Ease-out cubic: 1 - (1 - k)^3
-              const eased = 1 - Math.pow(1 - progress, 3);
-              const currentVal = Math.round(end * eased);
-
-              setDisplayValue(currentVal);
-
-              if (progress < 1) {
-                animationFrameId = requestAnimationFrame(animate);
-              } else {
-                setDisplayValue(end);
-              }
-            };
-
-            animationFrameId = requestAnimationFrame(animate);
-
-            return () => {
-              cancelAnimationFrame(animationFrameId);
-            };
-          }
-        });
+        const from = Math.ceil(end / 2);
+        let start: number | undefined;
+        const step = (now: number) => {
+          // The first frame's own clock is the start, so progress is never negative.
+          start ??= now;
+          const progress = Math.min(1, (now - start) / duration);
+          setValue(Math.round(from + (end - from) * (1 - Math.pow(1 - progress, 3))));
+          if (progress < 1) frame = requestAnimationFrame(step);
+        };
+        frame = requestAnimationFrame(step);
+        // Frames stop in a background tab; the timer still leaves the real figure.
+        finish = setTimeout(() => {
+          cancelAnimationFrame(frame);
+          setValue(end);
+        }, duration + 200);
       },
-      { threshold: 0.2 }
+      { threshold: 0.2 },
     );
-
     observer.observe(el);
 
     return () => {
       observer.disconnect();
+      cancelAnimationFrame(frame);
+      clearTimeout(finish);
     };
-  }, [end, duration, hasAnimated]);
+  }, [end, duration]);
 
   return (
-    <b ref={elementRef} className={className} data-n={end} data-s={suffix}>
-      {String(displayValue).padStart(2, "0")}
-      {hasAnimated && displayValue === end ? suffix : !hasAnimated ? suffix : ""}
+    <b ref={elementRef} className={className}>
+      {String(value).padStart(2, "0")}{suffix}
     </b>
   );
 }

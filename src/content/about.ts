@@ -53,5 +53,10 @@ export const aboutContent = {
       title: "BACCO 2025 membership certificate",
       src: "/certificates/bacco-certificate-2025.jpg",
     },
+    {
+      id: "bsrea" as const,
+      title: "BSREA 2026 membership certificate",
+      src: "/certificates/bsrea-certificate-2026.jpg",
+    },
   ],
 };

@@ -160,9 +160,9 @@ export const successStories: readonly SuccessStory[] = [
     logo: "/client-logos/ministry-textiles-jute.webp",
   },
   {
-    name: "Bangabandhu Textile Engineering College (BTEC)",
+    name: "Tangail Textile Engineering College",
     role: "IT Infrastructure and WiFi",
-    quote: "The complete IT Infrastructure and seamless Wi-Fi Network Setup provided by Net Bangla Limited has created a modern, connected learning environment at BTEC. We commend their professional team for delivering a robust and highly reliable foundation.",
+    quote: "The complete IT Infrastructure and seamless Wi-Fi Network Setup provided by Net Bangla Limited has created a modern, connected learning environment at Tangail Textile Engineering College. We commend their professional team for delivering a robust and highly reliable foundation.",
     rating: 5,
   },
   {

@@ -120,7 +120,6 @@ export default async function DivisionPage({ params }: PageProps) {
   const isLeadGeneration = division.slug === "lead-generation";
   const [titlePrefix, titleHighlight] = splitTitle(division.title);
   const enquiryId = `${division.slug}-enquiry`;
-  const phoneHref = 'tel:' + siteConfig.phone.replace(/[^\d+]/g, "").replace(/^\+8800/, "+880");
 
   // Division Service JSON-LD Schema
   const jsonLd = {
@@ -306,7 +305,7 @@ export default async function DivisionPage({ params }: PageProps) {
               <p className="cx-lead">
                 Share your goals and the work you need help with so we can discuss a proposal.
               </p>
-              <Button href={phoneHref} variant="ghost" className="cx-mt">Call {siteConfig.phone}</Button>
+              <Button href={siteConfig.whatsapp} variant="ghost" className="cx-mt">WhatsApp {siteConfig.phone}</Button>
             </div>
             <div className="cx-form-card">
               <EnquiryForm email={siteConfig.email} />
@@ -323,7 +322,7 @@ export default async function DivisionPage({ params }: PageProps) {
               </div>
               <div className="cx-band-actions">
                 <Link href="/about#about-enquiry" className="cx-btn cx-btn-light">Request a proposal</Link>
-                <a href={phoneHref} className="cx-btn cx-btn-ghost-light">Call {siteConfig.phone}</a>
+                <a href={siteConfig.whatsapp} target="_blank" rel="noopener noreferrer" className="cx-btn cx-btn-ghost-light">WhatsApp {siteConfig.phone}</a>
               </div>
             </div>
           </div>

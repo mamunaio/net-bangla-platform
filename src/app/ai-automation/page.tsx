@@ -187,7 +187,7 @@ export default function AiAutomationPage() {
             <p className="cx-lead">Share the workflow, systems, and timeline you have in mind so we can discuss the scope and prepare a quotation.</p>
             <div className="cx-btn-row">
               <Button href="tel:+8801970711632" variant="white">Call us</Button>
-              <Button href="https://wa.me/8801970711632" variant="ghost">WhatsApp</Button>
+              <Button href={siteConfig.whatsapp} variant="ghost">WhatsApp</Button>
             </div>
           </div>
           <div className="cx-form-card">

@@ -5,7 +5,7 @@ export function mailConfigured() {
   return Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASSWORD);
 }
 
-type Mail = { to: string; subject: string; text: string; automatic?: boolean };
+type Mail = { to: string | readonly string[]; subject: string; text: string; automatic?: boolean };
 
 export async function sendMail({ to, subject, text, automatic }: Mail) {
   const port = Number(process.env.SMTP_PORT) || 465;
@@ -23,8 +23,8 @@ export async function sendMail({ to, subject, text, automatic }: Mail) {
   await transport.sendMail({
     from: { name: siteConfig.name, address: process.env.MAIL_FROM || process.env.SMTP_USER! },
     replyTo: siteConfig.email,
-    // An address object, so a crafted value cannot add more recipients.
-    to: { name: "", address: to },
+    // Address objects, so a crafted value cannot add more recipients.
+    to: (typeof to === "string" ? [to] : to).map((address) => ({ name: "", address })),
     subject: subject.replace(/[\r\n]+/g, " "),
     text,
     headers: automatic ? { "Auto-Submitted": "auto-replied", "X-Auto-Response-Suppress": "All" } : undefined,

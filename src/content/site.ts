@@ -67,6 +67,10 @@ export const siteConfig = {
   domain: "netbanglaltd.com",
   email: "info@netbanglaltd.com",
   phone: "+88 01970 711632",
+  /** Opens a WhatsApp chat with the number above. */
+  whatsapp: "https://wa.me/8801970711632",
+  /** Mailboxes that receive an alert for every website enquiry. */
+  leadAlertEmails: ["info@netbanglaltd.com", "mamun@netbanglaltd.com"],
   tagline: "Empowering Businesses With Technology, Innovation & Infrastructure",
   description:
     "Net Bangla Limited is a diversified technology and infrastructure solutions company delivering innovative services across IT, Telecom, BPO, AI & Automation, Cyber Security, Power and Renewable Energy.",

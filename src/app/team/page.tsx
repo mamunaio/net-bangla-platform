@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Mail, MapPin, MessageSquare, Phone } from "lucide-react";
-import { CtaBand } from "@/components/ui/CtaBand";
+import { WhatsAppIcon } from "@/components/corporate/BrandIcons";
 import { HeroPhoto } from "@/components/ui/HeroPhoto";
 import { PageHero } from "@/components/ui/PageHero";
+import { siteConfig } from "@/content/site";
 import { teamContent, type TeamMember } from "@/content/team";
 
 export const metadata: Metadata = {
@@ -29,6 +30,9 @@ function formatTelHref(phone: string): string {
   return `tel:${phone.replace(/[^\d+]/g, "")}`;
 }
 
+/** The company number opens WhatsApp, as it does on the rest of the site. */
+const companyTel = formatTelHref(siteConfig.phone);
+
 function MemberCard({ member }: { member: TeamMember }) {
   return (
     <article className="cx-member">
@@ -49,7 +53,12 @@ function MemberCard({ member }: { member: TeamMember }) {
       </div>
 
       <div className="cx-member-contact">
-        {member.phones.map((phone) => (
+        {member.phones.map((phone) => formatTelHref(phone) === companyTel ? (
+          <a key={phone} href={siteConfig.whatsapp} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${phone}`}>
+            <WhatsAppIcon />
+            <span>{phone}</span>
+          </a>
+        ) : (
           <a key={phone} href={formatTelHref(phone)}>
             <Phone aria-hidden="true" />
             <span>{phone}</span>
@@ -65,7 +74,7 @@ function MemberCard({ member }: { member: TeamMember }) {
 }
 
 export default function TeamPage() {
-  const { hero, office, listTitle, members, cta } = teamContent;
+  const { hero, office, listTitle, members } = teamContent;
 
   return (
     <main id="team-page" className="cx-page">
@@ -115,12 +124,6 @@ export default function TeamPage() {
           </ul>
         </div>
       </section>
-
-      <CtaBand
-        title={cta.title}
-        description={cta.description}
-        primaryCta={cta.primaryCta}
-      />
     </main>
   );
 }

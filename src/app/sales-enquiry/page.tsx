@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
 
 import { EnquiryForm } from "@/app/about/enquiry-form";
+import { WhatsAppIcon } from "@/components/corporate/BrandIcons";
 import { Button } from "@/components/ui/Button";
 import { HeroPhoto } from "@/components/ui/HeroPhoto";
 import { PageHero } from "@/components/ui/PageHero";
@@ -43,7 +44,7 @@ export default function SalesEnquiryPage() {
                   <li key={name}><MapPin aria-hidden="true" /><div><strong>{name}</strong><span>{address}</span></div></li>
                 ))}
                 <li><Mail aria-hidden="true" /><div><strong>Email</strong><a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></div></li>
-                <li><Phone aria-hidden="true" /><div><strong>Phone</strong><a href="tel:+8801970711632">{siteConfig.phone}</a></div></li>
+                <li><WhatsAppIcon /><div><strong>Phone / WhatsApp</strong><a href={siteConfig.whatsapp} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${siteConfig.phone}`}>{siteConfig.phone}</a></div></li>
               </ul>
             </div>
             <Button href="/services" variant="ghost" className="cx-mt">Explore services</Button>

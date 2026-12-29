@@ -3,10 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, Bot, ChevronDown, Mail, Menu, Phone, X } from "lucide-react";
+import { ArrowRight, Bot, ChevronDown, Mail, Menu, X } from "lucide-react";
 import { aiSolutions } from "@/content/ai-solutions";
 import { siteConfig } from "@/content/site";
 import { divisionsData } from "@/content/services";
+import { WhatsAppIcon } from "./BrandIcons";
 import { divisionIcon } from "./divisionIcons";
 
 const nav: { label: string; href: string; dropdown?: boolean }[] = [
@@ -103,7 +104,7 @@ export function HeaderBar({ pathname = "" }: { pathname?: string }) {
       <div className="cx-topbar">
         <div className="cx-wrap">
           <div className="cx-topbar-links">
-            <a href={"tel:" + siteConfig.phone.replace(/\s/g, "")}><Phone aria-hidden="true" />{siteConfig.phone}</a>
+            <a href={siteConfig.whatsapp} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${siteConfig.phone}`}><WhatsAppIcon />{siteConfig.phone}</a>
             <a className="cx-topbar-hide-sm" href={"mailto:" + siteConfig.email}><Mail aria-hidden="true" />{siteConfig.email}</a>
           </div>
         </div>

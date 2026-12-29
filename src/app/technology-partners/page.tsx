@@ -65,7 +65,7 @@ export default function TechnologyPartnersPage() {
             <span className="cx-eyebrow">Work with us</span>
             <h2 id="partner-enquiry-heading" className="cx-title">Discuss <em>your requirements.</em></h2>
             <p className="cx-lead">Tell us about your project and where you need technology or outsourcing support. Include your availability if you would like to arrange a meeting.</p>
-            <Button href="tel:+8801970711632" variant="ghost" className="cx-mt">Call {siteConfig.phone}</Button>
+            <Button href={siteConfig.whatsapp} variant="ghost" className="cx-mt">WhatsApp {siteConfig.phone}</Button>
           </div>
           <div className="cx-form-card">
             <EnquiryForm email={siteConfig.email} />

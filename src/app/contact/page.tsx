@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
 
 import { EnquiryForm } from "@/app/about/enquiry-form";
+import { WhatsAppIcon } from "@/components/corporate/BrandIcons";
 import { Button } from "@/components/ui/Button";
 import { HeroPhoto } from "@/components/ui/HeroPhoto";
 import { PageHero } from "@/components/ui/PageHero";
@@ -42,7 +43,7 @@ export default function ContactPage() {
               <h2>Get in touch</h2>
               <p>Tell us about your objectives, or ask to arrange a short meeting with our team.</p>
               <a href={`mailto:${siteConfig.email}`}><Mail aria-hidden="true" />{siteConfig.email}</a>
-              <a href={phoneHref}><Phone aria-hidden="true" />{siteConfig.phone}</a>
+              <a href={siteConfig.whatsapp} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${siteConfig.phone}`}><WhatsAppIcon />{siteConfig.phone}</a>
             </div>
           </>
         }
@@ -82,7 +83,10 @@ export default function ContactPage() {
             <span className="cx-eyebrow">Enquiry</span>
             <h2 id="contact-enquiry-title" className="cx-title">Send us a message.</h2>
             <p className="cx-lead">Choose the service you’re interested in and tell us how we can help. If you’d like a meeting, let us know when you’re available.</p>
-            <Button href={phoneHref} variant="ghost" className="cx-mt">Call us</Button>
+            <div className="cx-btn-row">
+              <Button href={siteConfig.whatsapp} variant="white">WhatsApp</Button>
+              <Button href={phoneHref} variant="ghost">Call us</Button>
+            </div>
           </div>
           <div className="cx-form-card">
             <EnquiryForm email={siteConfig.email} serviceInterest="contact" />

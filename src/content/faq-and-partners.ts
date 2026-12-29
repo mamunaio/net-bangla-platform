@@ -26,6 +26,9 @@ export const partners = [
   { name: "Huachuang Guojing", image: "huachuang-guojing.webp" },
   { name: "Wincle Energy", image: "wincle-energy.webp" },
   { name: "ZJHT", image: "zjht.webp" },
+  { name: "Risen Energy", image: "risen.webp" },
+  { name: "Group-IB", image: "group-ib.webp" },
+  { name: "Sinovatio", image: "sinovatio.webp" },
 ];
 
 export const associations = [

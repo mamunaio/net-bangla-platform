@@ -8,7 +8,7 @@ import { siteConfig } from "@/content/site";
 
 const path = "/our-certification";
 const title = "Our Certifications | Net Bangla Ltd";
-const description = "View Net Bangla Limited’s BTRC call center and BPO registration and its published BASIS and BACCO membership certificates.";
+const description = "View Net Bangla Limited’s BTRC call center and BPO registration and its published BASIS, BACCO and BSREA membership certificates.";
 
 export const metadata: Metadata = {
   title,

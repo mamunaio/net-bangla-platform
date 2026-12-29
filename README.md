@@ -68,7 +68,7 @@ Everything here stays off until its settings exist on the server. Restart the ap
 | AI_MODEL | Optional OpenRouter model id. Default: anthropic/claude-opus-5.5. The model must support structured_outputs and reasoning. |
 | SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD | Outgoing mail. Port 465 (default) uses TLS from the start; 587 upgrades to TLS. |
 | MAIL_FROM | Optional. Default: SMTP_USER. |
-| LEAD_NOTIFY_EMAIL | Optional. Address for new-lead alerts. Default: the company email. |
+| LEAD_NOTIFY_EMAIL | Optional. Addresses for new-lead alerts, separated by commas. Default: leadAlertEmails in src/content/site.ts. |
 
 - Open /admin/assistant to check the setup, turn the chat on or off, choose automatic, draft or no replies, and add facts for the AI.
 - Automatic emails go out only for new enquiries. Replies that customers send arrive in the company mailbox and are not read by the app.

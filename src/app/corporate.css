@@ -1270,6 +1270,18 @@ footer.cx-footer {
   color: inherit;
 }
 
+.cx-footer .cx-footer-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cx-footer-wa svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
 .cx-footer a:hover {
   color: var(--cx-white);
 }

@@ -91,19 +91,33 @@ async function autoReply(directory: string, lead: Enquiry, reply: string | undef
   await updateEnquiry(directory, lead.id, (current) => ({ ...current, emails: [...(current.emails ?? []), email("AI", body, status)] }));
 }
 
-async function notifyStaff(lead: Enquiry, insight: LeadInsight | undefined) {
-  if (!mailConfigured() || !allow("notify", 200, day)) return;
+/** LEAD_NOTIFY_EMAIL can replace the addresses in site.ts; separate several with commas. */
+function alertAddresses() {
+  const custom = (process.env.LEAD_NOTIFY_EMAIL ?? "").split(",").map((address) => address.trim()).filter(Boolean);
+  return custom.length ? custom : siteConfig.leadAlertEmails;
+}
+
+type AlertLead = Pick<Enquiry, "name" | "email" | "subject" | "message" | "source"> & { id?: string };
+
+/** Emails the team about a new enquiry. Returns false when no email was sent. */
+export async function notifyStaff(lead: AlertLead, insight?: LeadInsight) {
+  if (!mailConfigured()) {
+    console.error("[mail] No enquiry alert was sent: SMTP_HOST, SMTP_USER and SMTP_PASSWORD are not all set.");
+    return false;
+  }
+  if (!allow("notify", 200, day)) return false;
   await sendMail({
-    to: process.env.LEAD_NOTIFY_EMAIL || siteConfig.email,
+    to: alertAddresses(),
     subject: `${insight?.priority === "High" ? "[High priority] " : ""}New lead: ${lead.subject}`.slice(0, 180),
     automatic: true,
     text: [
       insight && `${insight.summary}\n\nCategory: ${insight.category}\nPriority: ${insight.priority}\nSuggested next step: ${insight.nextStep}`,
       `Name: ${lead.name}\nEmail: ${lead.email}\nSource: ${sources[lead.source]}`,
       lead.message,
-      `Open in the dashboard: https://${siteConfig.domain}/admin/enquiries/${lead.id}`,
+      lead.id && `Open in the dashboard: https://${siteConfig.domain}/admin/enquiries/${lead.id}`,
     ].filter(Boolean).join("\n\n"),
   });
+  return true;
 }
 
 /** Runs after the visitor's request has been answered, so it never throws. */

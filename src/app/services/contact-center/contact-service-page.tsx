@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Check, Mail, Phone, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, Check, Mail, type LucideIcon } from "lucide-react";
 import { EnquiryForm } from "@/app/about/enquiry-form";
+import { WhatsAppIcon } from "@/components/corporate/BrandIcons";
 import { ClientLogos } from "@/components/corporate/HomeSections";
 import { FaqAccordion, type FaqItem } from "@/components/ui/FaqAccordion";
 import { PageHero } from "@/components/ui/PageHero";
@@ -63,7 +64,6 @@ export function ContactServicePage({ content, children }: { content: ContactServ
   const parentDivision = content.parentDivision ?? { label: "Contact Center", href: "/services/contact-center" };
   const overviewId = `${sectionPrefix}-capabilities`;
   const enquiryId = `${sectionPrefix}-enquiry`;
-  const phoneHref = "tel:" + siteConfig.phone.replace(/[^\d+]/g, "").replace(/^\+8800/, "+880");
 
   return (
     <main className="cx-page" id={pageId}>
@@ -159,7 +159,7 @@ export function ContactServicePage({ content, children }: { content: ContactServ
             <h2 id={`${enquiryId}-heading`} className="cx-title">Get your <em>{enquiryTitle}.</em></h2>
             <p className="cx-lead">{enquiryDescription}</p>
             <ul className="cx-contact-list">
-              <li><Phone aria-hidden="true" /><div><strong>Phone</strong><a href={phoneHref}>Call {siteConfig.phone}</a></div></li>
+              <li><WhatsAppIcon /><div><strong>Phone / WhatsApp</strong><a href={siteConfig.whatsapp} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${siteConfig.phone}`}>{siteConfig.phone}</a></div></li>
               <li><Mail aria-hidden="true" /><div><strong>Email</strong><a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></div></li>
             </ul>
           </div>

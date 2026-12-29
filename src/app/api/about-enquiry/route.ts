@@ -1,6 +1,7 @@
 import { after } from "next/server";
 import { siteConfig } from "@/content/site";
-import { handleNewLead } from "@/lib/ai/autopilot";
+import { handleNewLead, notifyStaff } from "@/lib/ai/autopilot";
+import { logAiError } from "@/lib/ai/client";
 import { allow, clientKey, minutes } from "@/lib/rate-limit";
 import { enquiryDirectory, recordEnquiry, sources } from "@/lib/enquiries";
 
@@ -41,6 +42,13 @@ export async function POST(request: Request) {
       after(() => handleNewLead(directory, id));
     } catch {
       return new Response(null, { status: 503 });
+    }
+  } else {
+    // Without lead storage the alert email is the only record, so it is sent before answering.
+    try {
+      if (await notifyStaff({ source, name, email, subject, message })) return new Response(null, { status: 204 });
+    } catch (error) {
+      logAiError("enquiry-alert", error);
     }
   }
 

@@ -1,4 +1,4 @@
-/** Clients named in the company profile, with logos in /public/client-logos. */
+/** Clients named by the company, with logos in /public/client-logos. */
 export const clients = [
   { name: "Bangladesh Army", image: "bangladesh-army.webp", width: 193, height: 171 },
   { name: "Military Engineer Services", image: "military-engineer-services.webp", width: 180, height: 181 },
@@ -14,4 +14,10 @@ export const clients = [
   { name: "MIM Group of Industries", image: "mim-group.webp", width: 299, height: 132 },
   { name: "Ispahani Islamia Eye Institute and Hospital", image: "ispahani-islamia-eye-hospital.webp", width: 305, height: 49 },
   { name: "Christian Memorial Hospital, Brahmanbaria", image: "christian-memorial-hospital.webp", width: 140, height: 186 },
+  { name: "Asia Telecom Holdings", image: "asia-telecom-holdings.webp", width: 228, height: 61 },
+  { name: "Innovature BPO", image: "innovature-bpo.webp", width: 228, height: 102 },
+  { name: "Sterling BPO", image: "sterling-bpo.webp", width: 228, height: 117 },
+  { name: "SolarIT", image: "solarit.webp", width: 228, height: 91 },
+  { name: "Essentiel Outsourcing", image: "essentiel-outsourcing.webp", width: 228, height: 126 },
+  { name: "UpsoarBPO", image: "upsoarbpo.webp", width: 228, height: 43 },
 ];

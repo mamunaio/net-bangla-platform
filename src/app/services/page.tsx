@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check, Mail, Phone } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Mail } from "lucide-react";
+import { WhatsAppIcon } from "@/components/corporate/BrandIcons";
 import { ClientLogos } from "@/components/corporate/HomeSections";
 import { divisionIcon } from "@/components/corporate/divisionIcons";
 import { Stats } from "@/components/home/Stats";
@@ -27,7 +28,6 @@ export const metadata: Metadata = {
 
 export default function ServicesIndexPage() {
   const { email, phone } = siteConfig;
-  const phoneHref = `tel:${phone.replace(/[^\d+]/g, "").replace(/^\+8800/, "+880")}`;
 
   return (
     <main id="services-page" className="cx-page">
@@ -127,7 +127,7 @@ export default function ServicesIndexPage() {
               <p>Share your goals and requirements so we can put together a proposal.</p>
               <div className="cx-band-contacts">
                 <a href={`mailto:${email}`}><Mail aria-hidden="true" />{email}</a>
-                <a href={phoneHref}><Phone aria-hidden="true" />{phone}</a>
+                <a href={siteConfig.whatsapp} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${phone}`}><WhatsAppIcon />{phone}</a>
               </div>
             </div>
             <div className="cx-band-actions">

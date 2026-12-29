@@ -17,7 +17,6 @@ export const metadata: Metadata = {
 };
 
 export default function DataSecurityPage() {
-  const phoneHref = `tel:${siteConfig.phone.replace(/[^\d+]/g, "").replace(/^\+8800/, "+880")}`;
 
   return (
     <main id="data-security-page" className="cx-page">
@@ -56,7 +55,7 @@ export default function DataSecurityPage() {
                 <p>Contact us to raise a concern or ask about security requirements for your project. Include a short description and a way for our team to reach you.</p>
                 <address className="cx-legal-address">
                   <a href={`mailto:${siteConfig.email}?subject=Security%20concern`}>{siteConfig.email}</a>
-                  <a href={phoneHref}>{siteConfig.phone}</a>
+                  <a href={siteConfig.whatsapp} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${siteConfig.phone}`}>{siteConfig.phone}</a>
                 </address>
                 <a href="/privacy-policy" className="cx-service-link">Read our Privacy Policy</a>
               </section>

@@ -81,7 +81,7 @@ export default function SuccessStoriesPage() {
             <span className="cx-eyebrow">Get started</span>
             <h2 id="story-enquiry-title" className="cx-title">Discuss <em>your project.</em></h2>
             <p className="cx-lead">Tell us what you want to improve and what support your team needs.</p>
-            <Button href="tel:+8801970711632" variant="ghost" className="cx-mt">Call {siteConfig.phone}</Button>
+            <Button href={siteConfig.whatsapp} variant="ghost" className="cx-mt">WhatsApp {siteConfig.phone}</Button>
           </div>
           <div className="cx-form-card">
             <EnquiryForm email={siteConfig.email} />

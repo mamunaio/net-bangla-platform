@@ -16,7 +16,6 @@ export const metadata: Metadata = {
 };
 
 export default function PrivacyPolicyPage() {
-  const phoneHref = `tel:${siteConfig.phone.replace(/[^\d+]/g, "").replace(/^\+8800/, "+880")}`;
 
   return (
     <main id="privacy-policy-page" className="cx-page">
@@ -60,7 +59,7 @@ export default function PrivacyPolicyPage() {
                 <p>For questions about this policy or to make a request about your personal data, contact Net Bangla Limited.</p>
                 <address className="cx-legal-address">
                   <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
-                  <a href={phoneHref}>{siteConfig.phone}</a>
+                  <a href={siteConfig.whatsapp} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${siteConfig.phone}`}>{siteConfig.phone}</a>
                   <span>{siteConfig.footer.locations[0].address}, Bangladesh</span>
                 </address>
               </section>
