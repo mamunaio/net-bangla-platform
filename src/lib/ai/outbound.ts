@@ -15,8 +15,11 @@ export function safeToSend(text: string) {
   return (text.match(/\+?\d[\d\s().-]{7,}\d/g) ?? []).every((number) => digits(number).endsWith(ownPhone));
 }
 
+/** The name of a chat lead who did not give one. */
+export const unnamedVisitor = "Website visitor";
+
 export function fallbackReply(name: string) {
-  const greeting = /^[\p{L}\p{M}' -]{1,60}$/u.test(name) ? `Dear ${name},` : "Hello,";
+  const greeting = name !== unnamedVisitor && /^[\p{L}\p{M}' -]{1,60}$/u.test(name) ? `Dear ${name},` : "Hello,";
   return `${greeting}
 
 Thank you for contacting Net Bangla Limited. We have received your enquiry and our team will review it and get back to you.

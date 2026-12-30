@@ -76,3 +76,4 @@ Everything here stays off until its settings exist on the server. Restart the ap
 - Limits (five automatic emails per address per day, 150 in total, chat messages per visitor) are in src/lib/ai/autopilot.ts and src/app/api/assistant/route.ts. The total and per-visitor counts are in memory and restart with the app.
 - An automatic reply or alert that the mail server does not take is tried again after 5 seconds, 30 seconds and 2 minutes, unless the server refused it for good. Until it goes out, the reply shows "Not delivered" in the dashboard.
 - When the AI marks an enquiry as spam, the customer gets no automatic reply and the team gets an alert marked "Possible spam" (50 a day at most).
+- When the AI cannot answer in the chat, the visitor is asked for an email address. Once one is typed, the conversation is saved as a lead and the team is alerted as usual.

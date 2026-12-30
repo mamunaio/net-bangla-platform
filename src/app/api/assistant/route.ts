@@ -1,8 +1,10 @@
 import { after } from "next/server";
 import { siteConfig } from "@/content/site";
 import { handleNewLead } from "@/lib/ai/autopilot";
+import { chatFallback, typedEmail } from "@/lib/ai/chat-fallback";
 import { aiConfigured, askModel, logAiError, objectSchema } from "@/lib/ai/client";
 import { assistantPages, type AssistantPage } from "@/lib/ai/knowledge";
+import { unnamedVisitor } from "@/lib/ai/outbound";
 import { readAssistantSettings } from "@/lib/ai/settings";
 import { type ChatTurn, enquiryDirectory, recordEnquiry } from "@/lib/enquiries";
 import { allow, clientKey, day, minutes } from "@/lib/rate-limit";
@@ -48,8 +50,12 @@ function readTurns(value: unknown): ChatTurn[] | null {
   return turns[0].role === "user" && turns[turns.length - 1].role === "user" ? turns : null;
 }
 
+type Lead = { email: string; name: string; subject: string; message: string };
+
+const visitorMessage = (turns: ChatTurn[]) => turns.filter((turn) => turn.role === "user").map((turn) => turn.text).join("\n").slice(0, 4000);
+
 /** The address must be one the visitor typed, not one the model produced. */
-function readLead(value: unknown, turns: ChatTurn[]) {
+function readLead(value: unknown, turns: ChatTurn[]): Lead | null {
   if (!value || typeof value !== "object") return null;
   const fields = value as Record<string, unknown>;
   const text = (key: string, limit: number) => (typeof fields[key] === "string" ? fields[key].trim().slice(0, limit) : "");
@@ -58,10 +64,40 @@ function readLead(value: unknown, turns: ChatTurn[]) {
   if (!emailPattern.test(email) || !typed) return null;
   return {
     email,
-    name: text("name", 120) || "Website visitor",
+    name: text("name", 120) || unnamedVisitor,
     subject: text("subject", 160) || "Chat enquiry",
-    message: text("details", 4000) || turns.filter((turn) => turn.role === "user").map((turn) => turn.text).join("\n").slice(0, 4000),
+    message: text("details", 4000) || visitorMessage(turns),
   };
+}
+
+/** At most three leads a day from one visitor. Returns false when nothing was saved. */
+async function saveLead(lead: Lead, turns: ChatTurn[], reply: string, visitor: string) {
+  const directory = enquiryDirectory();
+  if (!directory || !allow("chat-lead:" + visitor, 3, day)) return false;
+  const id = await recordEnquiry(directory, { ...lead, source: "chat", transcript: [...turns, { role: "assistant", text: reply }] });
+  after(() => handleNewLead(directory, id));
+  return true;
+}
+
+/**
+ * Keeps the lead when the AI cannot answer. Without an email address it asks for one.
+ * The error answer stays for details that are already with the team or cannot be saved,
+ * so the visitor is never told that something was passed on when it was not.
+ */
+async function answerWithoutAi(turns: ChatTurn[], alreadySaved: boolean, visitor: string) {
+  const failed = new Response(null, { status: 502 });
+  if (alreadySaved || !enquiryDirectory()) return failed;
+  const email = typedEmail(turns);
+  const reply = chatFallback(turns, Boolean(email));
+  if (email) {
+    const lead = { email, name: unnamedVisitor, subject: "Chat enquiry (the AI could not answer)", message: visitorMessage(turns) };
+    const saved = await saveLead(lead, turns, reply, visitor).catch((error) => {
+      logAiError("assistant-lead", error);
+      return false;
+    });
+    if (!saved) return failed;
+  }
+  return Response.json({ reply, pages: [], saved: Boolean(email), unsaved: false });
 }
 
 export async function POST(request: Request) {
@@ -81,31 +117,31 @@ export async function POST(request: Request) {
     return new Response(null, { status: 429 });
   }
 
+  const alreadySaved = body?.saved === true;
+  let answer: Awaited<ReturnType<typeof askModel>> = null;
   try {
-    const answer = await askModel({
+    answer = await askModel({
       task: chatTask,
       guidance: settings.guidance,
       schema: chatSchema,
       messages: turns.map(({ role, text }) => ({ role, content: text })),
     });
-    const reply = typeof answer?.reply === "string" ? answer.reply.trim().slice(0, 4000) : "";
-    if (!answer || !reply) return new Response(null, { status: 502 });
+  } catch (error) {
+    logAiError("assistant", error);
+  }
+  const reply = typeof answer?.reply === "string" ? answer.reply.trim().slice(0, 4000) : "";
+  if (!answer || !reply) return answerWithoutAi(turns, alreadySaved, visitor);
 
+  try {
     const pages = (Array.isArray(answer.pages) ? answer.pages : [])
       .filter((page): page is AssistantPage => typeof page === "string" && Object.hasOwn(assistantPages, page))
       .slice(0, 2)
       .map((href) => ({ href, label: assistantPages[href] }));
 
-    const directory = enquiryDirectory();
-    const lead = body?.saved === true ? null : readLead(answer.enquiry, turns);
-    let saved = false;
-    if (lead && directory && allow("chat-lead:" + visitor, 3, day)) {
-      const id = await recordEnquiry(directory, { ...lead, source: "chat", transcript: [...turns, { role: "assistant", text: reply }] });
-      after(() => handleNewLead(directory, id));
-      saved = true;
-    }
+    const lead = alreadySaved ? null : readLead(answer.enquiry, turns);
+    const saved = lead ? await saveLead(lead, turns, reply, visitor) : false;
     // Never let the visitor believe the details were passed on when they were not.
-    const unsaved = Boolean(answer.enquiry) && body?.saved !== true && !saved;
+    const unsaved = Boolean(answer.enquiry) && !alreadySaved && !saved;
     return Response.json({ reply, pages, saved, unsaved });
   } catch (error) {
     logAiError("assistant", error);
