@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { siteConfig } from "@/content/site";
 import { type Enquiry, type LeadEmail, type LeadInsight, listEnquiries, logActivity, readEnquiry, sources, updateEnquiry } from "../enquiries";
-import { mailConfigured, sendMail } from "../mail";
+import { mailConfigured, sendMail, sendMailWithRetry } from "../mail";
 import { allow, day } from "../rate-limit";
 import { aiConfigured, askModel, logAiError, objectSchema } from "./client";
 import { fallbackReply, replySubject, safeToSend, signed } from "./outbound";
@@ -67,7 +67,9 @@ function email(by: LeadEmail["by"], text: string, status: LeadEmail["status"]): 
   return { id: randomUUID(), createdAt: new Date().toISOString(), by, text, status };
 }
 
-/** At most two automatic emails a day to one address, and 150 in total. */
+const repliesPerAddress = 5;
+
+/** At most five automatic emails a day to one address, and 150 in total. */
 async function mayAutoReply(directory: string, lead: Enquiry) {
   const since = new Date(Date.now() - day).toISOString();
   const sent = (await listEnquiries(directory))
@@ -75,20 +77,28 @@ async function mayAutoReply(directory: string, lead: Enquiry) {
     .flatMap((other) => other.emails ?? [])
     .filter((item) => item.by === "AI" && item.status !== "draft" && item.createdAt > since);
   // The saved leads survive a restart; the counter covers enquiries that arrive together.
-  return sent.length < 2 && allow("auto-reply:" + lead.email.toLowerCase(), 2, day) && allow("auto-reply", 150, day);
+  return sent.length < repliesPerAddress && allow("auto-reply:" + lead.email.toLowerCase(), repliesPerAddress, day) && allow("auto-reply", 150, day);
 }
 
 async function autoReply(directory: string, lead: Enquiry, reply: string | undefined) {
   if (!mailConfigured() || !(await mayAutoReply(directory, lead))) return;
   const body = reply && safeToSend(reply) ? reply : fallbackReply(lead.name);
-  let status: LeadEmail["status"] = "sent";
+  const entry = email("AI", body, "failed");
+  const save = (status: LeadEmail["status"]) => updateEnquiry(directory, lead.id, (current) => ({
+    ...current, emails: [...(current.emails ?? []).filter((item) => item.id !== entry.id), { ...entry, status }],
+  }));
   try {
-    await sendMail({ to: lead.email, subject: replySubject, text: signed(body, true), automatic: true });
+    await sendMailWithRetry({ to: lead.email, subject: replySubject, text: signed(body, true), automatic: true }, async (error) => {
+      logAiError("auto-reply", error);
+      // Saved as not delivered while it waits, in case the app restarts before the next attempt.
+      await save("failed").catch((problem) => logAiError("auto-reply-record", problem));
+    });
   } catch (error) {
     logAiError("auto-reply", error);
-    status = "failed";
+    await save("failed");
+    return;
   }
-  await updateEnquiry(directory, lead.id, (current) => ({ ...current, emails: [...(current.emails ?? []), email("AI", body, status)] }));
+  await save("sent");
 }
 
 /** LEAD_NOTIFY_EMAIL can replace the addresses in site.ts; separate several with commas. */
@@ -99,18 +109,24 @@ function alertAddresses() {
 
 type AlertLead = Pick<Enquiry, "name" | "email" | "subject" | "message" | "source"> & { id?: string };
 
-/** Emails the team about a new enquiry. Returns false when no email was sent. */
-export async function notifyStaff(lead: AlertLead, insight?: LeadInsight) {
+/**
+ * Emails the team about a new enquiry. Returns false when no email was sent.
+ * Pass sendMailWithRetry as "send" when no visitor is waiting for the answer.
+ */
+export async function notifyStaff(lead: AlertLead, insight?: LeadInsight, send: typeof sendMail = sendMail) {
   if (!mailConfigured()) {
     console.error("[mail] No enquiry alert was sent: SMTP_HOST, SMTP_USER and SMTP_PASSWORD are not all set.");
     return false;
   }
-  if (!allow("notify", 200, day)) return false;
-  await sendMail({
+  // Counted apart, so a flood of spam cannot use up the alerts for real enquiries.
+  if (!(insight?.spam ? allow("notify-spam", 50, day) : allow("notify", 200, day))) return false;
+  const label = insight?.spam ? "[Possible spam] " : insight?.priority === "High" ? "[High priority] " : "";
+  await send({
     to: alertAddresses(),
-    subject: `${insight?.priority === "High" ? "[High priority] " : ""}New lead: ${lead.subject}`.slice(0, 180),
+    subject: `${label}New lead: ${lead.subject}`.slice(0, 180),
     automatic: true,
     text: [
+      insight?.spam && "This looks like spam, so the customer was not sent an automatic reply. If it is a real enquiry, please answer it yourself.",
       insight && `${insight.summary}\n\nCategory: ${insight.category}\nPriority: ${insight.priority}\nSuggested next step: ${insight.nextStep}`,
       `Name: ${lead.name}\nEmail: ${lead.email}\nSource: ${sources[lead.source]}`,
       lead.message,
@@ -136,11 +152,15 @@ export async function handleNewLead(directory: string, id: string) {
     if (result) {
       const { insight, reply } = result;
       const draft = settings.replyMode === "draft" && !insight.spam ? [email("AI", reply, "draft")] : [];
-      await updateEnquiry(directory, id, (current) => ({ ...current, insight, emails: [...(current.emails ?? []), ...draft] }));
+      await updateEnquiry(directory, id, (current) => ({ ...current, insight, emails: [...(current.emails ?? []), ...draft] }))
+        .catch((error) => logAiError("lead-insight", error));
     }
-    if (result?.insight.spam) return;
-    if (settings.replyMode === "auto") await autoReply(directory, lead, result?.reply);
-    if (settings.notify) await notifyStaff(lead, result?.insight);
+    const spam = result?.insight.spam === true;
+    // Side by side, so trouble with one email never delays or stops the other.
+    await Promise.all([
+      settings.replyMode === "auto" && !spam && autoReply(directory, lead, result?.reply).catch((error) => logAiError("auto-reply", error)),
+      settings.notify && notifyStaff(lead, result?.insight, sendMailWithRetry).catch((error) => logAiError("enquiry-alert", error)),
+    ]);
   } catch (error) {
     logAiError("new-lead", error);
   }

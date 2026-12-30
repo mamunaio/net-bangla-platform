@@ -73,4 +73,6 @@ Everything here stays off until its settings exist on the server. Restart the ap
 - Open /admin/assistant to check the setup, turn the chat on or off, choose automatic, draft or no replies, and add facts for the AI.
 - Automatic emails go out only for new enquiries. Replies that customers send arrive in the company mailbox and are not read by the app.
 - An automatic email never contains links, addresses or phone numbers other than the company's. If the AI text does, or the AI is unavailable, a fixed acknowledgement is sent instead.
-- Limits (two automatic emails per address per day, 150 in total, chat messages per visitor) are in src/lib/ai/autopilot.ts and src/app/api/assistant/route.ts. The total and per-visitor counts are in memory and restart with the app.
+- Limits (five automatic emails per address per day, 150 in total, chat messages per visitor) are in src/lib/ai/autopilot.ts and src/app/api/assistant/route.ts. The total and per-visitor counts are in memory and restart with the app.
+- An automatic reply or alert that the mail server does not take is tried again after 5 seconds, 30 seconds and 2 minutes, unless the server refused it for good. Until it goes out, the reply shows "Not delivered" in the dashboard.
+- When the AI marks an enquiry as spam, the customer gets no automatic reply and the team gets an alert marked "Possible spam" (50 a day at most).

@@ -29,7 +29,7 @@ export default async function AssistantPage({ searchParams }: { searchParams: Pr
         <label className="admin-checkbox"><input type="checkbox" name="notify" defaultChecked={settings.notify} /> Email our team about each new lead</label>
         <label>First email reply to a new enquiry
           <select name="replyMode" defaultValue={settings.replyMode}>{Object.entries(replyModes).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select>
-          <small>One customer address receives at most two automatic emails a day.</small>
+          <small>One customer address receives at most five automatic emails a day.</small>
         </label>
         <label>Extra facts and rules for the AI
           <textarea name="guidance" rows={10} maxLength={6000} defaultValue={settings.guidance} placeholder={"Office hours: …\nMeetings: …\nDo not offer: …"} />
