@@ -27,7 +27,7 @@ export const legalPagesContent = {
   },
   privacy: {
     title: "Privacy Policy",
-    lastUpdated: "December 20, 2026",
+    lastUpdated: "December 30, 2026",
     sections: [
       {
         id: "introduction",
@@ -54,7 +54,7 @@ export const legalPagesContent = {
         heading: "AI assistant and automated processing",
         content: "Our website chat is an AI assistant, not a person. We also use AI to summarize enquiries sent through the chat or our forms, suggest their priority, and help prepare or send email replies. To do this, your messages and the details you provide are processed by OpenRouter and the AI model provider it uses for us.",
         details: [
-          "If you ask in the chat for our team to contact you, we save your contact details and the conversation so we can follow up.",
+          "If you ask in the chat for our team to contact you, or if you write your email address in the chat while the AI assistant is unavailable, we save your contact details and the conversation so we can follow up.",
           "Some first replies may be sent automatically. These emails say that they were prepared automatically.",
           "AI can make mistakes. Please do not share passwords, payment card details, or other sensitive information in the chat.",
           "If you would rather not use the AI chat, you can call or email us using the contact details below.",
